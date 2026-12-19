@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { BUSINESS_TYPES } from '../constants/businessTypes.js';
 
 const { Schema } = mongoose;
 
@@ -34,6 +35,13 @@ const shopSchema = new Schema(
         type: String,
         trim: true,
         match: [/^[1-9]\d{5}$/, 'Enter a valid 6-digit PIN code'],
+      },
+    },
+    businessType: {
+      type: String,
+      enum: {
+        values: BUSINESS_TYPES,
+        message: 'Business type must be one of: ' + BUSINESS_TYPES.join(', '),
       },
     },
     settings: {
