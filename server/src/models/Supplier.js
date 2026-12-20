@@ -21,6 +21,23 @@ const supplierSchema = new Schema(
       trim: true,
       match: [/^\+?[0-9][0-9\s-]{6,14}$/, 'Enter a valid phone number'],
     },
+    email: {
+      type: String,
+      trim: true,
+      lowercase: true,
+      maxlength: [254, 'Email is too long'],
+      match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Enter a valid email address'],
+    },
+    address: {
+      line: { type: String, trim: true, maxlength: [200, 'Address is too long'] },
+      city: { type: String, trim: true, maxlength: [60, 'City name is too long'] },
+      state: { type: String, trim: true, maxlength: [60, 'State name is too long'] },
+      pincode: {
+        type: String,
+        trim: true,
+        match: [/^[1-9]\d{5}$/, 'Enter a valid 6-digit PIN code'],
+      },
+    },
     leadTimeDays: {
       type: Number,
       default: 2,
