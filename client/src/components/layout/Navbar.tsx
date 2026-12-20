@@ -12,6 +12,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/suppliers': 'Suppliers',
   '/sales': 'Sales',
   '/purchases': 'Purchases',
+  '/expiry': 'Expiry',
   '/reports': 'Reports',
   '/settings': 'Settings',
 };
@@ -34,11 +35,18 @@ export function Navbar({ onOpenMenu }: NavbarProps) {
         </button>
 
         <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-sm">
-          <Link to="/" className="hidden whitespace-nowrap font-medium text-slate-500 transition-colors hover:text-slate-900 sm:inline">
+          <Link
+            to="/"
+            className="hidden whitespace-nowrap font-medium text-slate-500 transition-colors hover:text-slate-900 sm:inline"
+          >
             StockSaathi
           </Link>
-          <span aria-hidden="true" className="hidden text-slate-300 sm:inline">/</span>
-          <span className="truncate font-semibold text-slate-900">{currentTitle}</span>
+          <span aria-hidden="true" className="hidden text-slate-300 sm:inline">
+            /
+          </span>
+          <span className="truncate font-semibold text-slate-900">
+            {currentTitle}
+          </span>
         </nav>
       </div>
 

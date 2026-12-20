@@ -101,6 +101,7 @@ interface StoreContextValue {
   ) => ActionResult;
   deleteProduct: (id: string) => ActionResult;
   addSupplier: (input: NewSupplierInput) => ActionResult;
+  updateSupplier: (id: string, input: NewSupplierInput) => ActionResult;
   archiveOrDeleteSupplier: (id: string) => ActionResult;
   restoreSupplier: (id: string) => ActionResult;
   linkProductToSupplier: (supplierId: string, productId: string) => void;
@@ -316,6 +317,36 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       hasPurchaseHistory: false,
     };
     setSuppliers((prev) => [supplier, ...prev]);
+    return { ok: true };
+  };
+
+  const updateSupplier = (id: string, input: NewSupplierInput): ActionResult => {
+    const existing = suppliers.find((s) => s.id === id);
+    if (!existing) {
+      return { ok: false, error: 'Supplier not found.' };
+    }
+    if (!input.name.trim()) {
+      return { ok: false, error: 'Supplier name is required.' };
+    }
+    setSuppliers((prev) =>
+      prev.map((s) =>
+        s.id === id
+          ? {
+              ...s,
+              name: input.name.trim(),
+              phone: input.phone.trim(),
+              email: input.email?.trim() || undefined,
+              address: {
+                line: input.line.trim(),
+                city: input.city.trim(),
+                state: input.state.trim(),
+                pincode: input.pincode.trim(),
+              },
+              leadTimeDays: Math.max(0, Math.round(input.leadTimeDays)),
+            }
+          : s
+      )
+    );
     return { ok: true };
   };
 
@@ -641,6 +672,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       updateProduct,
       deleteProduct,
       addSupplier,
+      updateSupplier,
       archiveOrDeleteSupplier,
       restoreSupplier,
       linkProductToSupplier,
