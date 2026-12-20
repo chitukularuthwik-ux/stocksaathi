@@ -82,7 +82,24 @@ interface StoreContextValue {
   setRolePreview: (role: UserRole) => void;
   updateShop: (updates: Shop) => void;
   addProduct: (input: NewProductInput) => ActionResult;
-  updateProduct: (id: string, updates: Partial<Pick<Product, 'name' | 'sellingPrice' | 'costPrice' | 'reorderLevel' | 'category' | 'supplierId'>>) => ActionResult;
+  updateProduct: (
+    id: string,
+    updates: Partial<
+      Pick<
+        Product,
+        | 'name'
+        | 'sku'
+        | 'unit'
+        | 'trackExpiry'
+        | 'sellingPrice'
+        | 'costPrice'
+        | 'reorderLevel'
+        | 'category'
+        | 'supplierId'
+      >
+    >
+  ) => ActionResult;
+  deleteProduct: (id: string) => ActionResult;
   addSupplier: (input: NewSupplierInput) => ActionResult;
   archiveOrDeleteSupplier: (id: string) => ActionResult;
   restoreSupplier: (id: string) => ActionResult;
@@ -164,6 +181,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     };
 
     setProducts((prev) => [newProduct, ...prev]);
+
     if (input.supplierId) {
       setSuppliers((prev) =>
         prev.map((s) =>
@@ -173,19 +191,114 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         )
       );
     }
+
     return { ok: true };
   };
 
   const updateProduct = (
     id: string,
-    updates: Partial<Pick<Product, 'name' | 'sellingPrice' | 'costPrice' | 'reorderLevel' | 'category' | 'supplierId'>>
+    updates: Partial<
+      Pick<
+        Product,
+        | 'name'
+        | 'sku'
+        | 'unit'
+        | 'trackExpiry'
+        | 'sellingPrice'
+        | 'costPrice'
+        | 'reorderLevel'
+        | 'category'
+        | 'supplierId'
+      >
+    >
   ): ActionResult => {
-    setProducts((prev) => prev.map((p) => (p.id === id ? { ...p, ...updates } : p)));
+    const existing = products.find((p) => p.id === id);
+    if (!existing) {
+      return { ok: false, error: 'Product not found.' };
+    }
+
+    const nextSku = updates.sku ? updates.sku.trim().toUpperCase() : existing.sku;
+    if (
+      products.some(
+        (p) => p.id !== id && p.sku.toLowerCase() === nextSku.toLowerCase()
+      )
+    ) {
+      return { ok: false, error: `SKU "${nextSku}" already exists.` };
+    }
+
+    const nextUnit = updates.unit ?? existing.unit;
+    const nextIsFractional = !isWholeNumberUnit(nextUnit);
+    const nextSupplierId =
+      'supplierId' in updates ? updates.supplierId || undefined : existing.supplierId;
+
+    setProducts((prev) =>
+      prev.map((p) =>
+        p.id === id
+          ? {
+              ...p,
+              ...updates,
+              name: updates.name !== undefined ? updates.name.trim() : p.name,
+              sku: nextSku,
+              unit: nextUnit,
+              isFractional: nextIsFractional,
+              costPrice:
+                updates.costPrice !== undefined ? roundMoney(updates.costPrice) : p.costPrice,
+              sellingPrice:
+                updates.sellingPrice !== undefined
+                  ? roundMoney(updates.sellingPrice)
+                  : p.sellingPrice,
+              reorderLevel:
+                updates.reorderLevel !== undefined
+                  ? Math.max(0, updates.reorderLevel)
+                  : p.reorderLevel,
+              supplierId: nextSupplierId,
+            }
+          : p
+      )
+    );
+
+    if ('supplierId' in updates && nextSupplierId !== existing.supplierId) {
+      setSuppliers((prev) =>
+        prev.map((s) => {
+          const filtered = s.productIds.filter((pid) => pid !== id);
+          if (nextSupplierId && s.id === nextSupplierId) {
+            return { ...s, productIds: [...filtered, id] };
+          }
+          return filtered.length === s.productIds.length
+            ? s
+            : { ...s, productIds: filtered };
+        })
+      );
+    }
+
+    return { ok: true };
+  };
+
+  const deleteProduct = (id: string): ActionResult => {
+    if (user.role !== 'owner') {
+      return { ok: false, error: 'Only the shop owner can delete products.' };
+    }
+    const target = products.find((p) => p.id === id);
+    if (!target) {
+      return { ok: false, error: 'Product not found.' };
+    }
+
+    setProducts((prev) => prev.filter((p) => p.id !== id));
+    setSuppliers((prev) =>
+      prev.map((s) =>
+        s.productIds.includes(id)
+          ? { ...s, productIds: s.productIds.filter((pid) => pid !== id) }
+          : s
+      )
+    );
+
     return { ok: true };
   };
 
   const addSupplier = (input: NewSupplierInput): ActionResult => {
-    if (!input.name.trim()) return { ok: false, error: 'Supplier name is required.' };
+    if (!input.name.trim()) {
+      return { ok: false, error: 'Supplier name is required.' };
+    }
     const supplier: Supplier = {
       id: `sup-${Date.now()}`,
       name: input.name.trim(),
@@ -216,6 +329,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setProducts((prev) =>
       prev.map((p) => (p.supplierId === id ? { ...p, supplierId: undefined } : p))
     );
+
     if (target.hasPurchaseHistory) {
       setSuppliers((prev) =>
         prev.map((s) => (s.id === id ? { ...s, isActive: false, productIds: [] } : s))
@@ -230,21 +344,26 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (user.role !== 'owner') {
       return { ok: false, error: 'Only the shop owner can restore suppliers.' };
     }
-    setSuppliers((prev) => prev.map((s) => (s.id === id ? { ...s, isActive: true } : s)));
+    setSuppliers((prev) =>
+      prev.map((s) => (s.id === id ? { ...s, isActive: true } : s))
+    );
     return { ok: true };
   };
 
   const linkProductToSupplier = (supplierId: string, productId: string) => {
     setSuppliers((prev) =>
-      prev.map((s) =>
-        s.id === supplierId
-          ? s.productIds.includes(productId)
+      prev.map((s) => {
+        if (s.id === supplierId) {
+          return s.productIds.includes(productId)
             ? s
-            : { ...s, productIds: [...s.productIds, productId] }
-          : { ...s, productIds: s.productIds.filter((pid) => pid !== productId) }
-      )
+            : { ...s, productIds: [...s.productIds, productId] };
+        }
+        return { ...s, productIds: s.productIds.filter((pid) => pid !== productId) };
+      })
     );
-    setProducts((prev) => prev.map((p) => (p.id === productId ? { ...p, supplierId } : p)));
+    setProducts((prev) =>
+      prev.map((p) => (p.id === productId ? { ...p, supplierId } : p))
+    );
   };
 
   const unlinkProductFromSupplier = (supplierId: string, productId: string) => {
@@ -266,6 +385,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (input.items.length === 0) {
       return { ok: false, error: 'Add at least one product to record a sale.' };
     }
+
     const updatedProductsMap = new Map<string, Product>();
     const saleItems: Sale['items'] = [];
 
@@ -285,7 +405,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         };
       }
 
-      const newStock = roundQty(result.remainingBatches.reduce((sum, b) => sum + b.quantityRemaining, 0));
+      const newStock = roundQty(
+        result.remainingBatches.reduce((sum, b) => sum + b.quantityRemaining, 0)
+      );
       updatedProductsMap.set(product.id, {
         ...product,
         batches: result.remainingBatches,
@@ -310,25 +432,24 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const totalCost = roundMoney(saleItems.reduce((sum, item) => sum + item.lineCost, 0));
     const nextInvoiceNum = 1043 + sales.length;
 
+    const newSale: Sale = {
+      id: `sal-${Date.now()}`,
+      invoiceNumber: `INV-2026-${nextInvoiceNum}`,
+      soldAt: new Date().toISOString(),
+      soldDateIST: todayInIST(),
+      paymentMethod: input.paymentMethod,
+      status: 'completed',
+      items: saleItems,
+      subtotal,
+      discount,
+      totalAmount,
+      totalCost,
+      estimatedGrossProfit: roundMoney(totalAmount - totalCost),
+      recordedBy: user.name,
+    };
+
     setProducts((prev) => prev.map((p) => updatedProductsMap.get(p.id) ?? p));
-    setSales((prev) => [
-      {
-        id: `sal-${Date.now()}`,
-        invoiceNumber: `INV-2026-${nextInvoiceNum}`,
-        soldAt: new Date().toISOString(),
-        soldDateIST: todayInIST(),
-        paymentMethod: input.paymentMethod,
-        status: 'completed',
-        items: saleItems,
-        subtotal,
-        discount,
-        totalAmount,
-        totalCost,
-        estimatedGrossProfit: roundMoney(totalAmount - totalCost),
-        recordedBy: user.name,
-      },
-      ...prev,
-    ]);
+    setSales((prev) => [newSale, ...prev]);
     return { ok: true };
   };
 
@@ -337,7 +458,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       return { ok: false, error: 'Only the shop owner can cancel a completed sale.' };
     }
     const sale = sales.find((s) => s.id === saleId);
-    if (!sale || sale.status === 'cancelled') return { ok: false, error: 'Sale is already cancelled.' };
+    if (!sale || sale.status === 'cancelled') {
+      return { ok: false, error: 'Sale is already cancelled.' };
+    }
 
     setProducts((prev) =>
       prev.map((product) => {
@@ -361,6 +484,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         };
       })
     );
+
     setSales((prev) => prev.map((s) => (s.id === saleId ? { ...s, status: 'cancelled' } : s)));
     return { ok: true };
   };
@@ -371,7 +495,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (input.items.length === 0) return { ok: false, error: 'Add at least one item to the purchase.' };
 
     const inv = input.invoiceNumber?.trim();
-    if (inv && purchases.some((p) => p.supplierId === supplier.id && p.invoiceNumber?.toLowerCase() === inv.toLowerCase())) {
+    if (
+      inv &&
+      purchases.some(
+        (p) =>
+          p.supplierId === supplier.id &&
+          p.invoiceNumber?.toLowerCase() === inv.toLowerCase()
+      )
+    ) {
       return { ok: false, error: `Invoice "${inv}" already exists for ${supplier.name}.` };
     }
 
@@ -419,6 +550,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
 
     const totalAmount = roundMoney(purchaseItems.reduce((sum, item) => sum + item.lineTotal, 0));
+
     setProducts((prev) =>
       prev.map((product) => {
         const entry = newBatchesByProduct.get(product.id);
@@ -432,7 +564,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         };
       })
     );
-    setSuppliers((prev) => prev.map((s) => (s.id === supplier.id ? { ...s, hasPurchaseHistory: true } : s)));
+
+    setSuppliers((prev) =>
+      prev.map((s) => (s.id === supplier.id ? { ...s, hasPurchaseHistory: true } : s))
+    );
+
     setPurchases((prev) => [
       {
         id: purchaseId,
@@ -448,6 +584,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       },
       ...prev,
     ]);
+
     return { ok: true };
   };
 
@@ -456,7 +593,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       return { ok: false, error: 'Only the shop owner can cancel a purchase.' };
     }
     const purchase = purchases.find((p) => p.id === purchaseId);
-    if (!purchase || purchase.status === 'cancelled') return { ok: false, error: 'Purchase is already cancelled.' };
+    if (!purchase || purchase.status === 'cancelled') {
+      return { ok: false, error: 'Purchase is already cancelled.' };
+    }
 
     for (const product of products) {
       for (const batch of product.batches) {
@@ -480,7 +619,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         };
       })
     );
-    setPurchases((prev) => prev.map((p) => (p.id === purchaseId ? { ...p, status: 'cancelled' } : p)));
+
+    setPurchases((prev) =>
+      prev.map((p) => (p.id === purchaseId ? { ...p, status: 'cancelled' } : p))
+    );
+
     return { ok: true };
   };
 
@@ -496,6 +639,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       updateShop,
       addProduct,
       updateProduct,
+      deleteProduct,
       addSupplier,
       archiveOrDeleteSupplier,
       restoreSupplier,
