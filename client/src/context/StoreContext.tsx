@@ -531,7 +531,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           quantityRemaining: qty,
           initialQuantity: qty,
           costPrice: cost,
-          expiryDate: product.trackExpiry ? line.expiryDate : undefined,
+          expiryDate: line.expiryDate || undefined,
           receivedAt: input.purchaseDate,
           purchaseId,
         },
@@ -544,7 +544,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         quantity: qty,
         costPrice: cost,
         batchNumber,
-        expiryDate: product.trackExpiry ? line.expiryDate : undefined,
+        expiryDate: line.expiryDate || undefined,
         lineTotal: roundMoney(qty * cost),
       });
     }
