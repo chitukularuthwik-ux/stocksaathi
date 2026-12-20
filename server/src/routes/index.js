@@ -3,6 +3,7 @@ import { isDBConnected } from '../config/db.js';
 import authRoutes from './authRoutes.js';
 import productRoutes from './productRoutes.js';
 import shopRoutes from './shopRoutes.js';
+import supplierRoutes from './supplierRoutes.js';
 
 const router = Router();
 
@@ -21,5 +22,6 @@ router.get('/health', (req, res) => {
 router.use('/auth', authRoutes);
 router.use('/shop', shopRoutes);
 router.use('/products', productRoutes);
+router.use('/suppliers', supplierRoutes);
 
 export default router;
