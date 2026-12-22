@@ -1,6 +1,7 @@
 import app from './app.js';
 import { env } from './config/env.js';
 import { connectDB } from './config/db.js';
+import { startExpiryAlertJob } from './jobs/expiryAlertJob.js';
 
 const fail = (error) => {
   console.error('Server failed to start:', error.message);
@@ -9,6 +10,7 @@ const fail = (error) => {
 
 const startServer = async () => {
   await connectDB();
+  startExpiryAlertJob();
 
   app.listen(env.port, (error) => {
     if (error) fail(error);
