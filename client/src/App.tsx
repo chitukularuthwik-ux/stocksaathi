@@ -7,6 +7,7 @@ import { AiInsightsPage } from './pages/AiInsightsPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ExpiryPage } from './pages/ExpiryPage';
 import { LoginPage } from './pages/LoginPage';
+import { NotificationsPage } from './pages/NotificationsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ProductsPage } from './pages/ProductsPage';
 import { PurchasesPage } from './pages/PurchasesPage';
@@ -33,6 +34,7 @@ export default function App() {
                 <Route path="/purchases" element={<PurchasesPage />} />
                 <Route path="/expiry" element={<ExpiryPage />} />
                 <Route path="/ai-insights" element={<AiInsightsPage />} />
+                <Route path="/notifications" element={<NotificationsPage />} />
                 <Route path="/reports" element={<ReportsPage />} />
                 <Route path="/settings" element={<SettingsPage />} />
                 <Route path="*" element={<NotFoundPage />} />
