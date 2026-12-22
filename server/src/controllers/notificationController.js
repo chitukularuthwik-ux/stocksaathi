@@ -7,9 +7,13 @@ import {
 
 export async function getNotifications(req, res, next) {
   try {
-    const { status, isRead, type, limit } = req.query;
+    const { status, isRead, type, limit, sync } = req.query;
     const parsedIsRead =
       isRead === 'true' ? true : isRead === 'false' ? false : undefined;
+
+    if (sync !== 'false') {
+      await syncLowStockAlertsForShop(req.shopId);
+    }
 
     const result = await listShopNotifications(req.shopId, {
       status: status === 'active' || status === 'resolved' ? status : undefined,
