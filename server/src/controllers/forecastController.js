@@ -1,0 +1,404 @@
+import mongoose from 'mongoose';
+import Batch from '../models/Batch.js';
+import Forecast from '../models/Forecast.js';
+import Product from '../models/Product.js';
+import Sale from '../models/Sale.js';
+import {
+  checkMlHealth,
+  getReorderRecommendations,
+  predictDemand,
+} from '../services/mlService.js';
+import { ApiError } from '../utils/ApiError.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+import { todayInIndia } from '../utils/dates.js';
+import { roundQty } from '../utils/numbers.js';
+import { generateForecastsSchema } from '../validators/forecast.validators.js';
+
+const MIN_ML_HISTORY_DAYS = 15;
+const DEFAULT_LOOKBACK_DAYS = 90;
+const DEFAULT_COVER_DAYS = 7;
+const DEFAULT_SERVICE_Z = 1.65;
+const RECENT_WINDOW_DAYS = 28;
+const DISCRETE_UNITS = new Set(['pcs', 'pack', 'dozen', 'box']);
+
+const addDays = (dateStr, days) => {
+  const dt = new Date(`${dateStr}T00:00:00.000Z`);
+  dt.setUTCDate(dt.getUTCDate() + days);
+  return dt.toISOString().slice(0, 10);
+};
+
+const diffDays = (fromDateStr, toDateStr) => {
+  const from = new Date(`${fromDateStr}T00:00:00.000Z`);
+  const to = new Date(`${toDateStr}T00:00:00.000Z`);
+  return Math.max(0, Math.round((to - from) / 86400000));
+};
+
+const truncateReason = (text) => {
+  const clean = String(text || '').trim().replace(/\s+/g, ' ');
+  if (clean.length <= 300) return clean;
+  return `${clean.slice(0, 297)}...`;
+};
+
+const parseGenerateBody = (body) => {
+  const parsed = generateForecastsSchema.safeParse(body || {});
+  if (!parsed.success) {
+    const firstIssue = parsed.error.issues[0];
+    throw new ApiError(400, firstIssue?.message || 'Invalid forecast request parameters');
+  }
+  return parsed.data;
+};
+
+export const getMlHealth = asyncHandler(async (req, res) => {
+  try {
+    const health = await checkMlHealth();
+    res.json({
+      status: health.status || 'ok',
+      mlServiceOnline: true,
+      ml: health,
+    });
+  } catch (err) {
+    res.status(503).json({
+      status: 'unavailable',
+      mlServiceOnline: false,
+      message: err.message,
+    });
+  }
+});
+
+export const listForecasts = asyncHandler(async (req, res) => {
+  const forecasts = await Forecast.find({ shopId: req.shopId })
+    .populate({
+      path: 'productId',
+      select: 'name sku category unit sellingPrice stockQuantity reorderLevel supplierId isActive',
+      populate: {
+        path: 'supplierId',
+        select: 'name leadTimeDays',
+      },
+    })
+    .sort({ suggestedReorderQuantity: -1, updatedAt: -1 })
+    .lean();
+
+  res.json({
+    status: 'ok',
+    count: forecasts.length,
+    forecasts,
+  });
+});
+
+export const generateForecasts = asyncHandler(async (req, res) => {
+  const {
+    productIds,
+    coverDays = DEFAULT_COVER_DAYS,
+    lookbackDays = DEFAULT_LOOKBACK_DAYS,
+    serviceZ = DEFAULT_SERVICE_Z,
+  } = parseGenerateBody(req.body);
+
+  const shopObjectId = new mongoose.Types.ObjectId(String(req.shopId));
+  const productFilter = { shopId: shopObjectId, isActive: true };
+  if (productIds?.length) {
+    productFilter._id = { $in: productIds.map((id) => new mongoose.Types.ObjectId(id)) };
+  }
+
+  const products = await Product.find(productFilter)
+    .populate('supplierId', 'name leadTimeDays')
+    .lean();
+
+  if (products.length === 0) {
+    return res.json({
+      status: 'ok',
+      count: 0,
+      summary: {},
+      mlPredictionsUsed: 0,
+      trainedOn: null,
+      disclaimer: null,
+      recommendations: [],
+    });
+  }
+
+  const selectedIds = products.map((p) => p._id);
+  const today = todayInIndia();
+  const startDateStr = addDays(today, -(lookbackDays - 1));
+  const startInstant = new Date(`${startDateStr}T00:00:00.000+05:30`);
+
+  const [batchRows, salesRows, firstSaleRows] = await Promise.all([
+    Batch.aggregate([
+      {
+        $match: {
+          shopId: shopObjectId,
+          productId: { $in: selectedIds },
+          quantityRemaining: { $gt: 0 },
+        },
+      },
+      {
+        $project: {
+          productId: 1,
+          quantityRemaining: 1,
+          expiryDay: {
+            $cond: [
+              { $ifNull: ['$expiryDate', false] },
+              { $dateToString: { format: '%Y-%m-%d', date: '$expiryDate' } },
+              null,
+            ],
+          },
+        },
+      },
+      {
+        $group: {
+          _id: '$productId',
+          onHandTotal: { $sum: '$quantityRemaining' },
+          expiredTotal: {
+            $sum: {
+              $cond: [
+                {
+                  $and: [
+                    { $ne: ['$expiryDay', null] },
+                    { $lt: ['$expiryDay', today] },
+                  ],
+                },
+                '$quantityRemaining',
+                0,
+              ],
+            },
+          },
+        },
+      },
+    ]),
+    Sale.aggregate([
+      {
+        $match: {
+          shopId: shopObjectId,
+          status: 'completed',
+          soldAt: { $gte: startInstant },
+        },
+      },
+      { $unwind: '$items' },
+      { $match: { 'items.productId': { $in: selectedIds } } },
+      {
+        $group: {
+          _id: {
+            productId: '$items.productId',
+            day: {
+              $dateToString: {
+                format: '%Y-%m-%d',
+                date: '$soldAt',
+                timezone: 'Asia/Kolkata',
+              },
+            },
+          },
+          qtySold: { $sum: '$items.quantity' },
+        },
+      },
+    ]),
+    Sale.aggregate([
+      {
+        $match: {
+          shopId: shopObjectId,
+          status: 'completed',
+        },
+      },
+      { $unwind: '$items' },
+      { $match: { 'items.productId': { $in: selectedIds } } },
+      {
+        $group: {
+          _id: '$items.productId',
+          firstDay: {
+            $min: {
+              $dateToString: {
+                format: '%Y-%m-%d',
+                date: '$soldAt',
+                timezone: 'Asia/Kolkata',
+              },
+            },
+          },
+        },
+      },
+    ]),
+  ]);
+
+  const batchMap = new Map(
+    batchRows.map((row) => [
+      String(row._id),
+      {
+        onHand: roundQty(row.onHandTotal || 0),
+        expired: roundQty(row.expiredTotal || 0),
+      },
+    ])
+  );
+
+  const salesMap = new Map();
+  for (const row of salesRows) {
+    const pid = String(row._id.productId);
+    if (!salesMap.has(pid)) salesMap.set(pid, new Map());
+    salesMap.get(pid).set(row._id.day, roundQty(row.qtySold || 0));
+  }
+
+  const firstSaleMap = new Map(
+    firstSaleRows.map((row) => [String(row._id), row.firstDay])
+  );
+
+  const mlRecords = [];
+  const mlEligibleIds = [];
+  const productMeta = new Map();
+
+  for (const product of products) {
+    const pid = String(product._id);
+    const batchInfo = batchMap.get(pid) || {
+      onHand: roundQty(product.stockQuantity || 0),
+      expired: 0,
+    };
+    const dailyMap = salesMap.get(pid) || new Map();
+    const firstDay = firstSaleMap.get(pid);
+
+    let historyDays = 0;
+    let seriesStart = null;
+    if (firstDay) {
+      historyDays = Math.min(lookbackDays, diffDays(firstDay, today) + 1);
+      seriesStart = firstDay > startDateStr ? firstDay : startDateStr;
+    }
+
+    const recentDailySales = [];
+    if (seriesStart) {
+      const recentStart = addDays(today, -(RECENT_WINDOW_DAYS - 1));
+      const effectiveRecentStart = recentStart > seriesStart ? recentStart : seriesStart;
+      for (let d = effectiveRecentStart; d <= today; d = addDays(d, 1)) {
+        recentDailySales.push(dailyMap.get(d) ?? 0);
+      }
+    }
+
+    productMeta.set(pid, {
+      product,
+      onHand: batchInfo.onHand,
+      expired: batchInfo.expired,
+      usableStock: Math.max(0, roundQty(batchInfo.onHand - batchInfo.expired)),
+      historyDays,
+      recentDailySales,
+    });
+
+    if (seriesStart && historyDays >= MIN_ML_HISTORY_DAYS) {
+      mlEligibleIds.push(pid);
+      for (let d = seriesStart; d <= today; d = addDays(d, 1)) {
+        const qtySold = dailyMap.get(d) ?? 0;
+        mlRecords.push({
+          date: d,
+          product_id: pid,
+          product_name: product.name,
+          category: product.category || 'General',
+          daily_quantity_sold: qtySold,
+          selling_price: product.sellingPrice || 0,
+          stock_available: Math.max(qtySold, batchInfo.onHand),
+          is_stockout: false,
+          is_demand_spike: false,
+          data_source: 'live_store_sales',
+        });
+      }
+    }
+  }
+
+  const predictionMap = new Map();
+  let trainedOn = null;
+  let disclaimer = null;
+  let horizonDays = 7;
+
+  if (mlEligibleIds.length > 0 && mlRecords.length > 0) {
+    const predictResponse = await predictDemand(mlRecords, mlEligibleIds);
+    trainedOn = predictResponse.trained_on || null;
+    disclaimer = predictResponse.disclaimer || null;
+    horizonDays = Number(predictResponse.horizon_days) || 7;
+    for (const pred of predictResponse.predictions || []) {
+      predictionMap.set(String(pred.product_id), pred);
+    }
+  }
+
+  const reorderItems = products.map((product) => {
+    const pid = String(product._id);
+    const meta = productMeta.get(pid);
+    const pred = predictionMap.get(pid);
+    const leadTimeDays = Number.isInteger(product.supplierId?.leadTimeDays)
+      ? product.supplierId.leadTimeDays
+      : 2;
+
+    return {
+      product_id: pid,
+      product_name: product.name,
+      unit: product.unit || 'pcs',
+      on_hand_stock: meta.onHand,
+      expired_stock_qty: meta.expired,
+      on_order_qty: 0,
+      lead_time_days: leadTimeDays,
+      forecast_7d_qty: pred ? Number(pred.predicted_7d_qty) : null,
+      history_days: meta.historyDays,
+      recent_daily_sales: meta.recentDailySales,
+      product_reorder_level: roundQty(product.reorderLevel || 0),
+      service_z: serviceZ,
+      cover_days: coverDays,
+      min_order_qty: 0,
+      order_multiple: DISCRETE_UNITS.has(product.unit) ? 1 : 0,
+    };
+  });
+
+  const reorderResponse = await getReorderRecommendations(reorderItems);
+  const now = new Date();
+  const bulkOps = [];
+  const enrichedRecommendations = [];
+
+  for (const rec of reorderResponse.recommendations || []) {
+    const pid = String(rec.product_id);
+    const meta = productMeta.get(pid);
+    const pred = predictionMap.get(pid);
+    const usedMl = rec.demand_source === 'ml_forecast_7d' && Boolean(pred);
+    const predictedDemand = usedMl
+      ? roundQty(pred.predicted_7d_qty)
+      : roundQty((rec.avg_daily_demand || 0) * horizonDays);
+    const method = usedMl ? 'random_forest' : 'moving_average';
+    const suggestedQty = roundQty(rec.recommended_qty || 0);
+
+    bulkOps.push({
+      updateOne: {
+        filter: { shopId: shopObjectId, productId: meta.product._id },
+        update: {
+          $set: {
+            shopId: shopObjectId,
+            productId: meta.product._id,
+            horizonDays,
+            predictedDemand,
+            stockAtForecast: meta.usableStock,
+            suggestedReorderQuantity: suggestedQty,
+            method,
+            historyDays: meta.historyDays,
+            reason: truncateReason(rec.explanation),
+            generatedAt: now,
+          },
+        },
+        upsert: true,
+      },
+    });
+
+    enrichedRecommendations.push({
+      ...rec,
+      productId: pid,
+      productName: meta.product.name,
+      category: meta.product.category || 'General',
+      supplierName: meta.product.supplierId?.name || null,
+      expiredStockQty: meta.expired,
+      predictedDemand,
+      method,
+      historyDays: meta.historyDays,
+      horizonDays,
+      generatedAt: now.toISOString(),
+    });
+  }
+
+  if (bulkOps.length > 0) {
+    await Forecast.bulkWrite(bulkOps);
+  }
+
+  res.json({
+    status: 'ok',
+    count: enrichedRecommendations.length,
+    summary: reorderResponse.summary || {},
+    mlPredictionsUsed: predictionMap.size,
+    trainedOn,
+    disclaimer,
+    recommendations: enrichedRecommendations,
+  });
+});
