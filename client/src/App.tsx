@@ -3,6 +3,7 @@ import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { AppLayout } from './components/layout/AppLayout';
 import { AuthProvider } from './context/AuthContext';
 import { StoreProvider } from './context/StoreContext';
+import { AiInsightsPage } from './pages/AiInsightsPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ExpiryPage } from './pages/ExpiryPage';
 import { LoginPage } from './pages/LoginPage';
@@ -31,6 +32,7 @@ export default function App() {
                 <Route path="/sales" element={<SalesPage />} />
                 <Route path="/purchases" element={<PurchasesPage />} />
                 <Route path="/expiry" element={<ExpiryPage />} />
+                <Route path="/ai-insights" element={<AiInsightsPage />} />
                 <Route path="/reports" element={<ReportsPage />} />
                 <Route path="/settings" element={<SettingsPage />} />
                 <Route path="*" element={<NotFoundPage />} />
