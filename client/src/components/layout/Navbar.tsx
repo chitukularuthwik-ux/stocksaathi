@@ -14,6 +14,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/purchases': 'Purchases',
   '/expiry': 'Expiry',
   '/ai-insights': 'AI Insights',
+  '/notifications': 'Notifications',
   '/reports': 'Reports',
   '/settings': 'Settings',
 };

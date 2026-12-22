@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   BarChart3,
+  Bell,
   CalendarClock,
   LayoutDashboard,
   LogOut,
@@ -32,6 +33,7 @@ const PRIMARY_NAV = [
 
 const SECONDARY_NAV = [
   { label: 'AI Insights', to: '/ai-insights', icon: TrendingUp },
+  { label: 'Notifications', to: '/notifications', icon: Bell },
   { label: 'Reports', to: '/reports', icon: BarChart3 },
   { label: 'Settings', to: '/settings', icon: Settings },
 ];

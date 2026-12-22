@@ -7,6 +7,7 @@ import supplierRoutes from './supplierRoutes.js';
 import saleRoutes from './saleRoutes.js';
 import purchaseRoutes from './purchaseRoutes.js';
 import forecastRoutes, { forecastApiRouter } from './forecastRoutes.js';
+import notificationRoutes from './notificationRoutes.js';
 
 const router = Router();
 
@@ -30,5 +31,6 @@ router.use('/sales', saleRoutes);
 router.use('/purchases', purchaseRoutes);
 router.use('/forecast', forecastApiRouter);
 router.use('/forecasts', forecastRoutes);
+router.use('/notifications', notificationRoutes);
 
 export default router;

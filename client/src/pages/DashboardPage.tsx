@@ -2,6 +2,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { RefreshCw } from 'lucide-react';
 import { extractApiError } from '../api/client';
+import {
+  listNotifications,
+  markNotificationRead,
+  type AppNotification,
+} from '../api/notificationApi';
 import { getProduct, listProducts } from '../api/productApi';
 import { listPurchases } from '../api/purchaseApi';
 import {
@@ -28,6 +33,7 @@ import {
 } from '../utils/dashboard';
 import { formatDateIST, formatINR, formatQty, todayInIST } from '../utils/format';
 import { getStockHealth } from '../utils/inventory';
+import { formatNotificationStatus } from '../utils/notifications';
 
 function getLastNDaysIST(endDate: string, count: number): string[] {
   const [year, month, day] = endDate.split('-').map(Number);
@@ -68,6 +74,8 @@ export function DashboardPage() {
   const [purchases, setPurchases] = useState<Purchase[]>([]);
   const [dailySummary, setDailySummary] = useState<DailySalesSummaryResponse | null>(null);
   const [chartSeries, setChartSeries] = useState<DailySalesPoint[]>([]);
+  const [activeAlerts, setActiveAlerts] = useState<AppNotification[]>([]);
+  const [markingAlertId, setMarkingAlertId] = useState<string | null>(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -92,6 +100,7 @@ export function DashboardPage() {
         todaySummaryRes,
         currentMonthRes,
         prevMonthRes,
+        alertsRes,
       ] = await Promise.all([
         listProducts({ status: 'active', limit: 100 }),
         listSuppliers({ status: 'active', limit: 100 }),
@@ -100,6 +109,7 @@ export function DashboardPage() {
         getDailySalesSummary(today),
         getMonthlySalesSummary(currentMonth),
         needsPrevMonth ? getMonthlySalesSummary(getPreviousMonth(currentMonth)) : Promise.resolve(null),
+        listNotifications({ status: 'active', limit: 6 }).catch(() => null),
       ]);
 
       // Fetch real batch details for stocked or expiry-tracked products to compute batch cost value and 14-day expiry alerts
@@ -156,6 +166,7 @@ export function DashboardPage() {
       setPurchases(purchasesRes.purchases);
       setDailySummary(todaySummaryRes);
       setChartSeries(series);
+      setActiveAlerts(alertsRes?.notifications ?? []);
     } catch (err) {
       setError(extractApiError(err, 'Could not load dashboard data.').message);
     } finally {
@@ -189,6 +200,20 @@ export function DashboardPage() {
     () => buildRecentTransactions(sales, purchases, txFilter, 6),
     [sales, purchases, txFilter]
   );
+
+  const handleMarkAlertRead = async (alertId: string) => {
+    setMarkingAlertId(alertId);
+    try {
+      const updated = await markNotificationRead(alertId);
+      setActiveAlerts((prev) => prev.map((item) => (item.id === alertId ? updated : item)));
+    } catch (err) {
+      setError(extractApiError(err, 'Could not mark notification as read.').message);
+    } finally {
+      setMarkingAlertId(null);
+    }
+  };
+
+  const unreadAlertsCount = activeAlerts.filter((a) => !a.isRead).length;
 
   return (
     <div className="space-y-6">
@@ -278,6 +303,68 @@ export function DashboardPage() {
               }
             />
           </section>
+
+          {activeAlerts.length > 0 && (
+            <SectionCard
+              title="Active stock alerts"
+              description={
+                unreadAlertsCount > 0
+                  ? `${unreadAlertsCount} unread · ${activeAlerts.length} active low-stock notifications for this shop`
+                  : `${activeAlerts.length} active low-stock notifications for this shop`
+              }
+              noPadding
+              action={
+                <Link
+                  to="/notifications"
+                  className="whitespace-nowrap text-xs font-medium text-[#0F766E] hover:text-[#115E59]"
+                >
+                  View all
+                </Link>
+              }
+            >
+              <div className="divide-y divide-slate-100">
+                {activeAlerts.slice(0, 4).map((alert) => {
+                  const statusMeta = formatNotificationStatus(alert.status, alert.type, alert.severity);
+                  return (
+                    <div
+                      key={alert.id}
+                      className={`flex flex-col gap-2 px-6 py-3.5 sm:flex-row sm:items-center sm:justify-between ${alert.isRead ? 'bg-white' : 'bg-[#F0FDFA]/50'}`}
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-slate-900">{alert.title}</p>
+                        <p className="mt-0.5 text-xs text-slate-500">
+                          <span className={`font-semibold ${statusMeta.textClass}`}>{statusMeta.label}</span>
+                          <span aria-hidden="true" className="mx-1.5 text-slate-300">·</span>
+                          <span>{alert.isRead ? 'Read' : 'Unread'}</span>
+                          <span aria-hidden="true" className="mx-1.5 text-slate-300">·</span>
+                          <span>{alert.message}</span>
+                        </p>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2">
+                        <Link
+                          to="/purchases?new=1"
+                          className="inline-flex h-8 items-center whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-[#0F766E] hover:bg-[#F0FDFA]"
+                        >
+                          Restock
+                        </Link>
+                        {!alert.isRead && (
+                          <button
+                            type="button"
+                            onClick={() => handleMarkAlertRead(alert.id)}
+                            disabled={markingAlertId === alert.id}
+                            aria-label={`Mark '${alert.title}' as read`}
+                            className="inline-flex h-8 items-center whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                          >
+                            {markingAlertId === alert.id ? 'Saving…' : 'Mark read'}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </SectionCard>
+          )}
 
           {/* Charts Row */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">

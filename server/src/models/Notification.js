@@ -50,6 +50,13 @@ const notificationSchema = new Schema(
       maxlength: [300, 'Message must be at most 300 characters'],
     },
     isRead: { type: Boolean, default: false },
+    readAt: { type: Date, default: null },
+    status: {
+      type: String,
+      enum: { values: ['active', 'resolved'], message: '{VALUE} is not a valid alert status' },
+      default: 'active',
+    },
+    resolvedAt: { type: Date, default: null },
     // Stops the same alert being created twice. The alert code builds it, for
     // example "low_stock:<productId>:2026-12-16" (one a day) or
     // "expiring_soon:<batchId>" (once per batch).
