@@ -1,33 +1,90 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { extractApiError } from '../api/client';
+import { listProducts } from '../api/productApi';
+import {
+  cancelSale as cancelSaleApi,
+  createSale,
+  getDailySalesSummary,
+  listSales,
+  type SalesSummaryTotals,
+} from '../api/saleApi';
+import { FormAlert } from '../components/auth/FormAlert';
 import { ProductPickerPanel } from '../components/sales/ProductPickerPanel';
 import { SalesCartPanel } from '../components/sales/SalesCartPanel';
 import { Drawer } from '../components/ui/Drawer';
 import { EmptyState } from '../components/ui/EmptyState';
-import { useStore } from '../context/StoreContext';
-import type { PaymentMethod, Product, Sale, SaleStatus } from '../types';
-import { formatDateIST, formatINR, formatQty, roundQty } from '../utils/format';
+import { PaginationBar } from '../components/ui/PaginationBar';
+import { useAuth } from '../context/AuthContext';
+import type {
+  PaginationMeta,
+  PaymentMethod,
+  Product,
+  Sale,
+  SaleStatus,
+} from '../types';
+import {
+  formatDateIST,
+  formatINR,
+  formatQty,
+  isWholeNumberUnit,
+  roundQty,
+  todayInIST,
+} from '../utils/format';
 import {
   calculateCartTotals,
   validateSaleCart,
   type CartLineInput,
 } from '../utils/transactions';
 
+const PAGE_SIZE = 10;
+
+const EMPTY_PAGINATION: PaginationMeta = {
+  page: 1,
+  limit: PAGE_SIZE,
+  totalItems: 0,
+  totalPages: 0,
+  hasNextPage: false,
+  hasPrevPage: false,
+};
+
+const EMPTY_SUMMARY: SalesSummaryTotals = {
+  salesCount: 0,
+  subtotal: 0,
+  discount: 0,
+  revenue: 0,
+  cost: 0,
+  estimatedGrossProfit: 0,
+};
+
 export function SalesPage() {
-  const { sales, products, user, recordSale, cancelSale } = useStore();
+  const { user, shopId } = useAuth();
+  const isOwner = user?.role === 'owner';
   const [searchParams, setSearchParams] = useSearchParams();
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loadingProducts, setLoadingProducts] = useState(true);
+  const [sales, setSales] = useState<Sale[]>([]);
+  const [pagination, setPagination] = useState<PaginationMeta>(EMPTY_PAGINATION);
+  const [loadingSales, setLoadingSales] = useState(true);
+  const [salesError, setSalesError] = useState('');
+  const [todaySummary, setTodaySummary] = useState<SalesSummaryTotals>(EMPTY_SUMMARY);
 
   const [cartItems, setCartItems] = useState<CartLineInput[]>([]);
   const [discount, setDiscount] = useState('0');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('upi');
   const [cartError, setCartError] = useState('');
   const [cartSuccess, setCartSuccess] = useState('');
+  const [submittingSale, setSubmittingSale] = useState(false);
 
   const [paymentFilter, setPaymentFilter] = useState<'all' | PaymentMethod>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | SaleStatus>('all');
+  const [page, setPage] = useState(1);
+
   const [selectedSale, setSelectedSale] = useState<Sale | null>(null);
   const [cancelError, setCancelError] = useState('');
+  const [cancelling, setCancelling] = useState(false);
 
   useEffect(() => {
     if (searchParams.get('new') === '1') {
@@ -36,6 +93,72 @@ export function SalesPage() {
       setSearchParams(searchParams, { replace: true });
     }
   }, [searchParams, setSearchParams]);
+
+  const loadProducts = useCallback(async () => {
+    if (!shopId) return;
+    setLoadingProducts(true);
+    try {
+      const res = await listProducts({ status: 'active', limit: 100, sort: 'name' });
+      setProducts(res.products);
+    } catch {
+      // Non-blocking: picker shows empty until retried
+    } finally {
+      setLoadingProducts(false);
+    }
+  }, [shopId]);
+
+  const loadTodaySummary = useCallback(async () => {
+    if (!shopId) return;
+    try {
+      const res = await getDailySalesSummary(todayInIST());
+      setTodaySummary(res.summary);
+    } catch {
+      // Non-blocking summary strip
+    }
+  }, [shopId]);
+
+  const loadSales = useCallback(async () => {
+    if (!shopId) return;
+    setLoadingSales(true);
+    setSalesError('');
+    try {
+      const res = await listSales({
+        page,
+        limit: PAGE_SIZE,
+        paymentMethod: paymentFilter !== 'all' ? paymentFilter : undefined,
+        status: statusFilter,
+        sort: '-soldAt',
+      });
+      setSales(res.sales);
+      setPagination(res.pagination);
+    } catch (error) {
+      setSalesError(extractApiError(error, 'Could not load sales.').message);
+      setSales([]);
+      setPagination(EMPTY_PAGINATION);
+    } finally {
+      setLoadingSales(false);
+    }
+  }, [shopId, page, paymentFilter, statusFilter]);
+
+  useEffect(() => {
+    loadProducts();
+  }, [loadProducts]);
+
+  useEffect(() => {
+    loadTodaySummary();
+  }, [loadTodaySummary]);
+
+  useEffect(() => {
+    loadSales();
+  }, [loadSales]);
+
+  useEffect(() => {
+    setCartItems([]);
+    setDiscount('0');
+    setSelectedSale(null);
+    setCartError('');
+    setCartSuccess('');
+  }, [shopId]);
 
   const cartQuantities = useMemo(() => {
     const map = new Map<string, number>();
@@ -47,27 +170,6 @@ export function SalesPage() {
     }
     return map;
   }, [cartItems]);
-
-  const filtered = useMemo(() => {
-    return sales.filter((s) => {
-      if (paymentFilter !== 'all' && s.paymentMethod !== paymentFilter) return false;
-      if (statusFilter !== 'all' && s.status !== statusFilter) return false;
-      return true;
-    });
-  }, [sales, paymentFilter, statusFilter]);
-
-  const summary = useMemo(() => {
-    const active = filtered.filter((s) => s.status === 'completed');
-    return {
-      count: active.length,
-      revenue: active.reduce((sum, s) => sum + s.totalAmount, 0),
-      profit: active.reduce((sum, s) => sum + s.estimatedGrossProfit, 0),
-    };
-  }, [filtered]);
-
-  const liveSale = selectedSale
-    ? sales.find((s) => s.id === selectedSale.id) ?? null
-    : null;
 
   const handleAddToCart = (product: Product) => {
     setCartError('');
@@ -134,7 +236,7 @@ export function SalesPage() {
     setCartSuccess('');
   };
 
-  const handleSubmitSale = () => {
+  const handleSubmitSale = async () => {
     setCartError('');
     setCartSuccess('');
 
@@ -145,33 +247,43 @@ export function SalesPage() {
     }
 
     const totals = calculateCartTotals(cartItems, discount);
-    const res = recordSale({
-      items: cartItems.map((item) => ({
-        productId: item.productId,
-        quantity: Number(item.quantity),
-        unitPrice: item.unitPrice,
-      })),
-      discount: totals.discountApplied,
-      paymentMethod,
-    });
+    setSubmittingSale(true);
+    try {
+      const created = await createSale({
+        items: cartItems.map((item) => ({
+          productId: item.productId,
+          quantity: Number(item.quantity),
+          unitPrice: item.unitPrice,
+        })),
+        discount: totals.discountApplied,
+        paymentMethod,
+      });
 
-    if (!res.ok) {
-      setCartError(res.error ?? 'Unable to submit sale.');
-      return;
+      setCartItems([]);
+      setDiscount('0');
+      setPage(1);
+      setCartSuccess(
+        `Sale ${created.invoiceNumber} recorded (${formatINR(created.totalAmount)} via ${created.paymentMethod.toUpperCase()}). Stock updated.`
+      );
+      await Promise.all([loadProducts(), loadSales(), loadTodaySummary()]);
+    } catch (error) {
+      setCartError(extractApiError(error, 'Unable to submit sale.').message);
+    } finally {
+      setSubmittingSale(false);
     }
-
-    setCartItems([]);
-    setDiscount('0');
-    setCartSuccess(
-      `Sale recorded (${formatINR(totals.total)} via ${paymentMethod.toUpperCase()}). Transaction history updated.`
-    );
   };
 
-  const handleCancelSale = (saleId: string) => {
+  const handleCancelSale = async (saleId: string) => {
     setCancelError('');
-    const res = cancelSale(saleId);
-    if (!res.ok) {
-      setCancelError(res.error ?? 'Could not cancel sale.');
+    setCancelling(true);
+    try {
+      const res = await cancelSaleApi(saleId);
+      setSelectedSale(res.sale);
+      await Promise.all([loadProducts(), loadSales(), loadTodaySummary()]);
+    } catch (error) {
+      setCancelError(extractApiError(error, 'Could not cancel sale.').message);
+    } finally {
+      setCancelling(false);
     }
   };
 
@@ -182,18 +294,28 @@ export function SalesPage() {
           Sales
         </h1>
         <p className="mt-1 text-sm text-slate-500">
-          Add products to the cart, calculate totals, submit invoices, and review transaction history.
+          Add products to the cart, deduct batches via FEFO / FIFO, and review live transaction history.
         </p>
       </div>
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <ProductPickerPanel
-            products={products}
-            cartQuantities={cartQuantities}
-            searchInputRef={searchInputRef}
-            onAddToCart={handleAddToCart}
-          />
+          {loadingProducts && products.length === 0 ? (
+            <div className="flex items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white py-16 text-sm text-slate-500">
+              <span
+                aria-hidden="true"
+                className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-[#0F766E]"
+              />
+              Loading products…
+            </div>
+          ) : (
+            <ProductPickerPanel
+              products={products}
+              cartQuantities={cartQuantities}
+              searchInputRef={searchInputRef}
+              onAddToCart={handleAddToCart}
+            />
+          )}
         </div>
         <div className="lg:col-span-5">
           <SalesCartPanel
@@ -203,6 +325,7 @@ export function SalesPage() {
             paymentMethod={paymentMethod}
             error={cartError}
             successMessage={cartSuccess}
+            submitting={submittingSale}
             onQuantityChange={handleQuantityChange}
             onStepQuantity={handleStepQuantity}
             onRemoveItem={handleRemoveItem}
@@ -216,21 +339,21 @@ export function SalesPage() {
 
       <div className="grid grid-cols-1 overflow-hidden rounded-xl border border-slate-200 bg-white sm:grid-cols-3">
         <div className="border-b border-slate-200 px-5 py-4 sm:border-r sm:border-b-0">
-          <p className="text-xs text-slate-500">Completed invoices (filtered)</p>
+          <p className="text-xs text-slate-500">Today&apos;s completed invoices (IST)</p>
           <p className="mt-1 font-display text-xl font-semibold text-slate-900 tabular-nums">
-            {summary.count}
+            {todaySummary.salesCount}
           </p>
         </div>
         <div className="border-b border-slate-200 px-5 py-4 sm:border-r sm:border-b-0">
-          <p className="text-xs text-slate-500">Net revenue</p>
+          <p className="text-xs text-slate-500">Today&apos;s net revenue</p>
           <p className="mt-1 font-display text-xl font-semibold text-slate-900 tabular-nums">
-            {formatINR(summary.revenue)}
+            {formatINR(todaySummary.revenue)}
           </p>
         </div>
         <div className="px-5 py-4">
-          <p className="text-xs text-slate-500">Estimated gross profit</p>
+          <p className="text-xs text-slate-500">Today&apos;s estimated gross profit</p>
           <p className="mt-1 font-display text-xl font-semibold text-slate-900 tabular-nums">
-            {formatINR(summary.profit)}
+            {formatINR(todaySummary.estimatedGrossProfit)}
           </p>
         </div>
       </div>
@@ -250,7 +373,10 @@ export function SalesPage() {
                 <button
                   key={status}
                   type="button"
-                  onClick={() => setStatusFilter(status)}
+                  onClick={() => {
+                    setStatusFilter(status);
+                    setPage(1);
+                  }}
                   className={`rounded-md px-3 py-1.5 text-xs font-medium capitalize transition-colors ${
                     statusFilter === status
                       ? 'bg-white text-slate-900 shadow-xs'
@@ -266,7 +392,10 @@ export function SalesPage() {
               id="payment-filter"
               aria-label="Filter by payment method"
               value={paymentFilter}
-              onChange={(e) => setPaymentFilter(e.target.value as 'all' | PaymentMethod)}
+              onChange={(e) => {
+                setPaymentFilter(e.target.value as 'all' | PaymentMethod);
+                setPage(1);
+              }}
               className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 focus:border-[#0F766E] focus:outline-none"
             >
               <option value="all">All methods</option>
@@ -277,125 +406,157 @@ export function SalesPage() {
           </div>
         </div>
 
-        {filtered.length === 0 ? (
+        {loadingSales ? (
+          <div className="flex items-center justify-center gap-3 py-16 text-sm text-slate-500">
+            <span
+              aria-hidden="true"
+              className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-[#0F766E]"
+            />
+            Loading sales…
+          </div>
+        ) : salesError ? (
+          <div className="p-6">
+            <FormAlert
+              variant="error"
+              message={salesError}
+              action={
+                <button
+                  type="button"
+                  onClick={loadSales}
+                  className="text-xs font-semibold text-red-800 underline underline-offset-2 hover:text-red-950"
+                >
+                  Retry
+                </button>
+              }
+            />
+          </div>
+        ) : sales.length === 0 ? (
           <EmptyState
-            title="No sales match these filters"
-            description="Switch status or payment method filters to see other invoices."
+            title="No sales found"
+            description="Record your first sale using the product picker above, or adjust your filters."
           />
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
-                  <th className="px-5 py-3 whitespace-nowrap">Invoice</th>
-                  <th className="px-4 py-3 whitespace-nowrap">Date (IST)</th>
-                  <th className="px-4 py-3 whitespace-nowrap">Items</th>
-                  <th className="px-4 py-3 whitespace-nowrap">Payment</th>
-                  <th className="px-4 py-3 whitespace-nowrap">Status</th>
-                  <th className="px-4 py-3 text-right whitespace-nowrap">Total</th>
-                  <th className="px-5 py-3 text-right whitespace-nowrap">Est. profit</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {filtered.map((sale) => (
-                  <tr key={sale.id} className="transition-colors hover:bg-slate-50/70">
-                    <td className="px-5 py-3.5 whitespace-nowrap">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setCancelError('');
-                          setSelectedSale(sale);
-                        }}
-                        className="font-mono text-[13px] font-medium text-slate-900 hover:text-[#0F766E]"
-                      >
-                        {sale.invoiceNumber}
-                      </button>
-                    </td>
-                    <td className="px-4 py-3.5 whitespace-nowrap text-slate-600 tabular-nums">
-                      {formatDateIST(sale.soldAt, true)}
-                    </td>
-                    <td className="px-4 py-3.5 whitespace-nowrap text-slate-600 tabular-nums">
-                      {sale.items.length} {sale.items.length === 1 ? 'item' : 'items'}
-                    </td>
-                    <td className="px-4 py-3.5 text-xs uppercase tracking-wide whitespace-nowrap text-slate-600">
-                      {sale.paymentMethod}
-                    </td>
-                    <td className="px-4 py-3.5 whitespace-nowrap">
-                      <span
-                        className={`text-xs font-medium capitalize ${
-                          sale.status === 'completed' ? 'text-emerald-700' : 'text-red-700'
-                        }`}
-                      >
-                        {sale.status}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3.5 text-right font-mono font-medium whitespace-nowrap text-slate-900 tabular-nums">
-                      {formatINR(sale.totalAmount)}
-                    </td>
-                    <td className="px-5 py-3.5 text-right font-mono whitespace-nowrap text-slate-600 tabular-nums">
-                      {sale.status === 'completed' ? formatINR(sale.estimatedGrossProfit) : '—'}
-                    </td>
+          <>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
+                    <th className="px-5 py-3 whitespace-nowrap">Invoice</th>
+                    <th className="px-4 py-3 whitespace-nowrap">Date (IST)</th>
+                    <th className="px-4 py-3 whitespace-nowrap">Items</th>
+                    <th className="px-4 py-3 whitespace-nowrap">Payment</th>
+                    <th className="px-4 py-3 whitespace-nowrap">Status</th>
+                    <th className="px-4 py-3 text-right whitespace-nowrap">Total</th>
+                    <th className="px-5 py-3 text-right whitespace-nowrap">Est. profit</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {sales.map((sale) => (
+                    <tr key={sale.id} className="transition-colors hover:bg-slate-50/70">
+                      <td className="px-5 py-3.5 whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setCancelError('');
+                            setSelectedSale(sale);
+                          }}
+                          className="font-mono text-[13px] font-medium text-slate-900 hover:text-[#0F766E]"
+                        >
+                          {sale.invoiceNumber}
+                        </button>
+                      </td>
+                      <td className="px-4 py-3.5 whitespace-nowrap text-slate-600 tabular-nums">
+                        {formatDateIST(sale.soldAt, true)}
+                      </td>
+                      <td className="px-4 py-3.5 whitespace-nowrap text-slate-600 tabular-nums">
+                        {sale.items.length} {sale.items.length === 1 ? 'item' : 'items'}
+                      </td>
+                      <td className="px-4 py-3.5 text-xs uppercase tracking-wide whitespace-nowrap text-slate-600">
+                        {sale.paymentMethod}
+                      </td>
+                      <td className="px-4 py-3.5 whitespace-nowrap">
+                        <span
+                          className={`text-xs font-medium capitalize ${
+                            sale.status === 'completed' ? 'text-emerald-700' : 'text-red-700'
+                          }`}
+                        >
+                          {sale.status}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3.5 text-right font-mono font-medium whitespace-nowrap text-slate-900 tabular-nums">
+                        {formatINR(sale.totalAmount)}
+                      </td>
+                      <td className="px-5 py-3.5 text-right font-mono whitespace-nowrap text-slate-600 tabular-nums">
+                        {sale.status === 'completed' ? formatINR(sale.estimatedGrossProfit) : '—'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <PaginationBar pagination={pagination} onPageChange={setPage} />
+          </>
         )}
       </section>
 
       <Drawer
-        open={Boolean(liveSale)}
+        open={Boolean(selectedSale)}
         onClose={() => setSelectedSale(null)}
-        title={liveSale?.invoiceNumber ?? ''}
+        title={selectedSale?.invoiceNumber ?? ''}
         subtitle={
-          liveSale
-            ? `${formatDateIST(liveSale.soldAt, true)} · ${liveSale.paymentMethod.toUpperCase()}`
+          selectedSale
+            ? `${formatDateIST(selectedSale.soldAt, true)} · ${selectedSale.paymentMethod.toUpperCase()}`
             : undefined
         }
         footer={
-          liveSale && liveSale.status === 'completed' ? (
+          selectedSale && selectedSale.status === 'completed' ? (
             <div className="space-y-2">
-              {cancelError && <p className="text-xs text-red-700">{cancelError}</p>}
+              {cancelError && <FormAlert variant="error" message={cancelError} />}
               <button
                 type="button"
-                onClick={() => handleCancelSale(liveSale.id)}
-                disabled={user.role !== 'owner'}
+                onClick={() => handleCancelSale(selectedSale.id)}
+                disabled={!isOwner || cancelling}
                 className="h-9 w-full rounded-lg border border-red-200 bg-white text-sm font-medium text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Cancel sale &amp; restore batches
-                {user.role !== 'owner' ? ' (Owner only)' : ''}
+                {cancelling
+                  ? 'Cancelling…'
+                  : `Cancel sale & restore batches${!isOwner ? ' (Owner only)' : ''}`}
               </button>
             </div>
           ) : undefined
         }
       >
-        {liveSale && (
+        {selectedSale && (
           <div className="space-y-6 text-sm">
             <div className="grid grid-cols-2 gap-4 border-b border-slate-200 pb-4">
               <div>
                 <p className="text-xs text-slate-500">Status</p>
                 <p
                   className={`mt-1 font-medium capitalize ${
-                    liveSale.status === 'completed' ? 'text-emerald-700' : 'text-red-700'
+                    selectedSale.status === 'completed' ? 'text-emerald-700' : 'text-red-700'
                   }`}
                 >
-                  {liveSale.status}
+                  {selectedSale.status}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">Recorded by</p>
-                <p className="mt-1 font-medium text-slate-900">{liveSale.recordedBy}</p>
+                <p className="text-xs text-slate-500">Discount</p>
+                <p className="mt-1 font-mono font-medium text-slate-900 tabular-nums">
+                  {formatINR(selectedSale.discount)}
+                </p>
               </div>
               <div>
                 <p className="text-xs text-slate-500">Total amount</p>
                 <p className="mt-1 font-mono font-semibold text-slate-900 tabular-nums">
-                  {formatINR(liveSale.totalAmount)}
+                  {formatINR(selectedSale.totalAmount)}
                 </p>
               </div>
               <div>
                 <p className="text-xs text-slate-500">Est. gross profit</p>
                 <p className="mt-1 font-mono font-semibold text-slate-900 tabular-nums">
-                  {formatINR(liveSale.estimatedGrossProfit)}
+                  {selectedSale.status === 'completed'
+                    ? formatINR(selectedSale.estimatedGrossProfit)
+                    : '—'}
                 </p>
               </div>
             </div>
@@ -403,13 +564,14 @@ export function SalesPage() {
             <div>
               <h3 className="font-semibold text-slate-900">Line items &amp; FEFO allocations</h3>
               <div className="mt-3 divide-y divide-slate-100 border-t border-slate-200">
-                {liveSale.items.map((item) => (
+                {selectedSale.items.map((item) => (
                   <div key={`${item.productId}-${item.lineTotal}`} className="py-3.5">
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <p className="font-medium text-slate-900">{item.productName}</p>
                         <p className="text-xs text-slate-500 tabular-nums">
-                          {formatQty(item.quantity, item.unit)} × {formatINR(item.unitPrice)}
+                          {formatQty(item.quantity, item.unit, !isWholeNumberUnit(item.unit))} ×{' '}
+                          {formatINR(item.unitPrice)}
                         </p>
                       </div>
                       <span className="font-mono font-medium text-slate-900 tabular-nums">
@@ -418,8 +580,9 @@ export function SalesPage() {
                     </div>
                     <div className="mt-2 space-y-1 text-xs text-slate-500">
                       {item.allocations.map((alloc) => (
-                        <p key={alloc.batchId} className="font-mono tabular-nums">
-                          Batch {alloc.batchNumber}: {alloc.quantity} {item.unit} @ {formatINR(alloc.unitCost)}
+                        <p key={`${alloc.batchId}-${alloc.quantity}`} className="font-mono tabular-nums">
+                          Batch {alloc.batchNumber}: {alloc.quantity} {item.unit} @{' '}
+                          {formatINR(alloc.unitCost)}
                         </p>
                       ))}
                     </div>

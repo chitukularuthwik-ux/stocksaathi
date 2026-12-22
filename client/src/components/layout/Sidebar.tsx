@@ -4,6 +4,7 @@ import {
   BarChart3,
   CalendarClock,
   LayoutDashboard,
+  LogOut,
   Package,
   ReceiptIndianRupee,
   Settings,
@@ -11,6 +12,7 @@ import {
   Truck,
   X,
 } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import { useStore } from '../../context/StoreContext';
 
 interface SidebarProps {
@@ -60,6 +62,7 @@ function BrandMark() {
 
 export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
   const { shop, user } = useStore();
+  const { isAuthenticated, logout } = useAuth();
   const [avatarFailed, setAvatarFailed] = useState(false);
 
   const initials = user.name
@@ -153,7 +156,9 @@ export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
             {shop.name}
           </p>
           <p className="mt-0.5 truncate text-[11px] text-slate-500">
-            {shop.address.city}, {shop.address.state}
+            {shop.address.city || shop.address.state
+              ? [shop.address.city, shop.address.state].filter(Boolean).join(', ')
+              : 'INR · IST'}
           </p>
         </div>
 
@@ -162,7 +167,7 @@ export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
           onClick={onClose}
           className="flex items-center gap-3 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-slate-50"
         >
-          {!avatarFailed ? (
+          {user.avatarUrl && !avatarFailed ? (
             <img
               src={user.avatarUrl}
               alt={user.name}
@@ -185,13 +190,27 @@ export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
           </div>
         </NavLink>
 
-        <NavLink
-          to="/login"
-          onClick={onClose}
-          className="mt-2 flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
-        >
-          Sign in / Register
-        </NavLink>
+        {isAuthenticated ? (
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              logout();
+            }}
+            className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-red-50 hover:border-red-200 hover:text-red-700"
+          >
+            <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+            Sign out
+          </button>
+        ) : (
+          <NavLink
+            to="/login"
+            onClick={onClose}
+            className="mt-2 flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
+          >
+            Sign in / Register
+          </NavLink>
+        )}
       </div>
     </div>
   );

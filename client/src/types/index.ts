@@ -1,7 +1,11 @@
 export type UserRole = 'owner' | 'staff';
-export type UnitType = 'pcs' | 'pack' | 'dozen' | 'box' | 'kg' | 'litre' | 'gm';
+
+export type UnitType = 'pcs' | 'kg' | 'g' | 'l' | 'ml' | 'pack' | 'dozen' | 'box';
+
 export type PaymentMethod = 'cash' | 'upi' | 'card';
+
 export type SaleStatus = 'completed' | 'cancelled';
+
 export type PurchaseStatus = 'received' | 'cancelled';
 
 export interface Address {
@@ -38,15 +42,17 @@ export interface Batch {
   quantityRemaining: number;
   initialQuantity: number;
   costPrice: number;
-  expiryDate?: string;
-  receivedAt: string;
+  expiryDate?: string; // YYYY-MM-DD
+  receivedAt: string; // YYYY-MM-DD
   purchaseId?: string;
+  isExpired?: boolean;
 }
 
 export interface Product {
   id: string;
   name: string;
   sku: string;
+  barcode?: string;
   category: string;
   unit: UnitType;
   isFractional: boolean;
@@ -67,6 +73,7 @@ export interface Supplier {
   email?: string;
   address: Address;
   leadTimeDays: number;
+  notes?: string;
   productIds: string[];
   isActive: boolean;
   hasPurchaseHistory: boolean;
@@ -94,8 +101,8 @@ export interface SaleItem {
 export interface Sale {
   id: string;
   invoiceNumber: string;
-  soldAt: string;
-  soldDateIST: string;
+  soldAt: string; // ISO string or YYYY-MM-DDTHH:mm
+  soldDateIST: string; // YYYY-MM-DD
   paymentMethod: PaymentMethod;
   status: SaleStatus;
   items: SaleItem[];
@@ -123,7 +130,7 @@ export interface Purchase {
   supplierId: string;
   supplierName: string;
   invoiceNumber?: string;
-  purchaseDate: string;
+  purchaseDate: string; // YYYY-MM-DD
   status: PurchaseStatus;
   items: PurchaseItem[];
   totalAmount: number;
@@ -132,8 +139,8 @@ export interface Purchase {
 }
 
 export interface DailySalesPoint {
-  date: string;
-  label: string;
+  date: string; // YYYY-MM-DD
+  label: string; // e.g., "13 Dec"
   revenue: number;
   profit: number;
   salesCount: number;

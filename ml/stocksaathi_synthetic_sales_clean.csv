@@ -1,0 +1,2101 @@
+date,product_id,product_name,category,daily_quantity_sold,selling_price,day_of_week,stock_available,data_source,is_stockout,is_demand_spike
+2026-05-05,P001,Full Cream Milk 500ml,Dairy,25,34.0,Tuesday,140,synthetic,False,False
+2026-05-05,P002,Curd Pouch 400g,Dairy,9,36.0,Tuesday,70,synthetic,False,False
+2026-05-05,P003,Whole Wheat Atta 5kg,Grains & Flour,5,251.75,Tuesday,36,synthetic,False,False
+2026-05-05,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Tuesday,32,synthetic,False,False
+2026-05-05,P005,Sunflower Cooking Oil 1L,Cooking Oil,15,145.0,Tuesday,42,synthetic,False,False
+2026-05-05,P006,Toor Dal 1kg,Pulses,17,165.0,Tuesday,42,synthetic,False,True
+2026-05-05,P007,Assam Tea Pack 250g,Beverages,7,120.0,Tuesday,48,synthetic,False,False
+2026-05-05,P008,Cream Biscuits 150g,Snacks,16,25.0,Tuesday,108,synthetic,False,False
+2026-05-05,P009,Turmeric Powder 200g,Spices & Condiments,8,68.0,Tuesday,30,synthetic,False,False
+2026-05-05,P010,Bath Soap 125g,Personal Care,13,42.0,Tuesday,63,synthetic,False,False
+2026-05-06,P001,Full Cream Milk 500ml,Dairy,25,34.0,Wednesday,115,synthetic,False,False
+2026-05-06,P002,Curd Pouch 400g,Dairy,16,36.0,Wednesday,61,synthetic,False,False
+2026-05-06,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Wednesday,31,synthetic,False,False
+2026-05-06,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Wednesday,27,synthetic,False,False
+2026-05-06,P005,Sunflower Cooking Oil 1L,Cooking Oil,12,145.0,Wednesday,27,synthetic,False,False
+2026-05-06,P006,Toor Dal 1kg,Pulses,6,165.0,Wednesday,25,synthetic,False,False
+2026-05-06,P007,Assam Tea Pack 250g,Beverages,5,120.0,Wednesday,41,synthetic,False,False
+2026-05-06,P008,Cream Biscuits 150g,Snacks,22,25.0,Wednesday,92,synthetic,False,False
+2026-05-06,P009,Turmeric Powder 200g,Spices & Condiments,6,68.0,Wednesday,22,synthetic,False,False
+2026-05-06,P010,Bath Soap 125g,Personal Care,5,42.0,Wednesday,50,synthetic,False,False
+2026-05-07,P001,Full Cream Milk 500ml,Dairy,32,34.0,Thursday,90,synthetic,False,False
+2026-05-07,P002,Curd Pouch 400g,Dairy,14,36.0,Thursday,45,synthetic,False,False
+2026-05-07,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Thursday,26,synthetic,False,False
+2026-05-07,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Thursday,23,synthetic,False,False
+2026-05-07,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Thursday,15,synthetic,False,False
+2026-05-07,P006,Toor Dal 1kg,Pulses,9,165.0,Thursday,19,synthetic,False,False
+2026-05-07,P007,Assam Tea Pack 250g,Beverages,8,120.0,Thursday,36,synthetic,False,False
+2026-05-07,P008,Cream Biscuits 150g,Snacks,16,25.0,Thursday,70,synthetic,False,False
+2026-05-07,P009,Turmeric Powder 200g,Spices & Condiments,1,68.0,Thursday,16,synthetic,False,False
+2026-05-07,P010,Bath Soap 125g,Personal Care,6,42.0,Thursday,45,synthetic,False,False
+2026-05-08,P001,Full Cream Milk 500ml,Dairy,34,34.0,Friday,198,synthetic,False,False
+2026-05-08,P002,Curd Pouch 400g,Dairy,9,36.0,Friday,101,synthetic,False,False
+2026-05-08,P003,Whole Wheat Atta 5kg,Grains & Flour,7,251.75,Friday,21,synthetic,False,False
+2026-05-08,P004,Sona Masoori Rice 5kg,Grains & Flour,8,310.0,Friday,18,synthetic,False,False
+2026-05-08,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Friday,49,synthetic,False,False
+2026-05-08,P006,Toor Dal 1kg,Pulses,8,165.0,Friday,52,synthetic,False,False
+2026-05-08,P007,Assam Tea Pack 250g,Beverages,16,114.0,Friday,28,synthetic,False,False
+2026-05-08,P008,Cream Biscuits 150g,Snacks,15,25.0,Friday,54,synthetic,False,False
+2026-05-08,P009,Turmeric Powder 200g,Spices & Condiments,6,68.0,Friday,15,synthetic,False,False
+2026-05-08,P010,Bath Soap 125g,Personal Care,18,42.0,Friday,39,synthetic,False,False
+2026-05-09,P001,Full Cream Milk 500ml,Dairy,46,34.0,Saturday,164,synthetic,False,False
+2026-05-09,P002,Curd Pouch 400g,Dairy,28,36.0,Saturday,92,synthetic,False,False
+2026-05-09,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Saturday,14,synthetic,False,False
+2026-05-09,P004,Sona Masoori Rice 5kg,Grains & Flour,8,310.0,Saturday,10,synthetic,False,False
+2026-05-09,P005,Sunflower Cooking Oil 1L,Cooking Oil,9,145.0,Saturday,39,synthetic,False,False
+2026-05-09,P006,Toor Dal 1kg,Pulses,6,165.0,Saturday,44,synthetic,False,False
+2026-05-09,P007,Assam Tea Pack 250g,Beverages,8,120.0,Saturday,60,synthetic,False,False
+2026-05-09,P008,Cream Biscuits 150g,Snacks,25,25.0,Saturday,39,synthetic,False,False
+2026-05-09,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Saturday,9,synthetic,False,False
+2026-05-09,P010,Bath Soap 125g,Personal Care,0,42.0,Saturday,21,synthetic,False,False
+2026-05-10,P001,Full Cream Milk 500ml,Dairy,52,34.0,Sunday,118,synthetic,False,False
+2026-05-10,P002,Curd Pouch 400g,Dairy,0,36.0,Sunday,64,synthetic,False,False
+2026-05-10,P003,Whole Wheat Atta 5kg,Grains & Flour,12,265.0,Sunday,47,synthetic,False,False
+2026-05-10,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Sunday,34,synthetic,False,False
+2026-05-10,P005,Sunflower Cooking Oil 1L,Cooking Oil,16,145.0,Sunday,30,synthetic,False,False
+2026-05-10,P006,Toor Dal 1kg,Pulses,4,165.0,Sunday,38,synthetic,False,False
+2026-05-10,P007,Assam Tea Pack 250g,Beverages,8,120.0,Sunday,52,synthetic,False,False
+2026-05-10,P008,Cream Biscuits 150g,Snacks,14,25.0,Sunday,14,synthetic,False,False
+2026-05-10,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Sunday,9,synthetic,False,False
+2026-05-10,P010,Bath Soap 125g,Personal Care,17,42.0,Sunday,84,synthetic,False,False
+2026-05-11,P001,Full Cream Milk 500ml,Dairy,32,34.0,Monday,206,synthetic,False,False
+2026-05-11,P002,Curd Pouch 400g,Dairy,4,36.0,Monday,64,synthetic,False,False
+2026-05-11,P003,Whole Wheat Atta 5kg,Grains & Flour,2,265.0,Monday,35,synthetic,False,False
+2026-05-11,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Monday,32,synthetic,False,False
+2026-05-11,P005,Sunflower Cooking Oil 1L,Cooking Oil,0,145.0,Monday,14,synthetic,False,False
+2026-05-11,P006,Toor Dal 1kg,Pulses,9,165.0,Monday,34,synthetic,False,False
+2026-05-11,P007,Assam Tea Pack 250g,Beverages,10,114.0,Monday,44,synthetic,False,False
+2026-05-11,P008,Cream Biscuits 150g,Snacks,18,25.0,Monday,108,synthetic,False,False
+2026-05-11,P009,Turmeric Powder 200g,Spices & Condiments,6,68.0,Monday,9,synthetic,False,False
+2026-05-11,P010,Bath Soap 125g,Personal Care,13,42.0,Monday,67,synthetic,False,False
+2026-05-12,P001,Full Cream Milk 500ml,Dairy,22,34.0,Tuesday,174,synthetic,False,False
+2026-05-12,P002,Curd Pouch 400g,Dairy,14,36.0,Tuesday,60,synthetic,False,False
+2026-05-12,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Tuesday,33,synthetic,False,False
+2026-05-12,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Tuesday,30,synthetic,False,False
+2026-05-12,P005,Sunflower Cooking Oil 1L,Cooking Oil,4,145.0,Tuesday,56,synthetic,False,False
+2026-05-12,P006,Toor Dal 1kg,Pulses,7,165.0,Tuesday,25,synthetic,False,False
+2026-05-12,P007,Assam Tea Pack 250g,Beverages,9,120.0,Tuesday,34,synthetic,False,False
+2026-05-12,P008,Cream Biscuits 150g,Snacks,8,25.0,Tuesday,90,synthetic,False,False
+2026-05-12,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Tuesday,33,synthetic,False,False
+2026-05-12,P010,Bath Soap 125g,Personal Care,7,42.0,Tuesday,54,synthetic,False,False
+2026-05-13,P001,Full Cream Milk 500ml,Dairy,31,34.0,Wednesday,152,synthetic,False,False
+2026-05-13,P002,Curd Pouch 400g,Dairy,17,36.0,Wednesday,46,synthetic,False,False
+2026-05-13,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Wednesday,33,synthetic,False,False
+2026-05-13,P004,Sona Masoori Rice 5kg,Grains & Flour,1,310.0,Wednesday,28,synthetic,False,False
+2026-05-13,P005,Sunflower Cooking Oil 1L,Cooking Oil,4,145.0,Wednesday,52,synthetic,False,False
+2026-05-13,P006,Toor Dal 1kg,Pulses,5,165.0,Wednesday,18,synthetic,False,False
+2026-05-13,P007,Assam Tea Pack 250g,Beverages,5,120.0,Wednesday,25,synthetic,False,False
+2026-05-13,P008,Cream Biscuits 150g,Snacks,21,25.0,Wednesday,82,synthetic,False,False
+2026-05-13,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Wednesday,30,synthetic,False,False
+2026-05-13,P010,Bath Soap 125g,Personal Care,13,42.0,Wednesday,47,synthetic,False,False
+2026-05-14,P001,Full Cream Milk 500ml,Dairy,37,34.0,Thursday,121,synthetic,False,False
+2026-05-14,P002,Curd Pouch 400g,Dairy,18,36.0,Thursday,99,synthetic,False,False
+2026-05-14,P003,Whole Wheat Atta 5kg,Grains & Flour,12,251.75,Thursday,30,synthetic,False,False
+2026-05-14,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Thursday,27,synthetic,False,False
+2026-05-14,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Thursday,48,synthetic,False,False
+2026-05-14,P006,Toor Dal 1kg,Pulses,2,165.0,Thursday,55,synthetic,False,False
+2026-05-14,P007,Assam Tea Pack 250g,Beverages,0,120.0,Thursday,68,synthetic,False,False
+2026-05-14,P008,Cream Biscuits 150g,Snacks,15,25.0,Thursday,61,synthetic,False,False
+2026-05-14,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Thursday,27,synthetic,False,False
+2026-05-14,P010,Bath Soap 125g,Personal Care,11,42.0,Thursday,34,synthetic,False,False
+2026-05-15,P001,Full Cream Milk 500ml,Dairy,39,34.0,Friday,84,synthetic,False,False
+2026-05-15,P002,Curd Pouch 400g,Dairy,20,36.0,Friday,81,synthetic,False,False
+2026-05-15,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Friday,18,synthetic,False,False
+2026-05-15,P004,Sona Masoori Rice 5kg,Grains & Flour,10,310.0,Friday,22,synthetic,False,False
+2026-05-15,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Friday,42,synthetic,False,False
+2026-05-15,P006,Toor Dal 1kg,Pulses,4,165.0,Friday,53,synthetic,False,False
+2026-05-15,P007,Assam Tea Pack 250g,Beverages,10,120.0,Friday,68,synthetic,False,False
+2026-05-15,P008,Cream Biscuits 150g,Snacks,16,25.0,Friday,154,synthetic,False,False
+2026-05-15,P009,Turmeric Powder 200g,Spices & Condiments,2,68.0,Friday,27,synthetic,False,False
+2026-05-15,P010,Bath Soap 125g,Personal Care,9,42.0,Friday,23,synthetic,False,False
+2026-05-16,P001,Full Cream Milk 500ml,Dairy,35,34.0,Saturday,185,synthetic,False,False
+2026-05-16,P002,Curd Pouch 400g,Dairy,15,36.0,Saturday,61,synthetic,False,False
+2026-05-16,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Saturday,12,synthetic,False,False
+2026-05-16,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Saturday,12,synthetic,False,False
+2026-05-16,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Saturday,34,synthetic,False,False
+2026-05-16,P006,Toor Dal 1kg,Pulses,4,165.0,Saturday,49,synthetic,False,False
+2026-05-16,P007,Assam Tea Pack 250g,Beverages,5,120.0,Saturday,58,synthetic,False,False
+2026-05-16,P008,Cream Biscuits 150g,Snacks,22,25.0,Saturday,138,synthetic,False,False
+2026-05-16,P009,Turmeric Powder 200g,Spices & Condiments,1,68.0,Saturday,25,synthetic,False,False
+2026-05-16,P010,Bath Soap 125g,Personal Care,14,42.0,Saturday,77,synthetic,False,False
+2026-05-17,P001,Full Cream Milk 500ml,Dairy,43,34.0,Sunday,150,synthetic,False,False
+2026-05-17,P002,Curd Pouch 400g,Dairy,21,36.0,Sunday,46,synthetic,False,False
+2026-05-17,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Sunday,44,synthetic,False,False
+2026-05-17,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Sunday,7,synthetic,False,False
+2026-05-17,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Sunday,24,synthetic,False,False
+2026-05-17,P006,Toor Dal 1kg,Pulses,6,165.0,Sunday,45,synthetic,False,False
+2026-05-17,P007,Assam Tea Pack 250g,Beverages,10,120.0,Sunday,53,synthetic,False,False
+2026-05-17,P008,Cream Biscuits 150g,Snacks,28,25.0,Sunday,116,synthetic,False,False
+2026-05-17,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Sunday,24,synthetic,False,False
+2026-05-17,P010,Bath Soap 125g,Personal Care,12,42.0,Sunday,63,synthetic,False,False
+2026-05-18,P001,Full Cream Milk 500ml,Dairy,18,34.0,Monday,107,synthetic,False,False
+2026-05-18,P002,Curd Pouch 400g,Dairy,14,36.0,Monday,95,synthetic,False,False
+2026-05-18,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Monday,38,synthetic,False,False
+2026-05-18,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Monday,33,synthetic,False,False
+2026-05-18,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Monday,60,synthetic,False,False
+2026-05-18,P006,Toor Dal 1kg,Pulses,3,165.0,Monday,39,synthetic,False,False
+2026-05-18,P007,Assam Tea Pack 250g,Beverages,7,114.0,Monday,43,synthetic,False,False
+2026-05-18,P008,Cream Biscuits 150g,Snacks,20,25.0,Monday,88,synthetic,False,False
+2026-05-18,P009,Turmeric Powder 200g,Spices & Condiments,7,68.0,Monday,24,synthetic,False,False
+2026-05-18,P010,Bath Soap 125g,Personal Care,11,42.0,Monday,51,synthetic,False,False
+2026-05-19,P001,Full Cream Milk 500ml,Dairy,23,34.0,Tuesday,89,synthetic,False,False
+2026-05-19,P002,Curd Pouch 400g,Dairy,13,36.0,Tuesday,81,synthetic,False,False
+2026-05-19,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Tuesday,31,synthetic,False,False
+2026-05-19,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Tuesday,29,synthetic,False,False
+2026-05-19,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Tuesday,53,synthetic,False,False
+2026-05-19,P006,Toor Dal 1kg,Pulses,5,165.0,Tuesday,36,synthetic,False,False
+2026-05-19,P007,Assam Tea Pack 250g,Beverages,2,120.0,Tuesday,36,synthetic,False,False
+2026-05-19,P008,Cream Biscuits 150g,Snacks,11,25.0,Tuesday,68,synthetic,False,False
+2026-05-19,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Tuesday,17,synthetic,False,False
+2026-05-19,P010,Bath Soap 125g,Personal Care,6,42.0,Tuesday,40,synthetic,False,False
+2026-05-20,P001,Full Cream Milk 500ml,Dairy,25,34.0,Wednesday,206,synthetic,False,False
+2026-05-20,P002,Curd Pouch 400g,Dairy,8,36.0,Wednesday,68,synthetic,False,False
+2026-05-20,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Wednesday,26,synthetic,False,False
+2026-05-20,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Wednesday,26,synthetic,False,False
+2026-05-20,P005,Sunflower Cooking Oil 1L,Cooking Oil,4,145.0,Wednesday,47,synthetic,False,False
+2026-05-20,P006,Toor Dal 1kg,Pulses,8,165.0,Wednesday,31,synthetic,False,False
+2026-05-20,P007,Assam Tea Pack 250g,Beverages,9,120.0,Wednesday,34,synthetic,False,False
+2026-05-20,P008,Cream Biscuits 150g,Snacks,8,25.0,Wednesday,165,synthetic,False,False
+2026-05-20,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Wednesday,17,synthetic,False,False
+2026-05-20,P010,Bath Soap 125g,Personal Care,5,42.0,Wednesday,34,synthetic,False,False
+2026-05-21,P001,Full Cream Milk 500ml,Dairy,24,34.0,Thursday,181,synthetic,False,False
+2026-05-21,P002,Curd Pouch 400g,Dairy,9,36.0,Thursday,60,synthetic,False,False
+2026-05-21,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Thursday,26,synthetic,False,False
+2026-05-21,P004,Sona Masoori Rice 5kg,Grains & Flour,7,294.5,Thursday,23,synthetic,False,False
+2026-05-21,P005,Sunflower Cooking Oil 1L,Cooking Oil,3,145.0,Thursday,43,synthetic,False,False
+2026-05-21,P006,Toor Dal 1kg,Pulses,8,165.0,Thursday,23,synthetic,False,False
+2026-05-21,P007,Assam Tea Pack 250g,Beverages,5,120.0,Thursday,25,synthetic,False,False
+2026-05-21,P008,Cream Biscuits 150g,Snacks,29,25.0,Thursday,157,synthetic,False,False
+2026-05-21,P009,Turmeric Powder 200g,Spices & Condiments,2,68.0,Thursday,14,synthetic,False,False
+2026-05-21,P010,Bath Soap 125g,Personal Care,6,42.0,Thursday,92,synthetic,False,False
+2026-05-22,P001,Full Cream Milk 500ml,Dairy,21,34.0,Friday,157,synthetic,False,False
+2026-05-22,P002,Curd Pouch 400g,Dairy,13,36.0,Friday,51,synthetic,False,False
+2026-05-22,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Friday,22,synthetic,False,False
+2026-05-22,P004,Sona Masoori Rice 5kg,Grains & Flour,7,310.0,Friday,16,synthetic,False,False
+2026-05-22,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Friday,40,synthetic,False,False
+2026-05-22,P006,Toor Dal 1kg,Pulses,6,165.0,Friday,15,synthetic,False,False
+2026-05-22,P007,Assam Tea Pack 250g,Beverages,7,120.0,Friday,68,synthetic,False,False
+2026-05-22,P008,Cream Biscuits 150g,Snacks,26,25.0,Friday,128,synthetic,False,False
+2026-05-22,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Friday,42,synthetic,False,False
+2026-05-22,P010,Bath Soap 125g,Personal Care,16,42.0,Friday,86,synthetic,False,False
+2026-05-23,P001,Full Cream Milk 500ml,Dairy,46,34.0,Saturday,136,synthetic,False,False
+2026-05-23,P002,Curd Pouch 400g,Dairy,13,36.0,Saturday,108,synthetic,False,False
+2026-05-23,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Saturday,16,synthetic,False,False
+2026-05-23,P004,Sona Masoori Rice 5kg,Grains & Flour,1,310.0,Saturday,9,synthetic,False,False
+2026-05-23,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Saturday,33,synthetic,False,False
+2026-05-23,P006,Toor Dal 1kg,Pulses,10,165.0,Saturday,51,synthetic,False,False
+2026-05-23,P007,Assam Tea Pack 250g,Beverages,12,120.0,Saturday,61,synthetic,False,False
+2026-05-23,P008,Cream Biscuits 150g,Snacks,25,25.0,Saturday,102,synthetic,False,False
+2026-05-23,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Saturday,39,synthetic,False,False
+2026-05-23,P010,Bath Soap 125g,Personal Care,5,42.0,Saturday,70,synthetic,False,False
+2026-05-24,P001,Full Cream Milk 500ml,Dairy,29,34.0,Sunday,90,synthetic,False,False
+2026-05-24,P002,Curd Pouch 400g,Dairy,15,36.0,Sunday,95,synthetic,False,False
+2026-05-24,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Sunday,48,synthetic,False,False
+2026-05-24,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Sunday,40,synthetic,False,False
+2026-05-24,P005,Sunflower Cooking Oil 1L,Cooking Oil,9,145.0,Sunday,27,synthetic,False,False
+2026-05-24,P006,Toor Dal 1kg,Pulses,10,165.0,Sunday,41,synthetic,False,False
+2026-05-24,P007,Assam Tea Pack 250g,Beverages,9,120.0,Sunday,49,synthetic,False,False
+2026-05-24,P008,Cream Biscuits 150g,Snacks,33,25.0,Sunday,77,synthetic,False,False
+2026-05-24,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Sunday,34,synthetic,False,False
+2026-05-24,P010,Bath Soap 125g,Personal Care,17,42.0,Sunday,65,synthetic,False,False
+2026-05-25,P001,Full Cream Milk 500ml,Dairy,16,34.0,Monday,61,synthetic,False,False
+2026-05-25,P002,Curd Pouch 400g,Dairy,15,36.0,Monday,80,synthetic,False,False
+2026-05-25,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Monday,45,synthetic,False,False
+2026-05-25,P004,Sona Masoori Rice 5kg,Grains & Flour,7,294.5,Monday,37,synthetic,False,False
+2026-05-25,P005,Sunflower Cooking Oil 1L,Cooking Oil,12,145.0,Monday,18,synthetic,False,False
+2026-05-25,P006,Toor Dal 1kg,Pulses,0,165.0,Monday,31,synthetic,False,False
+2026-05-25,P007,Assam Tea Pack 250g,Beverages,11,120.0,Monday,40,synthetic,False,False
+2026-05-25,P008,Cream Biscuits 150g,Snacks,11,25.0,Monday,44,synthetic,False,False
+2026-05-25,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Monday,34,synthetic,False,False
+2026-05-25,P010,Bath Soap 125g,Personal Care,12,42.0,Monday,48,synthetic,False,False
+2026-05-26,P001,Full Cream Milk 500ml,Dairy,27,34.0,Tuesday,45,synthetic,False,False
+2026-05-26,P002,Curd Pouch 400g,Dairy,12,36.0,Tuesday,65,synthetic,False,False
+2026-05-26,P003,Whole Wheat Atta 5kg,Grains & Flour,2,265.0,Tuesday,42,synthetic,False,False
+2026-05-26,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Tuesday,30,synthetic,False,False
+2026-05-26,P005,Sunflower Cooking Oil 1L,Cooking Oil,5,145.0,Tuesday,48,synthetic,False,False
+2026-05-26,P006,Toor Dal 1kg,Pulses,6,165.0,Tuesday,31,synthetic,False,False
+2026-05-26,P007,Assam Tea Pack 250g,Beverages,5,120.0,Tuesday,29,synthetic,False,False
+2026-05-26,P008,Cream Biscuits 150g,Snacks,13,25.0,Tuesday,141,synthetic,False,False
+2026-05-26,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Tuesday,31,synthetic,False,False
+2026-05-26,P010,Bath Soap 125g,Personal Care,9,42.0,Tuesday,36,synthetic,False,False
+2026-05-27,P001,Full Cream Milk 500ml,Dairy,18,34.0,Wednesday,18,synthetic,False,False
+2026-05-27,P002,Curd Pouch 400g,Dairy,13,36.0,Wednesday,53,synthetic,False,False
+2026-05-27,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Wednesday,40,synthetic,False,False
+2026-05-27,P004,Sona Masoori Rice 5kg,Grains & Flour,1,310.0,Wednesday,25,synthetic,False,False
+2026-05-27,P005,Sunflower Cooking Oil 1L,Cooking Oil,0,145.0,Wednesday,43,synthetic,False,False
+2026-05-27,P006,Toor Dal 1kg,Pulses,8,165.0,Wednesday,25,synthetic,False,False
+2026-05-27,P007,Assam Tea Pack 250g,Beverages,7,114.0,Wednesday,72,synthetic,False,False
+2026-05-27,P008,Cream Biscuits 150g,Snacks,15,25.0,Wednesday,128,synthetic,False,False
+2026-05-27,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Wednesday,31,synthetic,False,False
+2026-05-27,P010,Bath Soap 125g,Personal Care,10,42.0,Wednesday,27,synthetic,False,False
+2026-05-28,P001,Full Cream Milk 500ml,Dairy,29,34.0,Thursday,140,synthetic,False,False
+2026-05-28,P002,Curd Pouch 400g,Dairy,11,36.0,Thursday,110,synthetic,False,False
+2026-05-28,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Thursday,36,synthetic,False,False
+2026-05-28,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Thursday,24,synthetic,False,False
+2026-05-28,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Thursday,43,synthetic,False,False
+2026-05-28,P006,Toor Dal 1kg,Pulses,4,165.0,Thursday,17,synthetic,False,False
+2026-05-28,P007,Assam Tea Pack 250g,Beverages,9,120.0,Thursday,65,synthetic,False,False
+2026-05-28,P008,Cream Biscuits 150g,Snacks,13,25.0,Thursday,113,synthetic,False,False
+2026-05-28,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Thursday,31,synthetic,False,False
+2026-05-28,P010,Bath Soap 125g,Personal Care,11,42.0,Thursday,80,synthetic,False,False
+2026-05-29,P001,Full Cream Milk 500ml,Dairy,33,34.0,Friday,111,synthetic,False,False
+2026-05-29,P002,Curd Pouch 400g,Dairy,20,36.0,Friday,99,synthetic,False,False
+2026-05-29,P003,Whole Wheat Atta 5kg,Grains & Flour,9,265.0,Friday,29,synthetic,False,False
+2026-05-29,P004,Sona Masoori Rice 5kg,Grains & Flour,9,310.0,Friday,18,synthetic,False,False
+2026-05-29,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Friday,35,synthetic,False,False
+2026-05-29,P006,Toor Dal 1kg,Pulses,9,165.0,Friday,55,synthetic,False,False
+2026-05-29,P007,Assam Tea Pack 250g,Beverages,13,120.0,Friday,56,synthetic,False,False
+2026-05-29,P008,Cream Biscuits 150g,Snacks,30,25.0,Friday,100,synthetic,False,False
+2026-05-29,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Friday,27,synthetic,False,False
+2026-05-29,P010,Bath Soap 125g,Personal Care,7,42.0,Friday,69,synthetic,False,False
+2026-05-30,P001,Full Cream Milk 500ml,Dairy,43,34.0,Saturday,218,synthetic,False,False
+2026-05-30,P002,Curd Pouch 400g,Dairy,24,36.0,Saturday,79,synthetic,False,False
+2026-05-30,P003,Whole Wheat Atta 5kg,Grains & Flour,9,265.0,Saturday,20,synthetic,False,False
+2026-05-30,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Saturday,9,synthetic,False,False
+2026-05-30,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Saturday,29,synthetic,False,False
+2026-05-30,P006,Toor Dal 1kg,Pulses,9,165.0,Saturday,46,synthetic,False,False
+2026-05-30,P007,Assam Tea Pack 250g,Beverages,12,120.0,Saturday,43,synthetic,False,False
+2026-05-30,P008,Cream Biscuits 150g,Snacks,21,25.0,Saturday,70,synthetic,False,False
+2026-05-30,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Saturday,23,synthetic,False,False
+2026-05-30,P010,Bath Soap 125g,Personal Care,8,42.0,Saturday,62,synthetic,False,False
+2026-05-31,P001,Full Cream Milk 500ml,Dairy,29,34.0,Sunday,175,synthetic,False,False
+2026-05-31,P002,Curd Pouch 400g,Dairy,22,36.0,Sunday,55,synthetic,False,False
+2026-05-31,P003,Whole Wheat Atta 5kg,Grains & Flour,10,265.0,Sunday,11,synthetic,False,False
+2026-05-31,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Sunday,3,synthetic,False,False
+2026-05-31,P005,Sunflower Cooking Oil 1L,Cooking Oil,3,145.0,Sunday,23,synthetic,False,False
+2026-05-31,P006,Toor Dal 1kg,Pulses,7,165.0,Sunday,37,synthetic,False,False
+2026-05-31,P007,Assam Tea Pack 250g,Beverages,12,120.0,Sunday,31,synthetic,False,False
+2026-05-31,P008,Cream Biscuits 150g,Snacks,14,25.0,Sunday,157,synthetic,False,False
+2026-05-31,P009,Turmeric Powder 200g,Spices & Condiments,8,68.0,Sunday,18,synthetic,False,False
+2026-05-31,P010,Bath Soap 125g,Personal Care,18,42.0,Sunday,54,synthetic,False,False
+2026-06-01,P001,Full Cream Milk 500ml,Dairy,25,34.0,Monday,146,synthetic,False,False
+2026-06-01,P002,Curd Pouch 400g,Dairy,9,36.0,Monday,103,synthetic,False,False
+2026-06-01,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Monday,37,synthetic,False,False
+2026-06-01,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Monday,0,synthetic,True,False
+2026-06-01,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Monday,62,synthetic,False,False
+2026-06-01,P006,Toor Dal 1kg,Pulses,11,165.0,Monday,30,synthetic,False,False
+2026-06-01,P007,Assam Tea Pack 250g,Beverages,4,120.0,Monday,19,synthetic,False,False
+2026-06-01,P008,Cream Biscuits 150g,Snacks,22,25.0,Monday,143,synthetic,False,False
+2026-06-01,P009,Turmeric Powder 200g,Spices & Condiments,2,68.0,Monday,10,synthetic,False,False
+2026-06-01,P010,Bath Soap 125g,Personal Care,13,42.0,Monday,36,synthetic,False,False
+2026-06-02,P001,Full Cream Milk 500ml,Dairy,29,34.0,Tuesday,121,synthetic,False,False
+2026-06-02,P002,Curd Pouch 400g,Dairy,15,36.0,Tuesday,94,synthetic,False,False
+2026-06-02,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Tuesday,37,synthetic,False,False
+2026-06-02,P004,Sona Masoori Rice 5kg,Grains & Flour,0,294.5,Tuesday,0,synthetic,True,False
+2026-06-02,P005,Sunflower Cooking Oil 1L,Cooking Oil,0,145.0,Tuesday,52,synthetic,False,False
+2026-06-02,P006,Toor Dal 1kg,Pulses,4,165.0,Tuesday,19,synthetic,False,False
+2026-06-02,P007,Assam Tea Pack 250g,Beverages,4,120.0,Tuesday,63,synthetic,False,False
+2026-06-02,P008,Cream Biscuits 150g,Snacks,13,25.0,Tuesday,121,synthetic,False,False
+2026-06-02,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Tuesday,8,synthetic,False,False
+2026-06-02,P010,Bath Soap 125g,Personal Care,0,42.0,Tuesday,23,synthetic,False,False
+2026-06-03,P001,Full Cream Milk 500ml,Dairy,28,34.0,Wednesday,92,synthetic,False,False
+2026-06-03,P002,Curd Pouch 400g,Dairy,9,36.0,Wednesday,79,synthetic,False,False
+2026-06-03,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Wednesday,32,synthetic,False,False
+2026-06-03,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Wednesday,32,synthetic,False,False
+2026-06-03,P005,Sunflower Cooking Oil 1L,Cooking Oil,5,145.0,Wednesday,52,synthetic,False,False
+2026-06-03,P006,Toor Dal 1kg,Pulses,7,165.0,Wednesday,15,synthetic,False,False
+2026-06-03,P007,Assam Tea Pack 250g,Beverages,5,120.0,Wednesday,59,synthetic,False,False
+2026-06-03,P008,Cream Biscuits 150g,Snacks,18,25.0,Wednesday,108,synthetic,False,False
+2026-06-03,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Wednesday,34,synthetic,False,False
+2026-06-03,P010,Bath Soap 125g,Personal Care,0,42.0,Wednesday,86,synthetic,False,False
+2026-06-04,P001,Full Cream Milk 500ml,Dairy,39,34.0,Thursday,64,synthetic,False,False
+2026-06-04,P002,Curd Pouch 400g,Dairy,10,36.0,Thursday,70,synthetic,False,False
+2026-06-04,P003,Whole Wheat Atta 5kg,Grains & Flour,2,265.0,Thursday,28,synthetic,False,False
+2026-06-04,P004,Sona Masoori Rice 5kg,Grains & Flour,7,310.0,Thursday,28,synthetic,False,False
+2026-06-04,P005,Sunflower Cooking Oil 1L,Cooking Oil,5,145.0,Thursday,47,synthetic,False,False
+2026-06-04,P006,Toor Dal 1kg,Pulses,10,165.0,Thursday,50,synthetic,False,False
+2026-06-04,P007,Assam Tea Pack 250g,Beverages,5,120.0,Thursday,54,synthetic,False,False
+2026-06-04,P008,Cream Biscuits 150g,Snacks,19,25.0,Thursday,90,synthetic,False,False
+2026-06-04,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Thursday,34,synthetic,False,False
+2026-06-04,P010,Bath Soap 125g,Personal Care,11,42.0,Thursday,86,synthetic,False,False
+2026-06-05,P001,Full Cream Milk 500ml,Dairy,25,34.0,Friday,25,synthetic,False,False
+2026-06-05,P002,Curd Pouch 400g,Dairy,23,36.0,Friday,60,synthetic,False,False
+2026-06-05,P003,Whole Wheat Atta 5kg,Grains & Flour,8,265.0,Friday,26,synthetic,False,False
+2026-06-05,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Friday,21,synthetic,False,False
+2026-06-05,P005,Sunflower Cooking Oil 1L,Cooking Oil,29,145.0,Friday,42,synthetic,False,True
+2026-06-05,P006,Toor Dal 1kg,Pulses,8,165.0,Friday,40,synthetic,False,False
+2026-06-05,P007,Assam Tea Pack 250g,Beverages,3,120.0,Friday,49,synthetic,False,False
+2026-06-05,P008,Cream Biscuits 150g,Snacks,18,25.0,Friday,71,synthetic,False,False
+2026-06-05,P009,Turmeric Powder 200g,Spices & Condiments,1,68.0,Friday,34,synthetic,False,False
+2026-06-05,P010,Bath Soap 125g,Personal Care,12,39.9,Friday,75,synthetic,False,False
+2026-06-06,P001,Full Cream Milk 500ml,Dairy,0,34.0,Saturday,0,synthetic,True,False
+2026-06-06,P002,Curd Pouch 400g,Dairy,13,36.0,Saturday,37,synthetic,False,False
+2026-06-06,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Saturday,18,synthetic,False,False
+2026-06-06,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Saturday,17,synthetic,False,False
+2026-06-06,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Saturday,13,synthetic,False,False
+2026-06-06,P006,Toor Dal 1kg,Pulses,5,165.0,Saturday,32,synthetic,False,False
+2026-06-06,P007,Assam Tea Pack 250g,Beverages,7,120.0,Saturday,46,synthetic,False,False
+2026-06-06,P008,Cream Biscuits 150g,Snacks,27,25.0,Saturday,53,synthetic,False,False
+2026-06-06,P009,Turmeric Powder 200g,Spices & Condiments,2,68.0,Saturday,33,synthetic,False,False
+2026-06-06,P010,Bath Soap 125g,Personal Care,17,39.9,Saturday,63,synthetic,False,False
+2026-06-07,P001,Full Cream Milk 500ml,Dairy,40,34.0,Sunday,140,synthetic,False,False
+2026-06-07,P002,Curd Pouch 400g,Dairy,19,36.0,Sunday,24,synthetic,False,False
+2026-06-07,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Sunday,14,synthetic,False,False
+2026-06-07,P004,Sona Masoori Rice 5kg,Grains & Flour,7,310.0,Sunday,45,synthetic,False,False
+2026-06-07,P005,Sunflower Cooking Oil 1L,Cooking Oil,3,145.0,Sunday,3,synthetic,False,False
+2026-06-07,P006,Toor Dal 1kg,Pulses,6,165.0,Sunday,27,synthetic,False,False
+2026-06-07,P007,Assam Tea Pack 250g,Beverages,12,120.0,Sunday,39,synthetic,False,False
+2026-06-07,P008,Cream Biscuits 150g,Snacks,26,25.0,Sunday,26,synthetic,False,False
+2026-06-07,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Sunday,31,synthetic,False,False
+2026-06-07,P010,Bath Soap 125g,Personal Care,16,42.0,Sunday,46,synthetic,False,False
+2026-06-08,P001,Full Cream Milk 500ml,Dairy,23,34.0,Monday,100,synthetic,False,False
+2026-06-08,P002,Curd Pouch 400g,Dairy,5,36.0,Monday,5,synthetic,False,False
+2026-06-08,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Monday,50,synthetic,False,False
+2026-06-08,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Monday,38,synthetic,False,False
+2026-06-08,P005,Sunflower Cooking Oil 1L,Cooking Oil,0,145.0,Monday,0,synthetic,True,False
+2026-06-08,P006,Toor Dal 1kg,Pulses,10,165.0,Monday,21,synthetic,False,False
+2026-06-08,P007,Assam Tea Pack 250g,Beverages,5,120.0,Monday,27,synthetic,False,False
+2026-06-08,P008,Cream Biscuits 150g,Snacks,0,25.0,Monday,0,synthetic,True,False
+2026-06-08,P009,Turmeric Powder 200g,Spices & Condiments,7,68.0,Monday,26,synthetic,False,False
+2026-06-08,P010,Bath Soap 125g,Personal Care,15,42.0,Monday,30,synthetic,False,False
+2026-06-09,P001,Full Cream Milk 500ml,Dairy,27,34.0,Tuesday,217,synthetic,False,False
+2026-06-09,P002,Curd Pouch 400g,Dairy,10,36.0,Tuesday,70,synthetic,False,False
+2026-06-09,P003,Whole Wheat Atta 5kg,Grains & Flour,7,251.75,Tuesday,50,synthetic,False,False
+2026-06-09,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Tuesday,34,synthetic,False,False
+2026-06-09,P005,Sunflower Cooking Oil 1L,Cooking Oil,0,137.75,Tuesday,0,synthetic,True,False
+2026-06-09,P006,Toor Dal 1kg,Pulses,6,165.0,Tuesday,53,synthetic,False,False
+2026-06-09,P007,Assam Tea Pack 250g,Beverages,6,120.0,Tuesday,70,synthetic,False,False
+2026-06-09,P008,Cream Biscuits 150g,Snacks,0,25.0,Tuesday,0,synthetic,True,False
+2026-06-09,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Tuesday,19,synthetic,False,False
+2026-06-09,P010,Bath Soap 125g,Personal Care,3,42.0,Tuesday,15,synthetic,False,False
+2026-06-10,P001,Full Cream Milk 500ml,Dairy,26,34.0,Wednesday,190,synthetic,False,False
+2026-06-10,P002,Curd Pouch 400g,Dairy,14,36.0,Wednesday,60,synthetic,False,False
+2026-06-10,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Wednesday,43,synthetic,False,False
+2026-06-10,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Wednesday,34,synthetic,False,False
+2026-06-10,P005,Sunflower Cooking Oil 1L,Cooking Oil,5,145.0,Wednesday,42,synthetic,False,False
+2026-06-10,P006,Toor Dal 1kg,Pulses,0,165.0,Wednesday,47,synthetic,False,False
+2026-06-10,P007,Assam Tea Pack 250g,Beverages,11,120.0,Wednesday,64,synthetic,False,False
+2026-06-10,P008,Cream Biscuits 150g,Snacks,9,25.0,Wednesday,108,synthetic,False,False
+2026-06-10,P009,Turmeric Powder 200g,Spices & Condiments,8,68.0,Wednesday,19,synthetic,False,False
+2026-06-10,P010,Bath Soap 125g,Personal Care,3,42.0,Wednesday,75,synthetic,False,False
+2026-06-11,P001,Full Cream Milk 500ml,Dairy,37,34.0,Thursday,164,synthetic,False,False
+2026-06-11,P002,Curd Pouch 400g,Dairy,9,36.0,Thursday,46,synthetic,False,False
+2026-06-11,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Thursday,36,synthetic,False,False
+2026-06-11,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Thursday,29,synthetic,False,False
+2026-06-11,P005,Sunflower Cooking Oil 1L,Cooking Oil,4,145.0,Thursday,37,synthetic,False,False
+2026-06-11,P006,Toor Dal 1kg,Pulses,5,165.0,Thursday,47,synthetic,False,False
+2026-06-11,P007,Assam Tea Pack 250g,Beverages,0,114.0,Thursday,53,synthetic,False,False
+2026-06-11,P008,Cream Biscuits 150g,Snacks,15,25.0,Thursday,99,synthetic,False,False
+2026-06-11,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Thursday,11,synthetic,False,False
+2026-06-11,P010,Bath Soap 125g,Personal Care,11,42.0,Thursday,72,synthetic,False,False
+2026-06-12,P001,Full Cream Milk 500ml,Dairy,24,34.0,Friday,127,synthetic,False,False
+2026-06-12,P002,Curd Pouch 400g,Dairy,17,36.0,Friday,107,synthetic,False,False
+2026-06-12,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Friday,30,synthetic,False,False
+2026-06-12,P004,Sona Masoori Rice 5kg,Grains & Flour,5,294.5,Friday,27,synthetic,False,False
+2026-06-12,P005,Sunflower Cooking Oil 1L,Cooking Oil,0,145.0,Friday,33,synthetic,False,False
+2026-06-12,P006,Toor Dal 1kg,Pulses,0,165.0,Friday,42,synthetic,False,False
+2026-06-12,P007,Assam Tea Pack 250g,Beverages,1,120.0,Friday,53,synthetic,False,False
+2026-06-12,P008,Cream Biscuits 150g,Snacks,22,25.0,Friday,84,synthetic,False,False
+2026-06-12,P009,Turmeric Powder 200g,Spices & Condiments,8,68.0,Friday,41,synthetic,False,False
+2026-06-12,P010,Bath Soap 125g,Personal Care,6,42.0,Friday,61,synthetic,False,False
+2026-06-13,P001,Full Cream Milk 500ml,Dairy,56,34.0,Saturday,103,synthetic,False,False
+2026-06-13,P002,Curd Pouch 400g,Dairy,14,36.0,Saturday,90,synthetic,False,False
+2026-06-13,P003,Whole Wheat Atta 5kg,Grains & Flour,6,251.75,Saturday,30,synthetic,False,False
+2026-06-13,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Saturday,22,synthetic,False,False
+2026-06-13,P005,Sunflower Cooking Oil 1L,Cooking Oil,12,145.0,Saturday,33,synthetic,False,False
+2026-06-13,P006,Toor Dal 1kg,Pulses,7,165.0,Saturday,42,synthetic,False,False
+2026-06-13,P007,Assam Tea Pack 250g,Beverages,14,120.0,Saturday,52,synthetic,False,False
+2026-06-13,P008,Cream Biscuits 150g,Snacks,36,25.0,Saturday,62,synthetic,False,False
+2026-06-13,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Saturday,33,synthetic,False,False
+2026-06-13,P010,Bath Soap 125g,Personal Care,6,42.0,Saturday,55,synthetic,False,False
+2026-06-14,P001,Full Cream Milk 500ml,Dairy,30,34.0,Sunday,187,synthetic,False,False
+2026-06-14,P002,Curd Pouch 400g,Dairy,19,36.0,Sunday,76,synthetic,False,False
+2026-06-14,P003,Whole Wheat Atta 5kg,Grains & Flour,9,265.0,Sunday,24,synthetic,False,False
+2026-06-14,P004,Sona Masoori Rice 5kg,Grains & Flour,7,310.0,Sunday,22,synthetic,False,False
+2026-06-14,P005,Sunflower Cooking Oil 1L,Cooking Oil,12,145.0,Sunday,21,synthetic,False,False
+2026-06-14,P006,Toor Dal 1kg,Pulses,4,165.0,Sunday,35,synthetic,False,False
+2026-06-14,P007,Assam Tea Pack 250g,Beverages,14,120.0,Sunday,38,synthetic,False,False
+2026-06-14,P008,Cream Biscuits 150g,Snacks,35,25.0,Sunday,134,synthetic,False,False
+2026-06-14,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Sunday,29,synthetic,False,False
+2026-06-14,P010,Bath Soap 125g,Personal Care,14,42.0,Sunday,49,synthetic,False,False
+2026-06-15,P001,Full Cream Milk 500ml,Dairy,22,34.0,Monday,157,synthetic,False,False
+2026-06-15,P002,Curd Pouch 400g,Dairy,6,36.0,Monday,57,synthetic,False,False
+2026-06-15,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Monday,15,synthetic,False,False
+2026-06-15,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Monday,15,synthetic,False,False
+2026-06-15,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Monday,51,synthetic,False,False
+2026-06-15,P006,Toor Dal 1kg,Pulses,7,165.0,Monday,31,synthetic,False,False
+2026-06-15,P007,Assam Tea Pack 250g,Beverages,7,120.0,Monday,24,synthetic,False,False
+2026-06-15,P008,Cream Biscuits 150g,Snacks,28,25.0,Monday,99,synthetic,False,False
+2026-06-15,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Monday,25,synthetic,False,False
+2026-06-15,P010,Bath Soap 125g,Personal Care,12,42.0,Monday,35,synthetic,False,False
+2026-06-16,P001,Full Cream Milk 500ml,Dairy,25,34.0,Tuesday,135,synthetic,False,False
+2026-06-16,P002,Curd Pouch 400g,Dairy,17,36.0,Tuesday,51,synthetic,False,False
+2026-06-16,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Tuesday,45,synthetic,False,False
+2026-06-16,P004,Sona Masoori Rice 5kg,Grains & Flour,1,310.0,Tuesday,15,synthetic,False,False
+2026-06-16,P005,Sunflower Cooking Oil 1L,Cooking Oil,0,145.0,Tuesday,44,synthetic,False,False
+2026-06-16,P006,Toor Dal 1kg,Pulses,5,165.0,Tuesday,24,synthetic,False,False
+2026-06-16,P007,Assam Tea Pack 250g,Beverages,5,120.0,Tuesday,17,synthetic,False,False
+2026-06-16,P008,Cream Biscuits 150g,Snacks,11,25.0,Tuesday,71,synthetic,False,False
+2026-06-16,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Tuesday,25,synthetic,False,False
+2026-06-16,P010,Bath Soap 125g,Personal Care,0,42.0,Tuesday,23,synthetic,False,False
+2026-06-17,P001,Full Cream Milk 500ml,Dairy,46,34.0,Wednesday,110,synthetic,False,False
+2026-06-17,P002,Curd Pouch 400g,Dairy,18,36.0,Wednesday,104,synthetic,False,False
+2026-06-17,P003,Whole Wheat Atta 5kg,Grains & Flour,11,265.0,Wednesday,40,synthetic,False,False
+2026-06-17,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Wednesday,46,synthetic,False,False
+2026-06-17,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Wednesday,44,synthetic,False,False
+2026-06-17,P006,Toor Dal 1kg,Pulses,5,165.0,Wednesday,19,synthetic,False,False
+2026-06-17,P007,Assam Tea Pack 250g,Beverages,10,120.0,Wednesday,12,synthetic,False,False
+2026-06-17,P008,Cream Biscuits 150g,Snacks,18,25.0,Wednesday,60,synthetic,False,False
+2026-06-17,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Wednesday,21,synthetic,False,False
+2026-06-17,P010,Bath Soap 125g,Personal Care,8,42.0,Wednesday,86,synthetic,False,False
+2026-06-18,P001,Full Cream Milk 500ml,Dairy,31,34.0,Thursday,64,synthetic,False,False
+2026-06-18,P002,Curd Pouch 400g,Dairy,9,36.0,Thursday,86,synthetic,False,False
+2026-06-18,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Thursday,29,synthetic,False,False
+2026-06-18,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Thursday,43,synthetic,False,False
+2026-06-18,P005,Sunflower Cooking Oil 1L,Cooking Oil,2,145.0,Thursday,38,synthetic,False,False
+2026-06-18,P006,Toor Dal 1kg,Pulses,4,165.0,Thursday,56,synthetic,False,False
+2026-06-18,P007,Assam Tea Pack 250g,Beverages,2,120.0,Thursday,2,synthetic,False,False
+2026-06-18,P008,Cream Biscuits 150g,Snacks,23,25.0,Thursday,42,synthetic,False,False
+2026-06-18,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Thursday,18,synthetic,False,False
+2026-06-18,P010,Bath Soap 125g,Personal Care,16,42.0,Thursday,78,synthetic,False,False
+2026-06-19,P001,Full Cream Milk 500ml,Dairy,25,34.0,Friday,33,synthetic,False,False
+2026-06-19,P002,Curd Pouch 400g,Dairy,16,36.0,Friday,77,synthetic,False,False
+2026-06-19,P003,Whole Wheat Atta 5kg,Grains & Flour,9,265.0,Friday,25,synthetic,False,False
+2026-06-19,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Friday,39,synthetic,False,False
+2026-06-19,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Friday,36,synthetic,False,False
+2026-06-19,P006,Toor Dal 1kg,Pulses,9,165.0,Friday,52,synthetic,False,False
+2026-06-19,P007,Assam Tea Pack 250g,Beverages,8,120.0,Friday,48,synthetic,False,False
+2026-06-19,P008,Cream Biscuits 150g,Snacks,15,25.0,Friday,19,synthetic,False,False
+2026-06-19,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Friday,18,synthetic,False,False
+2026-06-19,P010,Bath Soap 125g,Personal Care,8,42.0,Friday,62,synthetic,False,False
+2026-06-20,P001,Full Cream Milk 500ml,Dairy,8,34.0,Saturday,8,synthetic,False,False
+2026-06-20,P002,Curd Pouch 400g,Dairy,0,36.0,Saturday,61,synthetic,False,False
+2026-06-20,P003,Whole Wheat Atta 5kg,Grains & Flour,8,265.0,Saturday,16,synthetic,False,False
+2026-06-20,P004,Sona Masoori Rice 5kg,Grains & Flour,8,310.0,Saturday,34,synthetic,False,False
+2026-06-20,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Saturday,29,synthetic,False,False
+2026-06-20,P006,Toor Dal 1kg,Pulses,13,165.0,Saturday,43,synthetic,False,False
+2026-06-20,P007,Assam Tea Pack 250g,Beverages,9,120.0,Saturday,40,synthetic,False,False
+2026-06-20,P008,Cream Biscuits 150g,Snacks,4,25.0,Saturday,4,synthetic,False,False
+2026-06-20,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Saturday,48,synthetic,False,False
+2026-06-20,P010,Bath Soap 125g,Personal Care,4,42.0,Saturday,54,synthetic,False,False
+2026-06-21,P001,Full Cream Milk 500ml,Dairy,29,34.0,Sunday,140,synthetic,False,False
+2026-06-21,P002,Curd Pouch 400g,Dairy,13,36.0,Sunday,61,synthetic,False,False
+2026-06-21,P003,Whole Wheat Atta 5kg,Grains & Flour,8,265.0,Sunday,8,synthetic,False,False
+2026-06-21,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Sunday,26,synthetic,False,False
+2026-06-21,P005,Sunflower Cooking Oil 1L,Cooking Oil,15,145.0,Sunday,19,synthetic,False,False
+2026-06-21,P006,Toor Dal 1kg,Pulses,8,165.0,Sunday,30,synthetic,False,False
+2026-06-21,P007,Assam Tea Pack 250g,Beverages,12,120.0,Sunday,31,synthetic,False,False
+2026-06-21,P008,Cream Biscuits 150g,Snacks,29,25.0,Sunday,108,synthetic,False,False
+2026-06-21,P009,Turmeric Powder 200g,Spices & Condiments,10,68.0,Sunday,48,synthetic,False,False
+2026-06-21,P010,Bath Soap 125g,Personal Care,20,42.0,Sunday,50,synthetic,False,False
+2026-06-22,P001,Full Cream Milk 500ml,Dairy,27,34.0,Monday,111,synthetic,False,False
+2026-06-22,P002,Curd Pouch 400g,Dairy,14,36.0,Monday,48,synthetic,False,False
+2026-06-22,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Monday,36,synthetic,False,False
+2026-06-22,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Monday,20,synthetic,False,False
+2026-06-22,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,137.75,Monday,46,synthetic,False,False
+2026-06-22,P006,Toor Dal 1kg,Pulses,5,165.0,Monday,22,synthetic,False,False
+2026-06-22,P007,Assam Tea Pack 250g,Beverages,7,120.0,Monday,19,synthetic,False,False
+2026-06-22,P008,Cream Biscuits 150g,Snacks,12,25.0,Monday,79,synthetic,False,False
+2026-06-22,P009,Turmeric Powder 200g,Spices & Condiments,1,68.0,Monday,38,synthetic,False,False
+2026-06-22,P010,Bath Soap 125g,Personal Care,0,42.0,Monday,30,synthetic,False,False
+2026-06-23,P001,Full Cream Milk 500ml,Dairy,35,34.0,Tuesday,84,synthetic,False,False
+2026-06-23,P002,Curd Pouch 400g,Dairy,14,36.0,Tuesday,104,synthetic,False,False
+2026-06-23,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Tuesday,32,synthetic,False,False
+2026-06-23,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Tuesday,20,synthetic,False,False
+2026-06-23,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Tuesday,36,synthetic,False,False
+2026-06-23,P006,Toor Dal 1kg,Pulses,8,165.0,Tuesday,17,synthetic,False,False
+2026-06-23,P007,Assam Tea Pack 250g,Beverages,9,120.0,Tuesday,60,synthetic,False,False
+2026-06-23,P008,Cream Biscuits 150g,Snacks,19,25.0,Tuesday,67,synthetic,False,False
+2026-06-23,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Tuesday,37,synthetic,False,False
+2026-06-23,P010,Bath Soap 125g,Personal Care,14,42.0,Tuesday,30,synthetic,False,False
+2026-06-24,P001,Full Cream Milk 500ml,Dairy,45,34.0,Wednesday,189,synthetic,False,False
+2026-06-24,P002,Curd Pouch 400g,Dairy,0,36.0,Wednesday,90,synthetic,False,False
+2026-06-24,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Wednesday,27,synthetic,False,False
+2026-06-24,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Wednesday,50,synthetic,False,False
+2026-06-24,P005,Sunflower Cooking Oil 1L,Cooking Oil,0,145.0,Wednesday,29,synthetic,False,False
+2026-06-24,P006,Toor Dal 1kg,Pulses,3,165.0,Wednesday,51,synthetic,False,False
+2026-06-24,P007,Assam Tea Pack 250g,Beverages,6,120.0,Wednesday,51,synthetic,False,False
+2026-06-24,P008,Cream Biscuits 150g,Snacks,16,25.0,Wednesday,156,synthetic,False,False
+2026-06-24,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Wednesday,33,synthetic,False,False
+2026-06-24,P010,Bath Soap 125g,Personal Care,6,42.0,Wednesday,79,synthetic,False,False
+2026-06-25,P001,Full Cream Milk 500ml,Dairy,25,34.0,Thursday,144,synthetic,False,False
+2026-06-25,P002,Curd Pouch 400g,Dairy,12,36.0,Thursday,90,synthetic,False,False
+2026-06-25,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Thursday,24,synthetic,False,False
+2026-06-25,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Thursday,46,synthetic,False,False
+2026-06-25,P005,Sunflower Cooking Oil 1L,Cooking Oil,3,145.0,Thursday,29,synthetic,False,False
+2026-06-25,P006,Toor Dal 1kg,Pulses,3,165.0,Thursday,48,synthetic,False,False
+2026-06-25,P007,Assam Tea Pack 250g,Beverages,9,120.0,Thursday,45,synthetic,False,False
+2026-06-25,P008,Cream Biscuits 150g,Snacks,22,25.0,Thursday,140,synthetic,False,False
+2026-06-25,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Thursday,33,synthetic,False,False
+2026-06-25,P010,Bath Soap 125g,Personal Care,13,42.0,Thursday,73,synthetic,False,False
+2026-06-26,P001,Full Cream Milk 500ml,Dairy,24,34.0,Friday,119,synthetic,False,False
+2026-06-26,P002,Curd Pouch 400g,Dairy,14,36.0,Friday,78,synthetic,False,False
+2026-06-26,P003,Whole Wheat Atta 5kg,Grains & Flour,9,265.0,Friday,21,synthetic,False,False
+2026-06-26,P004,Sona Masoori Rice 5kg,Grains & Flour,8,310.0,Friday,43,synthetic,False,False
+2026-06-26,P005,Sunflower Cooking Oil 1L,Cooking Oil,13,145.0,Friday,26,synthetic,False,False
+2026-06-26,P006,Toor Dal 1kg,Pulses,12,165.0,Friday,45,synthetic,False,False
+2026-06-26,P007,Assam Tea Pack 250g,Beverages,11,120.0,Friday,36,synthetic,False,False
+2026-06-26,P008,Cream Biscuits 150g,Snacks,21,25.0,Friday,118,synthetic,False,False
+2026-06-26,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Friday,33,synthetic,False,False
+2026-06-26,P010,Bath Soap 125g,Personal Care,15,42.0,Friday,60,synthetic,False,False
+2026-06-27,P001,Full Cream Milk 500ml,Dairy,57,34.0,Saturday,95,synthetic,False,True
+2026-06-27,P002,Curd Pouch 400g,Dairy,22,36.0,Saturday,64,synthetic,False,False
+2026-06-27,P003,Whole Wheat Atta 5kg,Grains & Flour,2,265.0,Saturday,12,synthetic,False,False
+2026-06-27,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Saturday,35,synthetic,False,False
+2026-06-27,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Saturday,55,synthetic,False,False
+2026-06-27,P006,Toor Dal 1kg,Pulses,3,165.0,Saturday,33,synthetic,False,False
+2026-06-27,P007,Assam Tea Pack 250g,Beverages,11,120.0,Saturday,25,synthetic,False,False
+2026-06-27,P008,Cream Biscuits 150g,Snacks,25,25.0,Saturday,97,synthetic,False,False
+2026-06-27,P009,Turmeric Powder 200g,Spices & Condiments,1,68.0,Saturday,28,synthetic,False,False
+2026-06-27,P010,Bath Soap 125g,Personal Care,7,42.0,Saturday,45,synthetic,False,False
+2026-06-28,P001,Full Cream Milk 500ml,Dairy,47,34.0,Sunday,178,synthetic,False,False
+2026-06-28,P002,Curd Pouch 400g,Dairy,20,36.0,Sunday,112,synthetic,False,False
+2026-06-28,P003,Whole Wheat Atta 5kg,Grains & Flour,9,265.0,Sunday,10,synthetic,False,False
+2026-06-28,P004,Sona Masoori Rice 5kg,Grains & Flour,8,294.5,Sunday,32,synthetic,False,False
+2026-06-28,P005,Sunflower Cooking Oil 1L,Cooking Oil,15,145.0,Sunday,48,synthetic,False,False
+2026-06-28,P006,Toor Dal 1kg,Pulses,9,165.0,Sunday,30,synthetic,False,False
+2026-06-28,P007,Assam Tea Pack 250g,Beverages,8,120.0,Sunday,62,synthetic,False,False
+2026-06-28,P008,Cream Biscuits 150g,Snacks,28,25.0,Sunday,72,synthetic,False,False
+2026-06-28,P009,Turmeric Powder 200g,Spices & Condiments,7,68.0,Sunday,27,synthetic,False,False
+2026-06-28,P010,Bath Soap 125g,Personal Care,17,42.0,Sunday,38,synthetic,False,False
+2026-06-29,P001,Full Cream Milk 500ml,Dairy,20,34.0,Monday,131,synthetic,False,False
+2026-06-29,P002,Curd Pouch 400g,Dairy,19,36.0,Monday,92,synthetic,False,False
+2026-06-29,P003,Whole Wheat Atta 5kg,Grains & Flour,1,265.0,Monday,1,synthetic,False,False
+2026-06-29,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Monday,24,synthetic,False,False
+2026-06-29,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Monday,33,synthetic,False,False
+2026-06-29,P006,Toor Dal 1kg,Pulses,8,165.0,Monday,21,synthetic,False,False
+2026-06-29,P007,Assam Tea Pack 250g,Beverages,4,120.0,Monday,54,synthetic,False,False
+2026-06-29,P008,Cream Biscuits 150g,Snacks,22,25.0,Monday,44,synthetic,False,False
+2026-06-29,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Monday,20,synthetic,False,False
+2026-06-29,P010,Bath Soap 125g,Personal Care,14,42.0,Monday,21,synthetic,False,False
+2026-06-30,P001,Full Cream Milk 500ml,Dairy,36,34.0,Tuesday,111,synthetic,False,False
+2026-06-30,P002,Curd Pouch 400g,Dairy,9,36.0,Tuesday,73,synthetic,False,False
+2026-06-30,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Tuesday,36,synthetic,False,False
+2026-06-30,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Tuesday,22,synthetic,False,False
+2026-06-30,P005,Sunflower Cooking Oil 1L,Cooking Oil,9,145.0,Tuesday,23,synthetic,False,False
+2026-06-30,P006,Toor Dal 1kg,Pulses,5,165.0,Tuesday,13,synthetic,False,False
+2026-06-30,P007,Assam Tea Pack 250g,Beverages,0,120.0,Tuesday,50,synthetic,False,False
+2026-06-30,P008,Cream Biscuits 150g,Snacks,13,25.0,Tuesday,130,synthetic,False,False
+2026-06-30,P009,Turmeric Powder 200g,Spices & Condiments,1,68.0,Tuesday,17,synthetic,False,False
+2026-06-30,P010,Bath Soap 125g,Personal Care,5,42.0,Tuesday,70,synthetic,False,False
+2026-07-01,P001,Full Cream Milk 500ml,Dairy,16,34.0,Wednesday,215,synthetic,False,False
+2026-07-01,P002,Curd Pouch 400g,Dairy,9,36.0,Wednesday,64,synthetic,False,False
+2026-07-01,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Wednesday,31,synthetic,False,False
+2026-07-01,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Wednesday,17,synthetic,False,False
+2026-07-01,P005,Sunflower Cooking Oil 1L,Cooking Oil,12,145.0,Wednesday,56,synthetic,False,False
+2026-07-01,P006,Toor Dal 1kg,Pulses,9,165.0,Wednesday,50,synthetic,False,False
+2026-07-01,P007,Assam Tea Pack 250g,Beverages,10,120.0,Wednesday,50,synthetic,False,False
+2026-07-01,P008,Cream Biscuits 150g,Snacks,14,25.0,Wednesday,117,synthetic,False,False
+2026-07-01,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Wednesday,16,synthetic,False,False
+2026-07-01,P010,Bath Soap 125g,Personal Care,14,42.0,Wednesday,65,synthetic,False,False
+2026-07-02,P001,Full Cream Milk 500ml,Dairy,16,34.0,Thursday,199,synthetic,False,False
+2026-07-02,P002,Curd Pouch 400g,Dairy,6,36.0,Thursday,55,synthetic,False,False
+2026-07-02,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Thursday,26,synthetic,False,False
+2026-07-02,P004,Sona Masoori Rice 5kg,Grains & Flour,10,310.0,Thursday,12,synthetic,False,False
+2026-07-02,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Thursday,44,synthetic,False,False
+2026-07-02,P006,Toor Dal 1kg,Pulses,7,165.0,Thursday,41,synthetic,False,False
+2026-07-02,P007,Assam Tea Pack 250g,Beverages,10,120.0,Thursday,40,synthetic,False,False
+2026-07-02,P008,Cream Biscuits 150g,Snacks,15,25.0,Thursday,103,synthetic,False,False
+2026-07-02,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Thursday,43,synthetic,False,False
+2026-07-02,P010,Bath Soap 125g,Personal Care,7,42.0,Thursday,51,synthetic,False,False
+2026-07-03,P001,Full Cream Milk 500ml,Dairy,36,34.0,Friday,183,synthetic,False,False
+2026-07-03,P002,Curd Pouch 400g,Dairy,16,36.0,Friday,49,synthetic,False,False
+2026-07-03,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Friday,21,synthetic,False,False
+2026-07-03,P004,Sona Masoori Rice 5kg,Grains & Flour,10,310.0,Friday,34,synthetic,False,False
+2026-07-03,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Friday,36,synthetic,False,False
+2026-07-03,P006,Toor Dal 1kg,Pulses,0,165.0,Friday,34,synthetic,False,False
+2026-07-03,P007,Assam Tea Pack 250g,Beverages,5,120.0,Friday,30,synthetic,False,False
+2026-07-03,P008,Cream Biscuits 150g,Snacks,32,23.75,Friday,88,synthetic,False,False
+2026-07-03,P009,Turmeric Powder 200g,Spices & Condiments,7,68.0,Friday,39,synthetic,False,False
+2026-07-03,P010,Bath Soap 125g,Personal Care,19,42.0,Friday,44,synthetic,False,False
+2026-07-04,P001,Full Cream Milk 500ml,Dairy,29,34.0,Saturday,147,synthetic,False,False
+2026-07-04,P002,Curd Pouch 400g,Dairy,14,36.0,Saturday,103,synthetic,False,False
+2026-07-04,P003,Whole Wheat Atta 5kg,Grains & Flour,8,265.0,Saturday,14,synthetic,False,False
+2026-07-04,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Saturday,24,synthetic,False,False
+2026-07-04,P005,Sunflower Cooking Oil 1L,Cooking Oil,9,145.0,Saturday,28,synthetic,False,False
+2026-07-04,P006,Toor Dal 1kg,Pulses,6,165.0,Saturday,34,synthetic,False,False
+2026-07-04,P007,Assam Tea Pack 250g,Beverages,12,120.0,Saturday,25,synthetic,False,False
+2026-07-04,P008,Cream Biscuits 150g,Snacks,32,25.0,Saturday,56,synthetic,False,False
+2026-07-04,P009,Turmeric Powder 200g,Spices & Condiments,8,68.0,Saturday,32,synthetic,False,False
+2026-07-04,P010,Bath Soap 125g,Personal Care,12,42.0,Saturday,25,synthetic,False,False
+2026-07-05,P001,Full Cream Milk 500ml,Dairy,32,34.0,Sunday,118,synthetic,False,False
+2026-07-05,P002,Curd Pouch 400g,Dairy,15,36.0,Sunday,89,synthetic,False,False
+2026-07-05,P003,Whole Wheat Atta 5kg,Grains & Flour,15,265.0,Sunday,42,synthetic,False,True
+2026-07-05,P004,Sona Masoori Rice 5kg,Grains & Flour,11,310.0,Sunday,24,synthetic,False,False
+2026-07-05,P005,Sunflower Cooking Oil 1L,Cooking Oil,19,145.0,Sunday,19,synthetic,False,False
+2026-07-05,P006,Toor Dal 1kg,Pulses,13,165.0,Sunday,28,synthetic,False,False
+2026-07-05,P007,Assam Tea Pack 250g,Beverages,13,120.0,Sunday,13,synthetic,False,False
+2026-07-05,P008,Cream Biscuits 150g,Snacks,19,25.0,Sunday,132,synthetic,False,False
+2026-07-05,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Sunday,24,synthetic,False,False
+2026-07-05,P010,Bath Soap 125g,Personal Care,13,42.0,Sunday,13,synthetic,False,False
+2026-07-06,P001,Full Cream Milk 500ml,Dairy,28,34.0,Monday,86,synthetic,False,False
+2026-07-06,P002,Curd Pouch 400g,Dairy,19,36.0,Monday,74,synthetic,False,False
+2026-07-06,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Monday,27,synthetic,False,False
+2026-07-06,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Monday,13,synthetic,False,False
+2026-07-06,P005,Sunflower Cooking Oil 1L,Cooking Oil,1,145.0,Monday,42,synthetic,False,False
+2026-07-06,P006,Toor Dal 1kg,Pulses,5,165.0,Monday,15,synthetic,False,False
+2026-07-06,P007,Assam Tea Pack 250g,Beverages,0,120.0,Monday,0,synthetic,True,False
+2026-07-06,P008,Cream Biscuits 150g,Snacks,11,25.0,Monday,113,synthetic,False,False
+2026-07-06,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Monday,24,synthetic,False,False
+2026-07-06,P010,Bath Soap 125g,Personal Care,0,42.0,Monday,63,synthetic,False,False
+2026-07-07,P001,Full Cream Milk 500ml,Dairy,13,34.0,Tuesday,198,synthetic,False,False
+2026-07-07,P002,Curd Pouch 400g,Dairy,18,36.0,Tuesday,55,synthetic,False,False
+2026-07-07,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Tuesday,27,synthetic,False,False
+2026-07-07,P004,Sona Masoori Rice 5kg,Grains & Flour,1,310.0,Tuesday,10,synthetic,False,False
+2026-07-07,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Tuesday,41,synthetic,False,False
+2026-07-07,P006,Toor Dal 1kg,Pulses,8,165.0,Tuesday,10,synthetic,False,False
+2026-07-07,P007,Assam Tea Pack 250g,Beverages,3,120.0,Tuesday,48,synthetic,False,False
+2026-07-07,P008,Cream Biscuits 150g,Snacks,21,25.0,Tuesday,102,synthetic,False,False
+2026-07-07,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Tuesday,21,synthetic,False,False
+2026-07-07,P010,Bath Soap 125g,Personal Care,8,42.0,Tuesday,63,synthetic,False,False
+2026-07-08,P001,Full Cream Milk 500ml,Dairy,45,34.0,Wednesday,185,synthetic,False,False
+2026-07-08,P002,Curd Pouch 400g,Dairy,15,36.0,Wednesday,107,synthetic,False,False
+2026-07-08,P003,Whole Wheat Atta 5kg,Grains & Flour,12,265.0,Wednesday,22,synthetic,False,False
+2026-07-08,P004,Sona Masoori Rice 5kg,Grains & Flour,1,310.0,Wednesday,9,synthetic,False,False
+2026-07-08,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Wednesday,35,synthetic,False,False
+2026-07-08,P006,Toor Dal 1kg,Pulses,2,165.0,Wednesday,2,synthetic,False,False
+2026-07-08,P007,Assam Tea Pack 250g,Beverages,13,120.0,Wednesday,45,synthetic,False,False
+2026-07-08,P008,Cream Biscuits 150g,Snacks,30,25.0,Wednesday,81,synthetic,False,False
+2026-07-08,P009,Turmeric Powder 200g,Spices & Condiments,2,68.0,Wednesday,17,synthetic,False,False
+2026-07-08,P010,Bath Soap 125g,Personal Care,10,42.0,Wednesday,55,synthetic,False,False
+2026-07-09,P001,Full Cream Milk 500ml,Dairy,25,34.0,Thursday,140,synthetic,False,False
+2026-07-09,P002,Curd Pouch 400g,Dairy,10,36.0,Thursday,92,synthetic,False,False
+2026-07-09,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Thursday,10,synthetic,False,False
+2026-07-09,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Thursday,8,synthetic,False,False
+2026-07-09,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,137.75,Thursday,27,synthetic,False,False
+2026-07-09,P006,Toor Dal 1kg,Pulses,0,165.0,Thursday,0,synthetic,True,False
+2026-07-09,P007,Assam Tea Pack 250g,Beverages,6,120.0,Thursday,32,synthetic,False,False
+2026-07-09,P008,Cream Biscuits 150g,Snacks,21,25.0,Thursday,51,synthetic,False,False
+2026-07-09,P009,Turmeric Powder 200g,Spices & Condiments,1,68.0,Thursday,15,synthetic,False,False
+2026-07-09,P010,Bath Soap 125g,Personal Care,16,42.0,Thursday,45,synthetic,False,False
+2026-07-10,P001,Full Cream Milk 500ml,Dairy,49,34.0,Friday,115,synthetic,False,False
+2026-07-10,P002,Curd Pouch 400g,Dairy,24,36.0,Friday,82,synthetic,False,False
+2026-07-10,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Friday,39,synthetic,False,False
+2026-07-10,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Friday,4,synthetic,False,False
+2026-07-10,P005,Sunflower Cooking Oil 1L,Cooking Oil,12,145.0,Friday,21,synthetic,False,False
+2026-07-10,P006,Toor Dal 1kg,Pulses,9,165.0,Friday,42,synthetic,False,False
+2026-07-10,P007,Assam Tea Pack 250g,Beverages,8,120.0,Friday,26,synthetic,False,False
+2026-07-10,P008,Cream Biscuits 150g,Snacks,19,25.0,Friday,138,synthetic,False,False
+2026-07-10,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Friday,44,synthetic,False,False
+2026-07-10,P010,Bath Soap 125g,Personal Care,0,42.0,Friday,29,synthetic,False,False
+2026-07-11,P001,Full Cream Milk 500ml,Dairy,45,34.0,Saturday,206,synthetic,False,False
+2026-07-11,P002,Curd Pouch 400g,Dairy,25,36.0,Saturday,58,synthetic,False,False
+2026-07-11,P003,Whole Wheat Atta 5kg,Grains & Flour,14,265.0,Saturday,34,synthetic,False,True
+2026-07-11,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Saturday,32,synthetic,False,False
+2026-07-11,P005,Sunflower Cooking Oil 1L,Cooking Oil,15,145.0,Saturday,51,synthetic,False,False
+2026-07-11,P006,Toor Dal 1kg,Pulses,6,165.0,Saturday,33,synthetic,False,False
+2026-07-11,P007,Assam Tea Pack 250g,Beverages,7,120.0,Saturday,66,synthetic,False,False
+2026-07-11,P008,Cream Biscuits 150g,Snacks,11,25.0,Saturday,119,synthetic,False,False
+2026-07-11,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Saturday,44,synthetic,False,False
+2026-07-11,P010,Bath Soap 125g,Personal Care,9,42.0,Saturday,29,synthetic,False,False
+2026-07-12,P001,Full Cream Milk 500ml,Dairy,30,34.0,Sunday,161,synthetic,False,False
+2026-07-12,P002,Curd Pouch 400g,Dairy,24,36.0,Sunday,103,synthetic,False,False
+2026-07-12,P003,Whole Wheat Atta 5kg,Grains & Flour,10,265.0,Sunday,20,synthetic,False,False
+2026-07-12,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Sunday,27,synthetic,False,False
+2026-07-12,P005,Sunflower Cooking Oil 1L,Cooking Oil,4,145.0,Sunday,36,synthetic,False,False
+2026-07-12,P006,Toor Dal 1kg,Pulses,8,165.0,Sunday,27,synthetic,False,False
+2026-07-12,P007,Assam Tea Pack 250g,Beverages,10,120.0,Sunday,59,synthetic,False,False
+2026-07-12,P008,Cream Biscuits 150g,Snacks,31,25.0,Sunday,108,synthetic,False,False
+2026-07-12,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Sunday,40,synthetic,False,False
+2026-07-12,P010,Bath Soap 125g,Personal Care,9,42.0,Sunday,83,synthetic,False,False
+2026-07-13,P001,Full Cream Milk 500ml,Dairy,28,34.0,Monday,131,synthetic,False,False
+2026-07-13,P002,Curd Pouch 400g,Dairy,25,36.0,Monday,79,synthetic,False,False
+2026-07-13,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Monday,10,synthetic,False,False
+2026-07-13,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Monday,24,synthetic,False,False
+2026-07-13,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Monday,32,synthetic,False,False
+2026-07-13,P006,Toor Dal 1kg,Pulses,3,165.0,Monday,19,synthetic,False,False
+2026-07-13,P007,Assam Tea Pack 250g,Beverages,9,120.0,Monday,49,synthetic,False,False
+2026-07-13,P008,Cream Biscuits 150g,Snacks,19,25.0,Monday,77,synthetic,False,False
+2026-07-13,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Monday,35,synthetic,False,False
+2026-07-13,P010,Bath Soap 125g,Personal Care,14,42.0,Monday,74,synthetic,False,False
+2026-07-14,P001,Full Cream Milk 500ml,Dairy,20,34.0,Tuesday,103,synthetic,False,False
+2026-07-14,P002,Curd Pouch 400g,Dairy,0,36.0,Tuesday,54,synthetic,False,False
+2026-07-14,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Tuesday,43,synthetic,False,False
+2026-07-14,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Tuesday,24,synthetic,False,False
+2026-07-14,P005,Sunflower Cooking Oil 1L,Cooking Oil,3,145.0,Tuesday,24,synthetic,False,False
+2026-07-14,P006,Toor Dal 1kg,Pulses,4,165.0,Tuesday,58,synthetic,False,False
+2026-07-14,P007,Assam Tea Pack 250g,Beverages,13,114.0,Tuesday,40,synthetic,False,False
+2026-07-14,P008,Cream Biscuits 150g,Snacks,12,25.0,Tuesday,58,synthetic,False,False
+2026-07-14,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Tuesday,31,synthetic,False,False
+2026-07-14,P010,Bath Soap 125g,Personal Care,8,42.0,Tuesday,60,synthetic,False,False
+2026-07-15,P001,Full Cream Milk 500ml,Dairy,26,34.0,Wednesday,83,synthetic,False,False
+2026-07-15,P002,Curd Pouch 400g,Dairy,22,36.0,Wednesday,54,synthetic,False,False
+2026-07-15,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Wednesday,37,synthetic,False,False
+2026-07-15,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Wednesday,24,synthetic,False,False
+2026-07-15,P005,Sunflower Cooking Oil 1L,Cooking Oil,5,145.0,Wednesday,63,synthetic,False,False
+2026-07-15,P006,Toor Dal 1kg,Pulses,3,165.0,Wednesday,54,synthetic,False,False
+2026-07-15,P007,Assam Tea Pack 250g,Beverages,8,120.0,Wednesday,27,synthetic,False,False
+2026-07-15,P008,Cream Biscuits 150g,Snacks,19,25.0,Wednesday,154,synthetic,False,False
+2026-07-15,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Wednesday,27,synthetic,False,False
+2026-07-15,P010,Bath Soap 125g,Personal Care,8,42.0,Wednesday,52,synthetic,False,False
+2026-07-16,P001,Full Cream Milk 500ml,Dairy,36,34.0,Thursday,197,synthetic,False,False
+2026-07-16,P002,Curd Pouch 400g,Dairy,12,36.0,Thursday,102,synthetic,False,False
+2026-07-16,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Thursday,37,synthetic,False,False
+2026-07-16,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Thursday,18,synthetic,False,False
+2026-07-16,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Thursday,58,synthetic,False,False
+2026-07-16,P006,Toor Dal 1kg,Pulses,6,165.0,Thursday,51,synthetic,False,False
+2026-07-16,P007,Assam Tea Pack 250g,Beverages,6,120.0,Thursday,67,synthetic,False,False
+2026-07-16,P008,Cream Biscuits 150g,Snacks,9,25.0,Thursday,135,synthetic,False,False
+2026-07-16,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Thursday,23,synthetic,False,False
+2026-07-16,P010,Bath Soap 125g,Personal Care,14,42.0,Thursday,44,synthetic,False,False
+2026-07-17,P001,Full Cream Milk 500ml,Dairy,46,34.0,Friday,161,synthetic,False,False
+2026-07-17,P002,Curd Pouch 400g,Dairy,18,36.0,Friday,90,synthetic,False,False
+2026-07-17,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Friday,31,synthetic,False,False
+2026-07-17,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Friday,12,synthetic,False,False
+2026-07-17,P005,Sunflower Cooking Oil 1L,Cooking Oil,5,145.0,Friday,51,synthetic,False,False
+2026-07-17,P006,Toor Dal 1kg,Pulses,11,165.0,Friday,45,synthetic,False,False
+2026-07-17,P007,Assam Tea Pack 250g,Beverages,12,120.0,Friday,61,synthetic,False,False
+2026-07-17,P008,Cream Biscuits 150g,Snacks,18,25.0,Friday,126,synthetic,False,False
+2026-07-17,P009,Turmeric Powder 200g,Spices & Condiments,6,68.0,Friday,23,synthetic,False,False
+2026-07-17,P010,Bath Soap 125g,Personal Care,12,42.0,Friday,30,synthetic,False,False
+2026-07-18,P001,Full Cream Milk 500ml,Dairy,44,34.0,Saturday,115,synthetic,False,False
+2026-07-18,P002,Curd Pouch 400g,Dairy,13,36.0,Saturday,72,synthetic,False,False
+2026-07-18,P003,Whole Wheat Atta 5kg,Grains & Flour,9,265.0,Saturday,26,synthetic,False,False
+2026-07-18,P004,Sona Masoori Rice 5kg,Grains & Flour,7,310.0,Saturday,42,synthetic,False,False
+2026-07-18,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Saturday,46,synthetic,False,False
+2026-07-18,P006,Toor Dal 1kg,Pulses,0,165.0,Saturday,34,synthetic,False,False
+2026-07-18,P007,Assam Tea Pack 250g,Beverages,17,120.0,Saturday,49,synthetic,False,False
+2026-07-18,P008,Cream Biscuits 150g,Snacks,32,25.0,Saturday,108,synthetic,False,False
+2026-07-18,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Saturday,17,synthetic,False,False
+2026-07-18,P010,Bath Soap 125g,Personal Care,6,42.0,Saturday,18,synthetic,False,False
+2026-07-19,P001,Full Cream Milk 500ml,Dairy,38,34.0,Sunday,211,synthetic,False,False
+2026-07-19,P002,Curd Pouch 400g,Dairy,13,36.0,Sunday,59,synthetic,False,False
+2026-07-19,P003,Whole Wheat Atta 5kg,Grains & Flour,11,265.0,Sunday,17,synthetic,False,False
+2026-07-19,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Sunday,35,synthetic,False,False
+2026-07-19,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Sunday,40,synthetic,False,False
+2026-07-19,P006,Toor Dal 1kg,Pulses,11,165.0,Sunday,34,synthetic,False,False
+2026-07-19,P007,Assam Tea Pack 250g,Beverages,11,120.0,Sunday,32,synthetic,False,False
+2026-07-19,P008,Cream Biscuits 150g,Snacks,44,25.0,Sunday,76,synthetic,False,False
+2026-07-19,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Sunday,12,synthetic,False,False
+2026-07-19,P010,Bath Soap 125g,Personal Care,0,42.0,Sunday,75,synthetic,False,False
+2026-07-20,P001,Full Cream Milk 500ml,Dairy,38,34.0,Monday,173,synthetic,False,False
+2026-07-20,P002,Curd Pouch 400g,Dairy,14,36.0,Monday,46,synthetic,False,False
+2026-07-20,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Monday,6,synthetic,False,False
+2026-07-20,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Monday,31,synthetic,False,False
+2026-07-20,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Monday,32,synthetic,False,False
+2026-07-20,P006,Toor Dal 1kg,Pulses,4,165.0,Monday,23,synthetic,False,False
+2026-07-20,P007,Assam Tea Pack 250g,Beverages,12,120.0,Monday,21,synthetic,False,False
+2026-07-20,P008,Cream Biscuits 150g,Snacks,15,25.0,Monday,32,synthetic,False,False
+2026-07-20,P009,Turmeric Powder 200g,Spices & Condiments,6,68.0,Monday,8,synthetic,False,False
+2026-07-20,P010,Bath Soap 125g,Personal Care,0,42.0,Monday,75,synthetic,False,False
+2026-07-21,P001,Full Cream Milk 500ml,Dairy,30,34.0,Tuesday,135,synthetic,False,False
+2026-07-21,P002,Curd Pouch 400g,Dairy,14,36.0,Tuesday,102,synthetic,False,False
+2026-07-21,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Tuesday,36,synthetic,False,False
+2026-07-21,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Tuesday,25,synthetic,False,False
+2026-07-21,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Tuesday,26,synthetic,False,False
+2026-07-21,P006,Toor Dal 1kg,Pulses,3,165.0,Tuesday,19,synthetic,False,False
+2026-07-21,P007,Assam Tea Pack 250g,Beverages,6,120.0,Tuesday,57,synthetic,False,False
+2026-07-21,P008,Cream Biscuits 150g,Snacks,13,25.0,Tuesday,17,synthetic,False,False
+2026-07-21,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Tuesday,32,synthetic,False,False
+2026-07-21,P010,Bath Soap 125g,Personal Care,7,42.0,Tuesday,75,synthetic,False,False
+2026-07-22,P001,Full Cream Milk 500ml,Dairy,30,34.0,Wednesday,105,synthetic,False,False
+2026-07-22,P002,Curd Pouch 400g,Dairy,14,36.0,Wednesday,88,synthetic,False,False
+2026-07-22,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Wednesday,29,synthetic,False,False
+2026-07-22,P004,Sona Masoori Rice 5kg,Grains & Flour,3,294.5,Wednesday,22,synthetic,False,False
+2026-07-22,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Wednesday,58,synthetic,False,False
+2026-07-22,P006,Toor Dal 1kg,Pulses,5,165.0,Wednesday,16,synthetic,False,False
+2026-07-22,P007,Assam Tea Pack 250g,Beverages,8,120.0,Wednesday,51,synthetic,False,False
+2026-07-22,P008,Cream Biscuits 150g,Snacks,4,25.0,Wednesday,4,synthetic,False,False
+2026-07-22,P009,Turmeric Powder 200g,Spices & Condiments,2,68.0,Wednesday,28,synthetic,False,False
+2026-07-22,P010,Bath Soap 125g,Personal Care,9,42.0,Wednesday,68,synthetic,False,False
+2026-07-23,P001,Full Cream Milk 500ml,Dairy,31,34.0,Thursday,75,synthetic,False,False
+2026-07-23,P002,Curd Pouch 400g,Dairy,10,36.0,Thursday,74,synthetic,False,False
+2026-07-23,P003,Whole Wheat Atta 5kg,Grains & Flour,0,251.75,Thursday,26,synthetic,False,False
+2026-07-23,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Thursday,19,synthetic,False,False
+2026-07-23,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Thursday,50,synthetic,False,False
+2026-07-23,P006,Toor Dal 1kg,Pulses,0,165.0,Thursday,11,synthetic,False,False
+2026-07-23,P007,Assam Tea Pack 250g,Beverages,13,120.0,Thursday,43,synthetic,False,False
+2026-07-23,P008,Cream Biscuits 150g,Snacks,0,25.0,Thursday,0,synthetic,True,False
+2026-07-23,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Thursday,26,synthetic,False,False
+2026-07-23,P010,Bath Soap 125g,Personal Care,7,42.0,Thursday,59,synthetic,False,False
+2026-07-24,P001,Full Cream Milk 500ml,Dairy,38,34.0,Friday,44,synthetic,False,False
+2026-07-24,P002,Curd Pouch 400g,Dairy,16,36.0,Friday,64,synthetic,False,False
+2026-07-24,P003,Whole Wheat Atta 5kg,Grains & Flour,5,251.75,Friday,26,synthetic,False,False
+2026-07-24,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Friday,17,synthetic,False,False
+2026-07-24,P005,Sunflower Cooking Oil 1L,Cooking Oil,2,145.0,Friday,44,synthetic,False,False
+2026-07-24,P006,Toor Dal 1kg,Pulses,3,165.0,Friday,11,synthetic,False,False
+2026-07-24,P007,Assam Tea Pack 250g,Beverages,14,120.0,Friday,30,synthetic,False,False
+2026-07-24,P008,Cream Biscuits 150g,Snacks,35,25.0,Friday,108,synthetic,False,False
+2026-07-24,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Friday,21,synthetic,False,False
+2026-07-24,P010,Bath Soap 125g,Personal Care,10,42.0,Friday,52,synthetic,False,False
+2026-07-25,P001,Full Cream Milk 500ml,Dairy,6,34.0,Saturday,6,synthetic,False,False
+2026-07-25,P002,Curd Pouch 400g,Dairy,16,36.0,Saturday,48,synthetic,False,False
+2026-07-25,P003,Whole Wheat Atta 5kg,Grains & Flour,9,265.0,Saturday,21,synthetic,False,False
+2026-07-25,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Saturday,43,synthetic,False,False
+2026-07-25,P005,Sunflower Cooking Oil 1L,Cooking Oil,15,145.0,Saturday,42,synthetic,False,False
+2026-07-25,P006,Toor Dal 1kg,Pulses,4,165.0,Saturday,50,synthetic,False,False
+2026-07-25,P007,Assam Tea Pack 250g,Beverages,10,120.0,Saturday,64,synthetic,False,False
+2026-07-25,P008,Cream Biscuits 150g,Snacks,19,25.0,Saturday,73,synthetic,False,False
+2026-07-25,P009,Turmeric Powder 200g,Spices & Condiments,8,68.0,Saturday,17,synthetic,False,False
+2026-07-25,P010,Bath Soap 125g,Personal Care,12,42.0,Saturday,42,synthetic,False,False
+2026-07-26,P001,Full Cream Milk 500ml,Dairy,48,34.0,Sunday,140,synthetic,False,False
+2026-07-26,P002,Curd Pouch 400g,Dairy,35,36.0,Sunday,102,synthetic,False,True
+2026-07-26,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Sunday,12,synthetic,False,False
+2026-07-26,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Sunday,43,synthetic,False,False
+2026-07-26,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Sunday,27,synthetic,False,False
+2026-07-26,P006,Toor Dal 1kg,Pulses,6,165.0,Sunday,46,synthetic,False,False
+2026-07-26,P007,Assam Tea Pack 250g,Beverages,4,120.0,Sunday,54,synthetic,False,False
+2026-07-26,P008,Cream Biscuits 150g,Snacks,33,25.0,Sunday,54,synthetic,False,False
+2026-07-26,P009,Turmeric Powder 200g,Spices & Condiments,8,68.0,Sunday,9,synthetic,False,False
+2026-07-26,P010,Bath Soap 125g,Personal Care,16,42.0,Sunday,30,synthetic,False,False
+2026-07-27,P001,Full Cream Milk 500ml,Dairy,28,34.0,Monday,92,synthetic,False,False
+2026-07-27,P002,Curd Pouch 400g,Dairy,16,36.0,Monday,67,synthetic,False,False
+2026-07-27,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Monday,48,synthetic,False,False
+2026-07-27,P004,Sona Masoori Rice 5kg,Grains & Flour,7,310.0,Monday,43,synthetic,False,False
+2026-07-27,P005,Sunflower Cooking Oil 1L,Cooking Oil,4,145.0,Monday,19,synthetic,False,False
+2026-07-27,P006,Toor Dal 1kg,Pulses,7,165.0,Monday,40,synthetic,False,False
+2026-07-27,P007,Assam Tea Pack 250g,Beverages,8,120.0,Monday,50,synthetic,False,False
+2026-07-27,P008,Cream Biscuits 150g,Snacks,20,25.0,Monday,21,synthetic,False,False
+2026-07-27,P009,Turmeric Powder 200g,Spices & Condiments,1,68.0,Monday,1,synthetic,False,False
+2026-07-27,P010,Bath Soap 125g,Personal Care,0,42.0,Monday,77,synthetic,False,False
+2026-07-28,P001,Full Cream Milk 500ml,Dairy,35,34.0,Tuesday,204,synthetic,False,False
+2026-07-28,P002,Curd Pouch 400g,Dairy,0,36.0,Tuesday,51,synthetic,False,False
+2026-07-28,P003,Whole Wheat Atta 5kg,Grains & Flour,8,265.0,Tuesday,44,synthetic,False,False
+2026-07-28,P004,Sona Masoori Rice 5kg,Grains & Flour,1,310.0,Tuesday,36,synthetic,False,False
+2026-07-28,P005,Sunflower Cooking Oil 1L,Cooking Oil,0,145.0,Tuesday,57,synthetic,False,False
+2026-07-28,P006,Toor Dal 1kg,Pulses,11,165.0,Tuesday,33,synthetic,False,False
+2026-07-28,P007,Assam Tea Pack 250g,Beverages,9,120.0,Tuesday,42,synthetic,False,False
+2026-07-28,P008,Cream Biscuits 150g,Snacks,1,25.0,Tuesday,1,synthetic,False,False
+2026-07-28,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Tuesday,0,synthetic,True,False
+2026-07-28,P010,Bath Soap 125g,Personal Care,13,42.0,Tuesday,77,synthetic,False,False
+2026-07-29,P001,Full Cream Milk 500ml,Dairy,31,34.0,Wednesday,169,synthetic,False,False
+2026-07-29,P002,Curd Pouch 400g,Dairy,20,36.0,Wednesday,51,synthetic,False,False
+2026-07-29,P003,Whole Wheat Atta 5kg,Grains & Flour,2,265.0,Wednesday,36,synthetic,False,False
+2026-07-29,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Wednesday,35,synthetic,False,False
+2026-07-29,P005,Sunflower Cooking Oil 1L,Cooking Oil,5,145.0,Wednesday,57,synthetic,False,False
+2026-07-29,P006,Toor Dal 1kg,Pulses,4,165.0,Wednesday,22,synthetic,False,False
+2026-07-29,P007,Assam Tea Pack 250g,Beverages,10,120.0,Wednesday,33,synthetic,False,False
+2026-07-29,P008,Cream Biscuits 150g,Snacks,0,25.0,Wednesday,0,synthetic,True,False
+2026-07-29,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Wednesday,0,synthetic,True,False
+2026-07-29,P010,Bath Soap 125g,Personal Care,6,42.0,Wednesday,64,synthetic,False,False
+2026-07-30,P001,Full Cream Milk 500ml,Dairy,21,34.0,Thursday,138,synthetic,False,False
+2026-07-30,P002,Curd Pouch 400g,Dairy,20,36.0,Thursday,101,synthetic,False,False
+2026-07-30,P003,Whole Wheat Atta 5kg,Grains & Flour,2,265.0,Thursday,34,synthetic,False,False
+2026-07-30,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Thursday,30,synthetic,False,False
+2026-07-30,P005,Sunflower Cooking Oil 1L,Cooking Oil,2,145.0,Thursday,52,synthetic,False,False
+2026-07-30,P006,Toor Dal 1kg,Pulses,8,165.0,Thursday,18,synthetic,False,False
+2026-07-30,P007,Assam Tea Pack 250g,Beverages,8,120.0,Thursday,23,synthetic,False,False
+2026-07-30,P008,Cream Biscuits 150g,Snacks,16,25.0,Thursday,108,synthetic,False,False
+2026-07-30,P009,Turmeric Powder 200g,Spices & Condiments,6,68.0,Thursday,30,synthetic,False,False
+2026-07-30,P010,Bath Soap 125g,Personal Care,5,42.0,Thursday,58,synthetic,False,False
+2026-07-31,P001,Full Cream Milk 500ml,Dairy,31,34.0,Friday,117,synthetic,False,False
+2026-07-31,P002,Curd Pouch 400g,Dairy,12,36.0,Friday,81,synthetic,False,False
+2026-07-31,P003,Whole Wheat Atta 5kg,Grains & Flour,3,251.75,Friday,32,synthetic,False,False
+2026-07-31,P004,Sona Masoori Rice 5kg,Grains & Flour,1,310.0,Friday,24,synthetic,False,False
+2026-07-31,P005,Sunflower Cooking Oil 1L,Cooking Oil,14,137.75,Friday,50,synthetic,False,False
+2026-07-31,P006,Toor Dal 1kg,Pulses,7,165.0,Friday,52,synthetic,False,False
+2026-07-31,P007,Assam Tea Pack 250g,Beverages,12,120.0,Friday,63,synthetic,False,False
+2026-07-31,P008,Cream Biscuits 150g,Snacks,18,25.0,Friday,92,synthetic,False,False
+2026-07-31,P009,Turmeric Powder 200g,Spices & Condiments,2,68.0,Friday,24,synthetic,False,False
+2026-07-31,P010,Bath Soap 125g,Personal Care,0,42.0,Friday,53,synthetic,False,False
+2026-08-01,P001,Full Cream Milk 500ml,Dairy,45,34.0,Saturday,86,synthetic,False,False
+2026-08-01,P002,Curd Pouch 400g,Dairy,16,36.0,Saturday,69,synthetic,False,False
+2026-08-01,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Saturday,29,synthetic,False,False
+2026-08-01,P004,Sona Masoori Rice 5kg,Grains & Flour,8,310.0,Saturday,23,synthetic,False,False
+2026-08-01,P005,Sunflower Cooking Oil 1L,Cooking Oil,11,145.0,Saturday,36,synthetic,False,False
+2026-08-01,P006,Toor Dal 1kg,Pulses,14,165.0,Saturday,45,synthetic,False,False
+2026-08-01,P007,Assam Tea Pack 250g,Beverages,16,120.0,Saturday,51,synthetic,False,False
+2026-08-01,P008,Cream Biscuits 150g,Snacks,17,25.0,Saturday,74,synthetic,False,False
+2026-08-01,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Saturday,22,synthetic,False,False
+2026-08-01,P010,Bath Soap 125g,Personal Care,5,42.0,Saturday,53,synthetic,False,False
+2026-08-02,P001,Full Cream Milk 500ml,Dairy,43,34.0,Sunday,181,synthetic,False,False
+2026-08-02,P002,Curd Pouch 400g,Dairy,21,36.0,Sunday,53,synthetic,False,False
+2026-08-02,P003,Whole Wheat Atta 5kg,Grains & Flour,9,265.0,Sunday,26,synthetic,False,False
+2026-08-02,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Sunday,15,synthetic,False,False
+2026-08-02,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Sunday,25,synthetic,False,False
+2026-08-02,P006,Toor Dal 1kg,Pulses,10,165.0,Sunday,31,synthetic,False,False
+2026-08-02,P007,Assam Tea Pack 250g,Beverages,11,120.0,Sunday,35,synthetic,False,False
+2026-08-02,P008,Cream Biscuits 150g,Snacks,46,25.0,Sunday,57,synthetic,False,True
+2026-08-02,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Sunday,19,synthetic,False,False
+2026-08-02,P010,Bath Soap 125g,Personal Care,18,42.0,Sunday,48,synthetic,False,False
+2026-08-03,P001,Full Cream Milk 500ml,Dairy,34,34.0,Monday,138,synthetic,False,False
+2026-08-03,P002,Curd Pouch 400g,Dairy,7,36.0,Monday,102,synthetic,False,False
+2026-08-03,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Monday,17,synthetic,False,False
+2026-08-03,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Monday,10,synthetic,False,False
+2026-08-03,P005,Sunflower Cooking Oil 1L,Cooking Oil,13,137.75,Monday,57,synthetic,False,False
+2026-08-03,P006,Toor Dal 1kg,Pulses,12,165.0,Monday,21,synthetic,False,False
+2026-08-03,P007,Assam Tea Pack 250g,Beverages,5,120.0,Monday,24,synthetic,False,False
+2026-08-03,P008,Cream Biscuits 150g,Snacks,0,25.0,Monday,119,synthetic,False,False
+2026-08-03,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Monday,14,synthetic,False,False
+2026-08-03,P010,Bath Soap 125g,Personal Care,8,42.0,Monday,30,synthetic,False,False
+2026-08-04,P001,Full Cream Milk 500ml,Dairy,24,34.0,Tuesday,104,synthetic,False,False
+2026-08-04,P002,Curd Pouch 400g,Dairy,17,36.0,Tuesday,95,synthetic,False,False
+2026-08-04,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Tuesday,10,synthetic,False,False
+2026-08-04,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Tuesday,38,synthetic,False,False
+2026-08-04,P005,Sunflower Cooking Oil 1L,Cooking Oil,11,145.0,Tuesday,44,synthetic,False,False
+2026-08-04,P006,Toor Dal 1kg,Pulses,9,165.0,Tuesday,9,synthetic,False,False
+2026-08-04,P007,Assam Tea Pack 250g,Beverages,13,120.0,Tuesday,67,synthetic,False,False
+2026-08-04,P008,Cream Biscuits 150g,Snacks,15,25.0,Tuesday,119,synthetic,False,False
+2026-08-04,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Tuesday,41,synthetic,False,False
+2026-08-04,P010,Bath Soap 125g,Personal Care,11,42.0,Tuesday,22,synthetic,False,False
+2026-08-05,P001,Full Cream Milk 500ml,Dairy,35,34.0,Wednesday,220,synthetic,False,False
+2026-08-05,P002,Curd Pouch 400g,Dairy,11,36.0,Wednesday,78,synthetic,False,False
+2026-08-05,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Wednesday,42,synthetic,False,False
+2026-08-05,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Wednesday,33,synthetic,False,False
+2026-08-05,P005,Sunflower Cooking Oil 1L,Cooking Oil,13,145.0,Wednesday,33,synthetic,False,False
+2026-08-05,P006,Toor Dal 1kg,Pulses,7,165.0,Wednesday,42,synthetic,False,False
+2026-08-05,P007,Assam Tea Pack 250g,Beverages,10,114.0,Wednesday,54,synthetic,False,False
+2026-08-05,P008,Cream Biscuits 150g,Snacks,0,23.75,Wednesday,104,synthetic,False,False
+2026-08-05,P009,Turmeric Powder 200g,Spices & Condiments,6,68.0,Wednesday,41,synthetic,False,False
+2026-08-05,P010,Bath Soap 125g,Personal Care,7,42.0,Wednesday,74,synthetic,False,False
+2026-08-06,P001,Full Cream Milk 500ml,Dairy,29,34.0,Thursday,185,synthetic,False,False
+2026-08-06,P002,Curd Pouch 400g,Dairy,20,36.0,Thursday,67,synthetic,False,False
+2026-08-06,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Thursday,36,synthetic,False,False
+2026-08-06,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Thursday,31,synthetic,False,False
+2026-08-06,P005,Sunflower Cooking Oil 1L,Cooking Oil,5,145.0,Thursday,20,synthetic,False,False
+2026-08-06,P006,Toor Dal 1kg,Pulses,9,165.0,Thursday,35,synthetic,False,False
+2026-08-06,P007,Assam Tea Pack 250g,Beverages,9,120.0,Thursday,44,synthetic,False,False
+2026-08-06,P008,Cream Biscuits 150g,Snacks,17,25.0,Thursday,104,synthetic,False,False
+2026-08-06,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Thursday,35,synthetic,False,False
+2026-08-06,P010,Bath Soap 125g,Personal Care,5,42.0,Thursday,67,synthetic,False,False
+2026-08-07,P001,Full Cream Milk 500ml,Dairy,33,34.0,Friday,156,synthetic,False,False
+2026-08-07,P002,Curd Pouch 400g,Dairy,10,36.0,Friday,47,synthetic,False,False
+2026-08-07,P003,Whole Wheat Atta 5kg,Grains & Flour,4,251.75,Friday,31,synthetic,False,False
+2026-08-07,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Friday,28,synthetic,False,False
+2026-08-07,P005,Sunflower Cooking Oil 1L,Cooking Oil,3,145.0,Friday,57,synthetic,False,False
+2026-08-07,P006,Toor Dal 1kg,Pulses,7,165.0,Friday,26,synthetic,False,False
+2026-08-07,P007,Assam Tea Pack 250g,Beverages,4,120.0,Friday,35,synthetic,False,False
+2026-08-07,P008,Cream Biscuits 150g,Snacks,26,25.0,Friday,87,synthetic,False,False
+2026-08-07,P009,Turmeric Powder 200g,Spices & Condiments,6,68.0,Friday,31,synthetic,False,False
+2026-08-07,P010,Bath Soap 125g,Personal Care,0,42.0,Friday,62,synthetic,False,False
+2026-08-08,P001,Full Cream Milk 500ml,Dairy,27,34.0,Saturday,123,synthetic,False,False
+2026-08-08,P002,Curd Pouch 400g,Dairy,6,36.0,Saturday,107,synthetic,False,False
+2026-08-08,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Saturday,27,synthetic,False,False
+2026-08-08,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Saturday,23,synthetic,False,False
+2026-08-08,P005,Sunflower Cooking Oil 1L,Cooking Oil,4,145.0,Saturday,54,synthetic,False,False
+2026-08-08,P006,Toor Dal 1kg,Pulses,6,165.0,Saturday,19,synthetic,False,False
+2026-08-08,P007,Assam Tea Pack 250g,Beverages,9,120.0,Saturday,31,synthetic,False,False
+2026-08-08,P008,Cream Biscuits 150g,Snacks,38,23.75,Saturday,61,synthetic,False,False
+2026-08-08,P009,Turmeric Powder 200g,Spices & Condiments,7,68.0,Saturday,25,synthetic,False,False
+2026-08-08,P010,Bath Soap 125g,Personal Care,11,42.0,Saturday,62,synthetic,False,False
+2026-08-09,P001,Full Cream Milk 500ml,Dairy,57,34.0,Sunday,96,synthetic,False,True
+2026-08-09,P002,Curd Pouch 400g,Dairy,18,36.0,Sunday,101,synthetic,False,False
+2026-08-09,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Sunday,20,synthetic,False,False
+2026-08-09,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Sunday,17,synthetic,False,False
+2026-08-09,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Sunday,50,synthetic,False,False
+2026-08-09,P006,Toor Dal 1kg,Pulses,0,165.0,Sunday,55,synthetic,False,False
+2026-08-09,P007,Assam Tea Pack 250g,Beverages,11,120.0,Sunday,22,synthetic,False,False
+2026-08-09,P008,Cream Biscuits 150g,Snacks,15,25.0,Sunday,23,synthetic,False,False
+2026-08-09,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Sunday,18,synthetic,False,False
+2026-08-09,P010,Bath Soap 125g,Personal Care,7,42.0,Sunday,51,synthetic,False,False
+2026-08-10,P001,Full Cream Milk 500ml,Dairy,25,34.0,Monday,179,synthetic,False,False
+2026-08-10,P002,Curd Pouch 400g,Dairy,11,36.0,Monday,83,synthetic,False,False
+2026-08-10,P003,Whole Wheat Atta 5kg,Grains & Flour,10,265.0,Monday,15,synthetic,False,False
+2026-08-10,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Monday,13,synthetic,False,False
+2026-08-10,P005,Sunflower Cooking Oil 1L,Cooking Oil,9,145.0,Monday,42,synthetic,False,False
+2026-08-10,P006,Toor Dal 1kg,Pulses,6,165.0,Monday,55,synthetic,False,False
+2026-08-10,P007,Assam Tea Pack 250g,Beverages,8,120.0,Monday,59,synthetic,False,False
+2026-08-10,P008,Cream Biscuits 150g,Snacks,8,25.0,Monday,8,synthetic,False,False
+2026-08-10,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Monday,18,synthetic,False,False
+2026-08-10,P010,Bath Soap 125g,Personal Care,11,39.9,Monday,44,synthetic,False,False
+2026-08-11,P001,Full Cream Milk 500ml,Dairy,28,34.0,Tuesday,154,synthetic,False,False
+2026-08-11,P002,Curd Pouch 400g,Dairy,28,36.0,Tuesday,72,synthetic,False,False
+2026-08-11,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Tuesday,41,synthetic,False,False
+2026-08-11,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Tuesday,41,synthetic,False,False
+2026-08-11,P005,Sunflower Cooking Oil 1L,Cooking Oil,3,145.0,Tuesday,33,synthetic,False,False
+2026-08-11,P006,Toor Dal 1kg,Pulses,0,165.0,Tuesday,49,synthetic,False,False
+2026-08-11,P007,Assam Tea Pack 250g,Beverages,0,120.0,Tuesday,51,synthetic,False,False
+2026-08-11,P008,Cream Biscuits 150g,Snacks,0,25.0,Tuesday,0,synthetic,True,False
+2026-08-11,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Tuesday,15,synthetic,False,False
+2026-08-11,P010,Bath Soap 125g,Personal Care,10,42.0,Tuesday,33,synthetic,False,False
+2026-08-12,P001,Full Cream Milk 500ml,Dairy,31,34.0,Wednesday,126,synthetic,False,False
+2026-08-12,P002,Curd Pouch 400g,Dairy,10,36.0,Wednesday,44,synthetic,False,False
+2026-08-12,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Wednesday,41,synthetic,False,False
+2026-08-12,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Wednesday,39,synthetic,False,False
+2026-08-12,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Wednesday,30,synthetic,False,False
+2026-08-12,P006,Toor Dal 1kg,Pulses,4,165.0,Wednesday,49,synthetic,False,False
+2026-08-12,P007,Assam Tea Pack 250g,Beverages,6,120.0,Wednesday,51,synthetic,False,False
+2026-08-12,P008,Cream Biscuits 150g,Snacks,19,25.0,Wednesday,108,synthetic,False,False
+2026-08-12,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Wednesday,15,synthetic,False,False
+2026-08-12,P010,Bath Soap 125g,Personal Care,9,42.0,Wednesday,23,synthetic,False,False
+2026-08-13,P001,Full Cream Milk 500ml,Dairy,24,34.0,Thursday,95,synthetic,False,False
+2026-08-13,P002,Curd Pouch 400g,Dairy,16,36.0,Thursday,104,synthetic,False,False
+2026-08-13,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Thursday,34,synthetic,False,False
+2026-08-13,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Thursday,33,synthetic,False,False
+2026-08-13,P005,Sunflower Cooking Oil 1L,Cooking Oil,9,145.0,Thursday,20,synthetic,False,False
+2026-08-13,P006,Toor Dal 1kg,Pulses,4,165.0,Thursday,45,synthetic,False,False
+2026-08-13,P007,Assam Tea Pack 250g,Beverages,10,120.0,Thursday,45,synthetic,False,False
+2026-08-13,P008,Cream Biscuits 150g,Snacks,19,25.0,Thursday,89,synthetic,False,False
+2026-08-13,P009,Turmeric Powder 200g,Spices & Condiments,2,68.0,Thursday,15,synthetic,False,False
+2026-08-13,P010,Bath Soap 125g,Personal Care,16,42.0,Thursday,77,synthetic,False,False
+2026-08-14,P001,Full Cream Milk 500ml,Dairy,23,34.0,Friday,211,synthetic,False,False
+2026-08-14,P002,Curd Pouch 400g,Dairy,20,36.0,Friday,88,synthetic,False,False
+2026-08-14,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Friday,30,synthetic,False,False
+2026-08-14,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Friday,28,synthetic,False,False
+2026-08-14,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Friday,53,synthetic,False,False
+2026-08-14,P006,Toor Dal 1kg,Pulses,7,165.0,Friday,41,synthetic,False,False
+2026-08-14,P007,Assam Tea Pack 250g,Beverages,8,120.0,Friday,35,synthetic,False,False
+2026-08-14,P008,Cream Biscuits 150g,Snacks,19,25.0,Friday,70,synthetic,False,False
+2026-08-14,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Friday,13,synthetic,False,False
+2026-08-14,P010,Bath Soap 125g,Personal Care,8,42.0,Friday,61,synthetic,False,False
+2026-08-15,P001,Full Cream Milk 500ml,Dairy,30,34.0,Saturday,188,synthetic,False,False
+2026-08-15,P002,Curd Pouch 400g,Dairy,11,36.0,Saturday,68,synthetic,False,False
+2026-08-15,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Saturday,27,synthetic,False,False
+2026-08-15,P004,Sona Masoori Rice 5kg,Grains & Flour,8,310.0,Saturday,25,synthetic,False,False
+2026-08-15,P005,Sunflower Cooking Oil 1L,Cooking Oil,16,137.75,Saturday,46,synthetic,False,False
+2026-08-15,P006,Toor Dal 1kg,Pulses,9,165.0,Saturday,34,synthetic,False,False
+2026-08-15,P007,Assam Tea Pack 250g,Beverages,10,120.0,Saturday,27,synthetic,False,False
+2026-08-15,P008,Cream Biscuits 150g,Snacks,47,23.75,Saturday,51,synthetic,False,True
+2026-08-15,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Saturday,43,synthetic,False,False
+2026-08-15,P010,Bath Soap 125g,Personal Care,8,42.0,Saturday,53,synthetic,False,False
+2026-08-16,P001,Full Cream Milk 500ml,Dairy,38,34.0,Sunday,158,synthetic,False,False
+2026-08-16,P002,Curd Pouch 400g,Dairy,20,36.0,Sunday,57,synthetic,False,False
+2026-08-16,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Sunday,21,synthetic,False,False
+2026-08-16,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Sunday,17,synthetic,False,False
+2026-08-16,P005,Sunflower Cooking Oil 1L,Cooking Oil,4,145.0,Sunday,30,synthetic,False,False
+2026-08-16,P006,Toor Dal 1kg,Pulses,9,165.0,Sunday,25,synthetic,False,False
+2026-08-16,P007,Assam Tea Pack 250g,Beverages,17,120.0,Sunday,17,synthetic,False,False
+2026-08-16,P008,Cream Biscuits 150g,Snacks,4,25.0,Sunday,4,synthetic,False,False
+2026-08-16,P009,Turmeric Powder 200g,Spices & Condiments,6,68.0,Sunday,39,synthetic,False,False
+2026-08-16,P010,Bath Soap 125g,Personal Care,13,42.0,Sunday,45,synthetic,False,False
+2026-08-17,P001,Full Cream Milk 500ml,Dairy,26,34.0,Monday,120,synthetic,False,False
+2026-08-17,P002,Curd Pouch 400g,Dairy,11,36.0,Monday,107,synthetic,False,False
+2026-08-17,P003,Whole Wheat Atta 5kg,Grains & Flour,2,265.0,Monday,15,synthetic,False,False
+2026-08-17,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Monday,12,synthetic,False,False
+2026-08-17,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Monday,26,synthetic,False,False
+2026-08-17,P006,Toor Dal 1kg,Pulses,8,165.0,Monday,16,synthetic,False,False
+2026-08-17,P007,Assam Tea Pack 250g,Beverages,0,120.0,Monday,0,synthetic,True,False
+2026-08-17,P008,Cream Biscuits 150g,Snacks,0,25.0,Monday,0,synthetic,True,False
+2026-08-17,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Monday,33,synthetic,False,False
+2026-08-17,P010,Bath Soap 125g,Personal Care,6,42.0,Monday,32,synthetic,False,False
+2026-08-18,P001,Full Cream Milk 500ml,Dairy,18,34.0,Tuesday,94,synthetic,False,False
+2026-08-18,P002,Curd Pouch 400g,Dairy,13,36.0,Tuesday,96,synthetic,False,False
+2026-08-18,P003,Whole Wheat Atta 5kg,Grains & Flour,10,265.0,Tuesday,49,synthetic,False,False
+2026-08-18,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Tuesday,41,synthetic,False,False
+2026-08-18,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Tuesday,62,synthetic,False,False
+2026-08-18,P006,Toor Dal 1kg,Pulses,0,165.0,Tuesday,50,synthetic,False,False
+2026-08-18,P007,Assam Tea Pack 250g,Beverages,0,120.0,Tuesday,0,synthetic,True,False
+2026-08-18,P008,Cream Biscuits 150g,Snacks,0,25.0,Tuesday,108,synthetic,False,False
+2026-08-18,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Tuesday,30,synthetic,False,False
+2026-08-18,P010,Bath Soap 125g,Personal Care,9,42.0,Tuesday,26,synthetic,False,False
+2026-08-19,P001,Full Cream Milk 500ml,Dairy,31,34.0,Wednesday,216,synthetic,False,False
+2026-08-19,P002,Curd Pouch 400g,Dairy,15,36.0,Wednesday,83,synthetic,False,False
+2026-08-19,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Wednesday,39,synthetic,False,False
+2026-08-19,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Wednesday,41,synthetic,False,False
+2026-08-19,P005,Sunflower Cooking Oil 1L,Cooking Oil,5,145.0,Wednesday,56,synthetic,False,False
+2026-08-19,P006,Toor Dal 1kg,Pulses,4,165.0,Wednesday,50,synthetic,False,False
+2026-08-19,P007,Assam Tea Pack 250g,Beverages,11,120.0,Wednesday,48,synthetic,False,False
+2026-08-19,P008,Cream Biscuits 150g,Snacks,23,25.0,Wednesday,108,synthetic,False,False
+2026-08-19,P009,Turmeric Powder 200g,Spices & Condiments,6,68.0,Wednesday,26,synthetic,False,False
+2026-08-19,P010,Bath Soap 125g,Personal Care,10,42.0,Wednesday,80,synthetic,False,False
+2026-08-20,P001,Full Cream Milk 500ml,Dairy,32,34.0,Thursday,185,synthetic,False,False
+2026-08-20,P002,Curd Pouch 400g,Dairy,14,36.0,Thursday,68,synthetic,False,False
+2026-08-20,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Thursday,35,synthetic,False,False
+2026-08-20,P004,Sona Masoori Rice 5kg,Grains & Flour,7,310.0,Thursday,41,synthetic,False,False
+2026-08-20,P005,Sunflower Cooking Oil 1L,Cooking Oil,5,145.0,Thursday,51,synthetic,False,False
+2026-08-20,P006,Toor Dal 1kg,Pulses,6,165.0,Thursday,46,synthetic,False,False
+2026-08-20,P007,Assam Tea Pack 250g,Beverages,14,120.0,Thursday,37,synthetic,False,False
+2026-08-20,P008,Cream Biscuits 150g,Snacks,8,25.0,Thursday,85,synthetic,False,False
+2026-08-20,P009,Turmeric Powder 200g,Spices & Condiments,7,68.0,Thursday,20,synthetic,False,False
+2026-08-20,P010,Bath Soap 125g,Personal Care,10,42.0,Thursday,70,synthetic,False,False
+2026-08-21,P001,Full Cream Milk 500ml,Dairy,32,34.0,Friday,153,synthetic,False,False
+2026-08-21,P002,Curd Pouch 400g,Dairy,26,36.0,Friday,54,synthetic,False,False
+2026-08-21,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Friday,28,synthetic,False,False
+2026-08-21,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Friday,34,synthetic,False,False
+2026-08-21,P005,Sunflower Cooking Oil 1L,Cooking Oil,11,145.0,Friday,46,synthetic,False,False
+2026-08-21,P006,Toor Dal 1kg,Pulses,4,165.0,Friday,40,synthetic,False,False
+2026-08-21,P007,Assam Tea Pack 250g,Beverages,12,120.0,Friday,23,synthetic,False,False
+2026-08-21,P008,Cream Biscuits 150g,Snacks,20,25.0,Friday,77,synthetic,False,False
+2026-08-21,P009,Turmeric Powder 200g,Spices & Condiments,6,68.0,Friday,13,synthetic,False,False
+2026-08-21,P010,Bath Soap 125g,Personal Care,8,42.0,Friday,60,synthetic,False,False
+2026-08-22,P001,Full Cream Milk 500ml,Dairy,37,34.0,Saturday,121,synthetic,False,False
+2026-08-22,P002,Curd Pouch 400g,Dairy,25,36.0,Saturday,98,synthetic,False,False
+2026-08-22,P003,Whole Wheat Atta 5kg,Grains & Flour,10,265.0,Saturday,21,synthetic,False,False
+2026-08-22,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Saturday,30,synthetic,False,False
+2026-08-22,P005,Sunflower Cooking Oil 1L,Cooking Oil,5,145.0,Saturday,35,synthetic,False,False
+2026-08-22,P006,Toor Dal 1kg,Pulses,7,165.0,Saturday,36,synthetic,False,False
+2026-08-22,P007,Assam Tea Pack 250g,Beverages,13,120.0,Saturday,59,synthetic,False,False
+2026-08-22,P008,Cream Biscuits 150g,Snacks,23,25.0,Saturday,57,synthetic,False,False
+2026-08-22,P009,Turmeric Powder 200g,Spices & Condiments,7,68.0,Saturday,7,synthetic,False,False
+2026-08-22,P010,Bath Soap 125g,Personal Care,11,42.0,Saturday,52,synthetic,False,False
+2026-08-23,P001,Full Cream Milk 500ml,Dairy,40,34.0,Sunday,84,synthetic,False,False
+2026-08-23,P002,Curd Pouch 400g,Dairy,10,36.0,Sunday,73,synthetic,False,False
+2026-08-23,P003,Whole Wheat Atta 5kg,Grains & Flour,10,265.0,Sunday,11,synthetic,False,False
+2026-08-23,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Sunday,25,synthetic,False,False
+2026-08-23,P005,Sunflower Cooking Oil 1L,Cooking Oil,19,145.0,Sunday,30,synthetic,False,False
+2026-08-23,P006,Toor Dal 1kg,Pulses,11,165.0,Sunday,29,synthetic,False,False
+2026-08-23,P007,Assam Tea Pack 250g,Beverages,13,120.0,Sunday,46,synthetic,False,False
+2026-08-23,P008,Cream Biscuits 150g,Snacks,17,25.0,Sunday,142,synthetic,False,False
+2026-08-23,P009,Turmeric Powder 200g,Spices & Condiments,9,68.0,Sunday,30,synthetic,False,False
+2026-08-23,P010,Bath Soap 125g,Personal Care,11,42.0,Sunday,41,synthetic,False,False
+2026-08-24,P001,Full Cream Milk 500ml,Dairy,20,34.0,Monday,44,synthetic,False,False
+2026-08-24,P002,Curd Pouch 400g,Dairy,19,36.0,Monday,63,synthetic,False,False
+2026-08-24,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Monday,37,synthetic,False,False
+2026-08-24,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Monday,23,synthetic,False,False
+2026-08-24,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Monday,11,synthetic,False,False
+2026-08-24,P006,Toor Dal 1kg,Pulses,10,165.0,Monday,18,synthetic,False,False
+2026-08-24,P007,Assam Tea Pack 250g,Beverages,7,120.0,Monday,33,synthetic,False,False
+2026-08-24,P008,Cream Biscuits 150g,Snacks,25,25.0,Monday,125,synthetic,False,False
+2026-08-24,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Monday,21,synthetic,False,False
+2026-08-24,P010,Bath Soap 125g,Personal Care,9,42.0,Monday,30,synthetic,False,False
+2026-08-25,P001,Full Cream Milk 500ml,Dairy,24,34.0,Tuesday,24,synthetic,False,False
+2026-08-25,P002,Curd Pouch 400g,Dairy,13,36.0,Tuesday,44,synthetic,False,False
+2026-08-25,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Tuesday,33,synthetic,False,False
+2026-08-25,P004,Sona Masoori Rice 5kg,Grains & Flour,7,310.0,Tuesday,20,synthetic,False,False
+2026-08-25,P005,Sunflower Cooking Oil 1L,Cooking Oil,14,145.0,Tuesday,43,synthetic,False,False
+2026-08-25,P006,Toor Dal 1kg,Pulses,3,165.0,Tuesday,8,synthetic,False,False
+2026-08-25,P007,Assam Tea Pack 250g,Beverages,0,120.0,Tuesday,26,synthetic,False,False
+2026-08-25,P008,Cream Biscuits 150g,Snacks,11,25.0,Tuesday,100,synthetic,False,False
+2026-08-25,P009,Turmeric Powder 200g,Spices & Condiments,2,68.0,Tuesday,21,synthetic,False,False
+2026-08-25,P010,Bath Soap 125g,Personal Care,9,42.0,Tuesday,84,synthetic,False,False
+2026-08-26,P001,Full Cream Milk 500ml,Dairy,0,34.0,Wednesday,0,synthetic,True,False
+2026-08-26,P002,Curd Pouch 400g,Dairy,17,36.0,Wednesday,101,synthetic,False,False
+2026-08-26,P003,Whole Wheat Atta 5kg,Grains & Flour,2,265.0,Wednesday,29,synthetic,False,False
+2026-08-26,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Wednesday,13,synthetic,False,False
+2026-08-26,P005,Sunflower Cooking Oil 1L,Cooking Oil,4,145.0,Wednesday,29,synthetic,False,False
+2026-08-26,P006,Toor Dal 1kg,Pulses,14,165.0,Wednesday,47,synthetic,False,False
+2026-08-26,P007,Assam Tea Pack 250g,Beverages,9,120.0,Wednesday,74,synthetic,False,False
+2026-08-26,P008,Cream Biscuits 150g,Snacks,15,25.0,Wednesday,89,synthetic,False,False
+2026-08-26,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Wednesday,19,synthetic,False,False
+2026-08-26,P010,Bath Soap 125g,Personal Care,9,42.0,Wednesday,75,synthetic,False,False
+2026-08-27,P001,Full Cream Milk 500ml,Dairy,25,34.0,Thursday,140,synthetic,False,False
+2026-08-27,P002,Curd Pouch 400g,Dairy,11,36.0,Thursday,84,synthetic,False,False
+2026-08-27,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Thursday,27,synthetic,False,False
+2026-08-27,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Thursday,43,synthetic,False,False
+2026-08-27,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Thursday,25,synthetic,False,False
+2026-08-27,P006,Toor Dal 1kg,Pulses,0,165.0,Thursday,33,synthetic,False,False
+2026-08-27,P007,Assam Tea Pack 250g,Beverages,8,120.0,Thursday,65,synthetic,False,False
+2026-08-27,P008,Cream Biscuits 150g,Snacks,24,25.0,Thursday,74,synthetic,False,False
+2026-08-27,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Thursday,45,synthetic,False,False
+2026-08-27,P010,Bath Soap 125g,Personal Care,6,42.0,Thursday,66,synthetic,False,False
+2026-08-28,P001,Full Cream Milk 500ml,Dairy,33,34.0,Friday,115,synthetic,False,False
+2026-08-28,P002,Curd Pouch 400g,Dairy,10,36.0,Friday,73,synthetic,False,False
+2026-08-28,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Friday,23,synthetic,False,False
+2026-08-28,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Friday,37,synthetic,False,False
+2026-08-28,P005,Sunflower Cooking Oil 1L,Cooking Oil,9,145.0,Friday,61,synthetic,False,False
+2026-08-28,P006,Toor Dal 1kg,Pulses,8,165.0,Friday,33,synthetic,False,False
+2026-08-28,P007,Assam Tea Pack 250g,Beverages,9,120.0,Friday,57,synthetic,False,False
+2026-08-28,P008,Cream Biscuits 150g,Snacks,17,25.0,Friday,50,synthetic,False,False
+2026-08-28,P009,Turmeric Powder 200g,Spices & Condiments,1,68.0,Friday,42,synthetic,False,False
+2026-08-28,P010,Bath Soap 125g,Personal Care,11,42.0,Friday,60,synthetic,False,False
+2026-08-29,P001,Full Cream Milk 500ml,Dairy,38,34.0,Saturday,82,synthetic,False,False
+2026-08-29,P002,Curd Pouch 400g,Dairy,15,36.0,Saturday,63,synthetic,False,False
+2026-08-29,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Saturday,19,synthetic,False,False
+2026-08-29,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Saturday,31,synthetic,False,False
+2026-08-29,P005,Sunflower Cooking Oil 1L,Cooking Oil,16,145.0,Saturday,52,synthetic,False,False
+2026-08-29,P006,Toor Dal 1kg,Pulses,7,165.0,Saturday,25,synthetic,False,False
+2026-08-29,P007,Assam Tea Pack 250g,Beverages,15,120.0,Saturday,48,synthetic,False,False
+2026-08-29,P008,Cream Biscuits 150g,Snacks,32,25.0,Saturday,141,synthetic,False,False
+2026-08-29,P009,Turmeric Powder 200g,Spices & Condiments,8,68.0,Saturday,41,synthetic,False,False
+2026-08-29,P010,Bath Soap 125g,Personal Care,20,42.0,Saturday,49,synthetic,False,False
+2026-08-30,P001,Full Cream Milk 500ml,Dairy,37,34.0,Sunday,44,synthetic,False,False
+2026-08-30,P002,Curd Pouch 400g,Dairy,15,36.0,Sunday,48,synthetic,False,False
+2026-08-30,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Sunday,52,synthetic,False,False
+2026-08-30,P004,Sona Masoori Rice 5kg,Grains & Flour,7,310.0,Sunday,26,synthetic,False,False
+2026-08-30,P005,Sunflower Cooking Oil 1L,Cooking Oil,5,145.0,Sunday,36,synthetic,False,False
+2026-08-30,P006,Toor Dal 1kg,Pulses,11,165.0,Sunday,18,synthetic,False,False
+2026-08-30,P007,Assam Tea Pack 250g,Beverages,8,120.0,Sunday,33,synthetic,False,False
+2026-08-30,P008,Cream Biscuits 150g,Snacks,27,25.0,Sunday,109,synthetic,False,False
+2026-08-30,P009,Turmeric Powder 200g,Spices & Condiments,8,68.0,Sunday,33,synthetic,False,False
+2026-08-30,P010,Bath Soap 125g,Personal Care,20,42.0,Sunday,29,synthetic,False,False
+2026-08-31,P001,Full Cream Milk 500ml,Dairy,7,34.0,Monday,7,synthetic,False,False
+2026-08-31,P002,Curd Pouch 400g,Dairy,16,36.0,Monday,103,synthetic,False,False
+2026-08-31,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Monday,45,synthetic,False,False
+2026-08-31,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Monday,19,synthetic,False,False
+2026-08-31,P005,Sunflower Cooking Oil 1L,Cooking Oil,9,137.75,Monday,31,synthetic,False,False
+2026-08-31,P006,Toor Dal 1kg,Pulses,4,165.0,Monday,7,synthetic,False,False
+2026-08-31,P007,Assam Tea Pack 250g,Beverages,8,120.0,Monday,25,synthetic,False,False
+2026-08-31,P008,Cream Biscuits 150g,Snacks,15,25.0,Monday,82,synthetic,False,False
+2026-08-31,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Monday,25,synthetic,False,False
+2026-08-31,P010,Bath Soap 125g,Personal Care,9,42.0,Monday,9,synthetic,False,False
+2026-09-01,P001,Full Cream Milk 500ml,Dairy,0,34.0,Tuesday,0,synthetic,True,False
+2026-09-01,P002,Curd Pouch 400g,Dairy,6,36.0,Tuesday,87,synthetic,False,False
+2026-09-01,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Tuesday,39,synthetic,False,False
+2026-09-01,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Tuesday,17,synthetic,False,False
+2026-09-01,P005,Sunflower Cooking Oil 1L,Cooking Oil,13,145.0,Tuesday,22,synthetic,False,False
+2026-09-01,P006,Toor Dal 1kg,Pulses,3,165.0,Tuesday,3,synthetic,False,False
+2026-09-01,P007,Assam Tea Pack 250g,Beverages,14,120.0,Tuesday,65,synthetic,False,False
+2026-09-01,P008,Cream Biscuits 150g,Snacks,25,25.0,Tuesday,67,synthetic,False,False
+2026-09-01,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Tuesday,25,synthetic,False,False
+2026-09-01,P010,Bath Soap 125g,Personal Care,0,42.0,Tuesday,0,synthetic,True,False
+2026-09-02,P001,Full Cream Milk 500ml,Dairy,35,34.0,Wednesday,140,synthetic,False,False
+2026-09-02,P002,Curd Pouch 400g,Dairy,14,36.0,Wednesday,81,synthetic,False,False
+2026-09-02,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Wednesday,36,synthetic,False,False
+2026-09-02,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Wednesday,44,synthetic,False,False
+2026-09-02,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Wednesday,51,synthetic,False,False
+2026-09-02,P006,Toor Dal 1kg,Pulses,0,165.0,Wednesday,0,synthetic,True,False
+2026-09-02,P007,Assam Tea Pack 250g,Beverages,0,114.0,Wednesday,51,synthetic,False,False
+2026-09-02,P008,Cream Biscuits 150g,Snacks,19,25.0,Wednesday,150,synthetic,False,False
+2026-09-02,P009,Turmeric Powder 200g,Spices & Condiments,6,68.0,Wednesday,25,synthetic,False,False
+2026-09-02,P010,Bath Soap 125g,Personal Care,0,42.0,Wednesday,0,synthetic,True,False
+2026-09-03,P001,Full Cream Milk 500ml,Dairy,36,34.0,Thursday,105,synthetic,False,False
+2026-09-03,P002,Curd Pouch 400g,Dairy,8,36.0,Thursday,67,synthetic,False,False
+2026-09-03,P003,Whole Wheat Atta 5kg,Grains & Flour,10,265.0,Thursday,33,synthetic,False,False
+2026-09-03,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Thursday,38,synthetic,False,False
+2026-09-03,P005,Sunflower Cooking Oil 1L,Cooking Oil,5,145.0,Thursday,43,synthetic,False,False
+2026-09-03,P006,Toor Dal 1kg,Pulses,6,165.0,Thursday,42,synthetic,False,False
+2026-09-03,P007,Assam Tea Pack 250g,Beverages,10,120.0,Thursday,51,synthetic,False,False
+2026-09-03,P008,Cream Biscuits 150g,Snacks,26,25.0,Thursday,131,synthetic,False,False
+2026-09-03,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Thursday,19,synthetic,False,False
+2026-09-03,P010,Bath Soap 125g,Personal Care,0,42.0,Thursday,0,synthetic,True,False
+2026-09-04,P001,Full Cream Milk 500ml,Dairy,38,34.0,Friday,209,synthetic,False,False
+2026-09-04,P002,Curd Pouch 400g,Dairy,18,36.0,Friday,59,synthetic,False,False
+2026-09-04,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Friday,23,synthetic,False,False
+2026-09-04,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Friday,35,synthetic,False,False
+2026-09-04,P005,Sunflower Cooking Oil 1L,Cooking Oil,3,145.0,Friday,38,synthetic,False,False
+2026-09-04,P006,Toor Dal 1kg,Pulses,10,165.0,Friday,36,synthetic,False,False
+2026-09-04,P007,Assam Tea Pack 250g,Beverages,9,120.0,Friday,41,synthetic,False,False
+2026-09-04,P008,Cream Biscuits 150g,Snacks,30,25.0,Friday,105,synthetic,False,False
+2026-09-04,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Friday,14,synthetic,False,False
+2026-09-04,P010,Bath Soap 125g,Personal Care,0,42.0,Friday,63,synthetic,False,False
+2026-09-05,P001,Full Cream Milk 500ml,Dairy,40,34.0,Saturday,171,synthetic,False,False
+2026-09-05,P002,Curd Pouch 400g,Dairy,13,36.0,Saturday,41,synthetic,False,False
+2026-09-05,P003,Whole Wheat Atta 5kg,Grains & Flour,10,265.0,Saturday,17,synthetic,False,False
+2026-09-05,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Saturday,30,synthetic,False,False
+2026-09-05,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Saturday,35,synthetic,False,False
+2026-09-05,P006,Toor Dal 1kg,Pulses,13,165.0,Saturday,26,synthetic,False,False
+2026-09-05,P007,Assam Tea Pack 250g,Beverages,10,120.0,Saturday,32,synthetic,False,False
+2026-09-05,P008,Cream Biscuits 150g,Snacks,29,25.0,Saturday,75,synthetic,False,False
+2026-09-05,P009,Turmeric Powder 200g,Spices & Condiments,6,68.0,Saturday,10,synthetic,False,False
+2026-09-05,P010,Bath Soap 125g,Personal Care,0,42.0,Saturday,63,synthetic,False,False
+2026-09-06,P001,Full Cream Milk 500ml,Dairy,43,34.0,Sunday,131,synthetic,False,False
+2026-09-06,P002,Curd Pouch 400g,Dairy,27,36.0,Sunday,28,synthetic,False,False
+2026-09-06,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Sunday,7,synthetic,False,False
+2026-09-06,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Sunday,24,synthetic,False,False
+2026-09-06,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Sunday,25,synthetic,False,False
+2026-09-06,P006,Toor Dal 1kg,Pulses,9,165.0,Sunday,13,synthetic,False,False
+2026-09-06,P007,Assam Tea Pack 250g,Beverages,16,120.0,Sunday,22,synthetic,False,False
+2026-09-06,P008,Cream Biscuits 150g,Snacks,36,25.0,Sunday,46,synthetic,False,False
+2026-09-06,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Sunday,34,synthetic,False,False
+2026-09-06,P010,Bath Soap 125g,Personal Care,7,42.0,Sunday,63,synthetic,False,False
+2026-09-07,P001,Full Cream Milk 500ml,Dairy,21,34.0,Monday,88,synthetic,False,False
+2026-09-07,P002,Curd Pouch 400g,Dairy,1,36.0,Monday,1,synthetic,False,False
+2026-09-07,P003,Whole Wheat Atta 5kg,Grains & Flour,1,265.0,Monday,1,synthetic,False,False
+2026-09-07,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Monday,24,synthetic,False,False
+2026-09-07,P005,Sunflower Cooking Oil 1L,Cooking Oil,2,145.0,Monday,57,synthetic,False,False
+2026-09-07,P006,Toor Dal 1kg,Pulses,13,165.0,Monday,46,synthetic,False,False
+2026-09-07,P007,Assam Tea Pack 250g,Beverages,4,120.0,Monday,54,synthetic,False,False
+2026-09-07,P008,Cream Biscuits 150g,Snacks,25,25.0,Monday,118,synthetic,False,False
+2026-09-07,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Monday,29,synthetic,False,False
+2026-09-07,P010,Bath Soap 125g,Personal Care,4,42.0,Monday,56,synthetic,False,False
+2026-09-08,P001,Full Cream Milk 500ml,Dairy,28,34.0,Tuesday,207,synthetic,False,False
+2026-09-08,P002,Curd Pouch 400g,Dairy,10,36.0,Tuesday,70,synthetic,False,False
+2026-09-08,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Tuesday,0,synthetic,True,False
+2026-09-08,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Tuesday,21,synthetic,False,False
+2026-09-08,P005,Sunflower Cooking Oil 1L,Cooking Oil,2,145.0,Tuesday,55,synthetic,False,False
+2026-09-08,P006,Toor Dal 1kg,Pulses,5,165.0,Tuesday,33,synthetic,False,False
+2026-09-08,P007,Assam Tea Pack 250g,Beverages,0,120.0,Tuesday,50,synthetic,False,False
+2026-09-08,P008,Cream Biscuits 150g,Snacks,10,25.0,Tuesday,93,synthetic,False,False
+2026-09-08,P009,Turmeric Powder 200g,Spices & Condiments,7,68.0,Tuesday,26,synthetic,False,False
+2026-09-08,P010,Bath Soap 125g,Personal Care,3,42.0,Tuesday,52,synthetic,False,False
+2026-09-09,P001,Full Cream Milk 500ml,Dairy,21,34.0,Wednesday,179,synthetic,False,False
+2026-09-09,P002,Curd Pouch 400g,Dairy,9,36.0,Wednesday,60,synthetic,False,False
+2026-09-09,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Wednesday,36,synthetic,False,False
+2026-09-09,P004,Sona Masoori Rice 5kg,Grains & Flour,7,294.5,Wednesday,21,synthetic,False,False
+2026-09-09,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Wednesday,53,synthetic,False,False
+2026-09-09,P006,Toor Dal 1kg,Pulses,3,165.0,Wednesday,28,synthetic,False,False
+2026-09-09,P007,Assam Tea Pack 250g,Beverages,4,120.0,Wednesday,50,synthetic,False,False
+2026-09-09,P008,Cream Biscuits 150g,Snacks,15,25.0,Wednesday,83,synthetic,False,False
+2026-09-09,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Wednesday,19,synthetic,False,False
+2026-09-09,P010,Bath Soap 125g,Personal Care,6,42.0,Wednesday,49,synthetic,False,False
+2026-09-10,P001,Full Cream Milk 500ml,Dairy,24,34.0,Thursday,158,synthetic,False,False
+2026-09-10,P002,Curd Pouch 400g,Dairy,17,36.0,Thursday,51,synthetic,False,False
+2026-09-10,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Thursday,36,synthetic,False,False
+2026-09-10,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Thursday,46,synthetic,False,False
+2026-09-10,P005,Sunflower Cooking Oil 1L,Cooking Oil,3,145.0,Thursday,45,synthetic,False,False
+2026-09-10,P006,Toor Dal 1kg,Pulses,8,165.0,Thursday,25,synthetic,False,False
+2026-09-10,P007,Assam Tea Pack 250g,Beverages,7,120.0,Thursday,46,synthetic,False,False
+2026-09-10,P008,Cream Biscuits 150g,Snacks,20,25.0,Thursday,68,synthetic,False,False
+2026-09-10,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Thursday,16,synthetic,False,False
+2026-09-10,P010,Bath Soap 125g,Personal Care,7,42.0,Thursday,43,synthetic,False,False
+2026-09-11,P001,Full Cream Milk 500ml,Dairy,29,34.0,Friday,134,synthetic,False,False
+2026-09-11,P002,Curd Pouch 400g,Dairy,11,36.0,Friday,104,synthetic,False,False
+2026-09-11,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Friday,31,synthetic,False,False
+2026-09-11,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Friday,44,synthetic,False,False
+2026-09-11,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Friday,42,synthetic,False,False
+2026-09-11,P006,Toor Dal 1kg,Pulses,6,165.0,Friday,17,synthetic,False,False
+2026-09-11,P007,Assam Tea Pack 250g,Beverages,10,120.0,Friday,39,synthetic,False,False
+2026-09-11,P008,Cream Biscuits 150g,Snacks,17,25.0,Friday,156,synthetic,False,False
+2026-09-11,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Friday,11,synthetic,False,False
+2026-09-11,P010,Bath Soap 125g,Personal Care,9,42.0,Friday,36,synthetic,False,False
+2026-09-12,P001,Full Cream Milk 500ml,Dairy,35,34.0,Saturday,105,synthetic,False,False
+2026-09-12,P002,Curd Pouch 400g,Dairy,22,36.0,Saturday,93,synthetic,False,False
+2026-09-12,P003,Whole Wheat Atta 5kg,Grains & Flour,12,265.0,Saturday,25,synthetic,False,False
+2026-09-12,P004,Sona Masoori Rice 5kg,Grains & Flour,7,310.0,Saturday,39,synthetic,False,False
+2026-09-12,P005,Sunflower Cooking Oil 1L,Cooking Oil,12,145.0,Saturday,34,synthetic,False,False
+2026-09-12,P006,Toor Dal 1kg,Pulses,4,165.0,Saturday,11,synthetic,False,False
+2026-09-12,P007,Assam Tea Pack 250g,Beverages,13,120.0,Saturday,29,synthetic,False,False
+2026-09-12,P008,Cream Biscuits 150g,Snacks,23,25.0,Saturday,139,synthetic,False,False
+2026-09-12,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Saturday,37,synthetic,False,False
+2026-09-12,P010,Bath Soap 125g,Personal Care,0,42.0,Saturday,27,synthetic,False,False
+2026-09-13,P001,Full Cream Milk 500ml,Dairy,42,34.0,Sunday,210,synthetic,False,False
+2026-09-13,P002,Curd Pouch 400g,Dairy,11,36.0,Sunday,71,synthetic,False,False
+2026-09-13,P003,Whole Wheat Atta 5kg,Grains & Flour,5,251.75,Sunday,13,synthetic,False,False
+2026-09-13,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Sunday,32,synthetic,False,False
+2026-09-13,P005,Sunflower Cooking Oil 1L,Cooking Oil,13,145.0,Sunday,22,synthetic,False,False
+2026-09-13,P006,Toor Dal 1kg,Pulses,7,165.0,Sunday,7,synthetic,False,False
+2026-09-13,P007,Assam Tea Pack 250g,Beverages,12,120.0,Sunday,16,synthetic,False,False
+2026-09-13,P008,Cream Biscuits 150g,Snacks,28,25.0,Sunday,116,synthetic,False,False
+2026-09-13,P009,Turmeric Powder 200g,Spices & Condiments,8,68.0,Sunday,37,synthetic,False,False
+2026-09-13,P010,Bath Soap 125g,Personal Care,15,42.0,Sunday,90,synthetic,False,False
+2026-09-14,P001,Full Cream Milk 500ml,Dairy,21,34.0,Monday,168,synthetic,False,False
+2026-09-14,P002,Curd Pouch 400g,Dairy,13,36.0,Monday,60,synthetic,False,False
+2026-09-14,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Monday,8,synthetic,False,False
+2026-09-14,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Monday,29,synthetic,False,False
+2026-09-14,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Monday,51,synthetic,False,False
+2026-09-14,P006,Toor Dal 1kg,Pulses,8,165.0,Monday,42,synthetic,False,False
+2026-09-14,P007,Assam Tea Pack 250g,Beverages,4,120.0,Monday,4,synthetic,False,False
+2026-09-14,P008,Cream Biscuits 150g,Snacks,25,25.0,Monday,88,synthetic,False,False
+2026-09-14,P009,Turmeric Powder 200g,Spices & Condiments,8,68.0,Monday,29,synthetic,False,False
+2026-09-14,P010,Bath Soap 125g,Personal Care,6,42.0,Monday,75,synthetic,False,False
+2026-09-15,P001,Full Cream Milk 500ml,Dairy,35,34.0,Tuesday,147,synthetic,False,False
+2026-09-15,P002,Curd Pouch 400g,Dairy,12,36.0,Tuesday,47,synthetic,False,False
+2026-09-15,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Tuesday,40,synthetic,False,False
+2026-09-15,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Tuesday,27,synthetic,False,False
+2026-09-15,P005,Sunflower Cooking Oil 1L,Cooking Oil,3,145.0,Tuesday,45,synthetic,False,False
+2026-09-15,P006,Toor Dal 1kg,Pulses,3,165.0,Tuesday,34,synthetic,False,False
+2026-09-15,P007,Assam Tea Pack 250g,Beverages,0,120.0,Tuesday,0,synthetic,True,False
+2026-09-15,P008,Cream Biscuits 150g,Snacks,19,25.0,Tuesday,63,synthetic,False,False
+2026-09-15,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Tuesday,21,synthetic,False,False
+2026-09-15,P010,Bath Soap 125g,Personal Care,9,42.0,Tuesday,69,synthetic,False,False
+2026-09-16,P001,Full Cream Milk 500ml,Dairy,40,34.0,Wednesday,112,synthetic,False,False
+2026-09-16,P002,Curd Pouch 400g,Dairy,12,36.0,Wednesday,35,synthetic,False,False
+2026-09-16,P003,Whole Wheat Atta 5kg,Grains & Flour,9,265.0,Wednesday,40,synthetic,False,False
+2026-09-16,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Wednesday,21,synthetic,False,False
+2026-09-16,P005,Sunflower Cooking Oil 1L,Cooking Oil,4,145.0,Wednesday,42,synthetic,False,False
+2026-09-16,P006,Toor Dal 1kg,Pulses,2,165.0,Wednesday,31,synthetic,False,False
+2026-09-16,P007,Assam Tea Pack 250g,Beverages,6,120.0,Wednesday,48,synthetic,False,False
+2026-09-16,P008,Cream Biscuits 150g,Snacks,13,25.0,Wednesday,152,synthetic,False,False
+2026-09-16,P009,Turmeric Powder 200g,Spices & Condiments,2,68.0,Wednesday,18,synthetic,False,False
+2026-09-16,P010,Bath Soap 125g,Personal Care,7,42.0,Wednesday,60,synthetic,False,False
+2026-09-17,P001,Full Cream Milk 500ml,Dairy,26,34.0,Thursday,212,synthetic,False,False
+2026-09-17,P002,Curd Pouch 400g,Dairy,12,36.0,Thursday,23,synthetic,False,False
+2026-09-17,P003,Whole Wheat Atta 5kg,Grains & Flour,7,251.75,Thursday,31,synthetic,False,False
+2026-09-17,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Thursday,19,synthetic,False,False
+2026-09-17,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Thursday,38,synthetic,False,False
+2026-09-17,P006,Toor Dal 1kg,Pulses,6,165.0,Thursday,29,synthetic,False,False
+2026-09-17,P007,Assam Tea Pack 250g,Beverages,6,120.0,Thursday,42,synthetic,False,False
+2026-09-17,P008,Cream Biscuits 150g,Snacks,18,25.0,Thursday,139,synthetic,False,False
+2026-09-17,P009,Turmeric Powder 200g,Spices & Condiments,7,68.0,Thursday,16,synthetic,False,False
+2026-09-17,P010,Bath Soap 125g,Personal Care,11,42.0,Thursday,53,synthetic,False,False
+2026-09-18,P001,Full Cream Milk 500ml,Dairy,28,34.0,Friday,186,synthetic,False,False
+2026-09-18,P002,Curd Pouch 400g,Dairy,11,36.0,Friday,11,synthetic,False,False
+2026-09-18,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Friday,24,synthetic,False,False
+2026-09-18,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Friday,51,synthetic,False,False
+2026-09-18,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Friday,30,synthetic,False,False
+2026-09-18,P006,Toor Dal 1kg,Pulses,7,165.0,Friday,23,synthetic,False,False
+2026-09-18,P007,Assam Tea Pack 250g,Beverages,9,120.0,Friday,36,synthetic,False,False
+2026-09-18,P008,Cream Biscuits 150g,Snacks,16,25.0,Friday,121,synthetic,False,False
+2026-09-18,P009,Turmeric Powder 200g,Spices & Condiments,7,68.0,Friday,39,synthetic,False,False
+2026-09-18,P010,Bath Soap 125g,Personal Care,7,42.0,Friday,42,synthetic,False,False
+2026-09-19,P001,Full Cream Milk 500ml,Dairy,54,34.0,Saturday,158,synthetic,False,False
+2026-09-19,P002,Curd Pouch 400g,Dairy,29,36.0,Saturday,70,synthetic,False,True
+2026-09-19,P003,Whole Wheat Atta 5kg,Grains & Flour,9,251.75,Saturday,20,synthetic,False,False
+2026-09-19,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Saturday,51,synthetic,False,False
+2026-09-19,P005,Sunflower Cooking Oil 1L,Cooking Oil,9,145.0,Saturday,23,synthetic,False,False
+2026-09-19,P006,Toor Dal 1kg,Pulses,9,165.0,Saturday,16,synthetic,False,False
+2026-09-19,P007,Assam Tea Pack 250g,Beverages,8,120.0,Saturday,27,synthetic,False,False
+2026-09-19,P008,Cream Biscuits 150g,Snacks,26,25.0,Saturday,105,synthetic,False,False
+2026-09-19,P009,Turmeric Powder 200g,Spices & Condiments,1,68.0,Saturday,32,synthetic,False,False
+2026-09-19,P010,Bath Soap 125g,Personal Care,15,42.0,Saturday,35,synthetic,False,False
+2026-09-20,P001,Full Cream Milk 500ml,Dairy,21,34.0,Sunday,104,synthetic,False,False
+2026-09-20,P002,Curd Pouch 400g,Dairy,15,36.0,Sunday,111,synthetic,False,False
+2026-09-20,P003,Whole Wheat Atta 5kg,Grains & Flour,9,265.0,Sunday,11,synthetic,False,False
+2026-09-20,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Sunday,47,synthetic,False,False
+2026-09-20,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Sunday,56,synthetic,False,False
+2026-09-20,P006,Toor Dal 1kg,Pulses,4,165.0,Sunday,7,synthetic,False,False
+2026-09-20,P007,Assam Tea Pack 250g,Beverages,12,120.0,Sunday,67,synthetic,False,False
+2026-09-20,P008,Cream Biscuits 150g,Snacks,31,25.0,Sunday,79,synthetic,False,False
+2026-09-20,P009,Turmeric Powder 200g,Spices & Condiments,9,68.0,Sunday,31,synthetic,False,False
+2026-09-20,P010,Bath Soap 125g,Personal Care,9,42.0,Sunday,83,synthetic,False,False
+2026-09-21,P001,Full Cream Milk 500ml,Dairy,28,34.0,Monday,83,synthetic,False,False
+2026-09-21,P002,Curd Pouch 400g,Dairy,17,36.0,Monday,96,synthetic,False,False
+2026-09-21,P003,Whole Wheat Atta 5kg,Grains & Flour,2,265.0,Monday,2,synthetic,False,False
+2026-09-21,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Monday,47,synthetic,False,False
+2026-09-21,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Monday,50,synthetic,False,False
+2026-09-21,P006,Toor Dal 1kg,Pulses,3,165.0,Monday,3,synthetic,False,False
+2026-09-21,P007,Assam Tea Pack 250g,Beverages,5,120.0,Monday,55,synthetic,False,False
+2026-09-21,P008,Cream Biscuits 150g,Snacks,10,25.0,Monday,48,synthetic,False,False
+2026-09-21,P009,Turmeric Powder 200g,Spices & Condiments,2,68.0,Monday,22,synthetic,False,False
+2026-09-21,P010,Bath Soap 125g,Personal Care,15,42.0,Monday,74,synthetic,False,False
+2026-09-22,P001,Full Cream Milk 500ml,Dairy,30,34.0,Tuesday,195,synthetic,False,False
+2026-09-22,P002,Curd Pouch 400g,Dairy,19,36.0,Tuesday,79,synthetic,False,False
+2026-09-22,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Tuesday,0,synthetic,True,False
+2026-09-22,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Tuesday,47,synthetic,False,False
+2026-09-22,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Tuesday,42,synthetic,False,False
+2026-09-22,P006,Toor Dal 1kg,Pulses,0,165.0,Tuesday,0,synthetic,True,False
+2026-09-22,P007,Assam Tea Pack 250g,Beverages,5,120.0,Tuesday,50,synthetic,False,False
+2026-09-22,P008,Cream Biscuits 150g,Snacks,17,25.0,Tuesday,146,synthetic,False,False
+2026-09-22,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Tuesday,20,synthetic,False,False
+2026-09-22,P010,Bath Soap 125g,Personal Care,8,42.0,Tuesday,59,synthetic,False,False
+2026-09-23,P001,Full Cream Milk 500ml,Dairy,30,34.0,Wednesday,165,synthetic,False,False
+2026-09-23,P002,Curd Pouch 400g,Dairy,15,36.0,Wednesday,60,synthetic,False,False
+2026-09-23,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Wednesday,36,synthetic,False,False
+2026-09-23,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Wednesday,47,synthetic,False,False
+2026-09-23,P005,Sunflower Cooking Oil 1L,Cooking Oil,5,137.75,Wednesday,35,synthetic,False,False
+2026-09-23,P006,Toor Dal 1kg,Pulses,5,165.0,Wednesday,42,synthetic,False,False
+2026-09-23,P007,Assam Tea Pack 250g,Beverages,11,120.0,Wednesday,45,synthetic,False,False
+2026-09-23,P008,Cream Biscuits 150g,Snacks,13,25.0,Wednesday,129,synthetic,False,False
+2026-09-23,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Wednesday,17,synthetic,False,False
+2026-09-23,P010,Bath Soap 125g,Personal Care,7,42.0,Wednesday,51,synthetic,False,False
+2026-09-24,P001,Full Cream Milk 500ml,Dairy,29,34.0,Thursday,135,synthetic,False,False
+2026-09-24,P002,Curd Pouch 400g,Dairy,12,36.0,Thursday,45,synthetic,False,False
+2026-09-24,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Thursday,36,synthetic,False,False
+2026-09-24,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Thursday,41,synthetic,False,False
+2026-09-24,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Thursday,30,synthetic,False,False
+2026-09-24,P006,Toor Dal 1kg,Pulses,0,165.0,Thursday,37,synthetic,False,False
+2026-09-24,P007,Assam Tea Pack 250g,Beverages,16,120.0,Thursday,34,synthetic,False,False
+2026-09-24,P008,Cream Biscuits 150g,Snacks,19,25.0,Thursday,116,synthetic,False,False
+2026-09-24,P009,Turmeric Powder 200g,Spices & Condiments,11,68.0,Thursday,14,synthetic,False,False
+2026-09-24,P010,Bath Soap 125g,Personal Care,9,42.0,Thursday,44,synthetic,False,False
+2026-09-25,P001,Full Cream Milk 500ml,Dairy,26,34.0,Friday,106,synthetic,False,False
+2026-09-25,P002,Curd Pouch 400g,Dairy,16,36.0,Friday,103,synthetic,False,False
+2026-09-25,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Friday,36,synthetic,False,False
+2026-09-25,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Friday,37,synthetic,False,False
+2026-09-25,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Friday,24,synthetic,False,False
+2026-09-25,P006,Toor Dal 1kg,Pulses,9,165.0,Friday,37,synthetic,False,False
+2026-09-25,P007,Assam Tea Pack 250g,Beverages,7,120.0,Friday,18,synthetic,False,False
+2026-09-25,P008,Cream Biscuits 150g,Snacks,16,25.0,Friday,97,synthetic,False,False
+2026-09-25,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Friday,3,synthetic,False,False
+2026-09-25,P010,Bath Soap 125g,Personal Care,6,42.0,Friday,35,synthetic,False,False
+2026-09-26,P001,Full Cream Milk 500ml,Dairy,43,34.0,Saturday,220,synthetic,False,False
+2026-09-26,P002,Curd Pouch 400g,Dairy,13,36.0,Saturday,87,synthetic,False,False
+2026-09-26,P003,Whole Wheat Atta 5kg,Grains & Flour,2,265.0,Saturday,29,synthetic,False,False
+2026-09-26,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Saturday,37,synthetic,False,False
+2026-09-26,P005,Sunflower Cooking Oil 1L,Cooking Oil,11,145.0,Saturday,60,synthetic,False,False
+2026-09-26,P006,Toor Dal 1kg,Pulses,3,165.0,Saturday,28,synthetic,False,False
+2026-09-26,P007,Assam Tea Pack 250g,Beverages,8,120.0,Saturday,59,synthetic,False,False
+2026-09-26,P008,Cream Biscuits 150g,Snacks,22,25.0,Saturday,81,synthetic,False,False
+2026-09-26,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Saturday,0,synthetic,True,False
+2026-09-26,P010,Bath Soap 125g,Personal Care,18,42.0,Saturday,29,synthetic,False,False
+2026-09-27,P001,Full Cream Milk 500ml,Dairy,48,34.0,Sunday,177,synthetic,False,False
+2026-09-27,P002,Curd Pouch 400g,Dairy,28,36.0,Sunday,74,synthetic,False,False
+2026-09-27,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Sunday,27,synthetic,False,False
+2026-09-27,P004,Sona Masoori Rice 5kg,Grains & Flour,7,310.0,Sunday,37,synthetic,False,False
+2026-09-27,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Sunday,49,synthetic,False,False
+2026-09-27,P006,Toor Dal 1kg,Pulses,5,165.0,Sunday,25,synthetic,False,False
+2026-09-27,P007,Assam Tea Pack 250g,Beverages,14,114.0,Sunday,51,synthetic,False,False
+2026-09-27,P008,Cream Biscuits 150g,Snacks,25,25.0,Sunday,59,synthetic,False,False
+2026-09-27,P009,Turmeric Powder 200g,Spices & Condiments,12,68.0,Sunday,30,synthetic,False,False
+2026-09-27,P010,Bath Soap 125g,Personal Care,11,42.0,Sunday,74,synthetic,False,False
+2026-09-28,P001,Full Cream Milk 500ml,Dairy,39,34.0,Monday,129,synthetic,False,False
+2026-09-28,P002,Curd Pouch 400g,Dairy,12,36.0,Monday,46,synthetic,False,False
+2026-09-28,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Monday,20,synthetic,False,False
+2026-09-28,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Monday,30,synthetic,False,False
+2026-09-28,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Monday,43,synthetic,False,False
+2026-09-28,P006,Toor Dal 1kg,Pulses,7,165.0,Monday,62,synthetic,False,False
+2026-09-28,P007,Assam Tea Pack 250g,Beverages,12,120.0,Monday,37,synthetic,False,False
+2026-09-28,P008,Cream Biscuits 150g,Snacks,16,25.0,Monday,142,synthetic,False,False
+2026-09-28,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Monday,18,synthetic,False,False
+2026-09-28,P010,Bath Soap 125g,Personal Care,11,42.0,Monday,63,synthetic,False,False
+2026-09-29,P001,Full Cream Milk 500ml,Dairy,33,34.0,Tuesday,90,synthetic,False,False
+2026-09-29,P002,Curd Pouch 400g,Dairy,14,36.0,Tuesday,104,synthetic,False,False
+2026-09-29,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Tuesday,15,synthetic,False,False
+2026-09-29,P004,Sona Masoori Rice 5kg,Grains & Flour,7,310.0,Tuesday,30,synthetic,False,False
+2026-09-29,P005,Sunflower Cooking Oil 1L,Cooking Oil,5,145.0,Tuesday,35,synthetic,False,False
+2026-09-29,P006,Toor Dal 1kg,Pulses,4,165.0,Tuesday,55,synthetic,False,False
+2026-09-29,P007,Assam Tea Pack 250g,Beverages,19,120.0,Tuesday,25,synthetic,False,True
+2026-09-29,P008,Cream Biscuits 150g,Snacks,27,23.75,Tuesday,126,synthetic,False,False
+2026-09-29,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Tuesday,15,synthetic,False,False
+2026-09-29,P010,Bath Soap 125g,Personal Care,13,42.0,Tuesday,52,synthetic,False,False
+2026-09-30,P001,Full Cream Milk 500ml,Dairy,19,34.0,Wednesday,197,synthetic,False,False
+2026-09-30,P002,Curd Pouch 400g,Dairy,18,36.0,Wednesday,90,synthetic,False,False
+2026-09-30,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Wednesday,51,synthetic,False,False
+2026-09-30,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Wednesday,23,synthetic,False,False
+2026-09-30,P005,Sunflower Cooking Oil 1L,Cooking Oil,2,145.0,Wednesday,30,synthetic,False,False
+2026-09-30,P006,Toor Dal 1kg,Pulses,4,165.0,Wednesday,51,synthetic,False,False
+2026-09-30,P007,Assam Tea Pack 250g,Beverages,0,120.0,Wednesday,6,synthetic,False,False
+2026-09-30,P008,Cream Biscuits 150g,Snacks,14,25.0,Wednesday,99,synthetic,False,False
+2026-09-30,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Wednesday,15,synthetic,False,False
+2026-09-30,P010,Bath Soap 125g,Personal Care,8,39.9,Wednesday,39,synthetic,False,False
+2026-10-01,P001,Full Cream Milk 500ml,Dairy,26,34.0,Thursday,178,synthetic,False,False
+2026-10-01,P002,Curd Pouch 400g,Dairy,14,36.0,Thursday,72,synthetic,False,False
+2026-10-01,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Thursday,48,synthetic,False,False
+2026-10-01,P004,Sona Masoori Rice 5kg,Grains & Flour,8,310.0,Thursday,19,synthetic,False,False
+2026-10-01,P005,Sunflower Cooking Oil 1L,Cooking Oil,9,145.0,Thursday,28,synthetic,False,False
+2026-10-01,P006,Toor Dal 1kg,Pulses,5,165.0,Thursday,47,synthetic,False,False
+2026-10-01,P007,Assam Tea Pack 250g,Beverages,6,120.0,Thursday,6,synthetic,False,False
+2026-10-01,P008,Cream Biscuits 150g,Snacks,22,25.0,Thursday,85,synthetic,False,False
+2026-10-01,P009,Turmeric Powder 200g,Spices & Condiments,11,68.0,Thursday,45,synthetic,False,False
+2026-10-01,P010,Bath Soap 125g,Personal Care,10,42.0,Thursday,31,synthetic,False,False
+2026-10-02,P001,Full Cream Milk 500ml,Dairy,36,34.0,Friday,152,synthetic,False,False
+2026-10-02,P002,Curd Pouch 400g,Dairy,0,36.0,Friday,58,synthetic,False,False
+2026-10-02,P003,Whole Wheat Atta 5kg,Grains & Flour,16,251.75,Friday,45,synthetic,False,True
+2026-10-02,P004,Sona Masoori Rice 5kg,Grains & Flour,7,310.0,Friday,11,synthetic,False,False
+2026-10-02,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Friday,19,synthetic,False,False
+2026-10-02,P006,Toor Dal 1kg,Pulses,2,165.0,Friday,42,synthetic,False,False
+2026-10-02,P007,Assam Tea Pack 250g,Beverages,0,120.0,Friday,0,synthetic,True,False
+2026-10-02,P008,Cream Biscuits 150g,Snacks,13,25.0,Friday,63,synthetic,False,False
+2026-10-02,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Friday,34,synthetic,False,False
+2026-10-02,P010,Bath Soap 125g,Personal Care,9,42.0,Friday,84,synthetic,False,False
+2026-10-03,P001,Full Cream Milk 500ml,Dairy,31,34.0,Saturday,116,synthetic,False,False
+2026-10-03,P002,Curd Pouch 400g,Dairy,15,36.0,Saturday,58,synthetic,False,False
+2026-10-03,P003,Whole Wheat Atta 5kg,Grains & Flour,15,251.75,Saturday,29,synthetic,False,True
+2026-10-03,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Saturday,4,synthetic,False,False
+2026-10-03,P005,Sunflower Cooking Oil 1L,Cooking Oil,18,145.0,Saturday,54,synthetic,False,False
+2026-10-03,P006,Toor Dal 1kg,Pulses,12,165.0,Saturday,40,synthetic,False,False
+2026-10-03,P007,Assam Tea Pack 250g,Beverages,20,120.0,Saturday,48,synthetic,False,True
+2026-10-03,P008,Cream Biscuits 150g,Snacks,21,25.0,Saturday,50,synthetic,False,False
+2026-10-03,P009,Turmeric Powder 200g,Spices & Condiments,2,68.0,Saturday,30,synthetic,False,False
+2026-10-03,P010,Bath Soap 125g,Personal Care,18,42.0,Saturday,75,synthetic,False,False
+2026-10-04,P001,Full Cream Milk 500ml,Dairy,49,34.0,Sunday,85,synthetic,False,False
+2026-10-04,P002,Curd Pouch 400g,Dairy,23,36.0,Sunday,43,synthetic,False,False
+2026-10-04,P003,Whole Wheat Atta 5kg,Grains & Flour,14,265.0,Sunday,14,synthetic,False,True
+2026-10-04,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Sunday,0,synthetic,True,False
+2026-10-04,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Sunday,36,synthetic,False,False
+2026-10-04,P006,Toor Dal 1kg,Pulses,11,165.0,Sunday,28,synthetic,False,False
+2026-10-04,P007,Assam Tea Pack 250g,Beverages,11,114.0,Sunday,28,synthetic,False,False
+2026-10-04,P008,Cream Biscuits 150g,Snacks,29,25.0,Sunday,29,synthetic,False,False
+2026-10-04,P009,Turmeric Powder 200g,Spices & Condiments,6,68.0,Sunday,28,synthetic,False,False
+2026-10-04,P010,Bath Soap 125g,Personal Care,10,42.0,Sunday,57,synthetic,False,False
+2026-10-05,P001,Full Cream Milk 500ml,Dairy,23,34.0,Monday,176,synthetic,False,False
+2026-10-05,P002,Curd Pouch 400g,Dairy,19,36.0,Monday,90,synthetic,False,False
+2026-10-05,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Monday,0,synthetic,True,False
+2026-10-05,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Monday,0,synthetic,True,False
+2026-10-05,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Monday,29,synthetic,False,False
+2026-10-05,P006,Toor Dal 1kg,Pulses,5,165.0,Monday,17,synthetic,False,False
+2026-10-05,P007,Assam Tea Pack 250g,Beverages,15,120.0,Monday,65,synthetic,False,False
+2026-10-05,P008,Cream Biscuits 150g,Snacks,0,25.0,Monday,0,synthetic,True,False
+2026-10-05,P009,Turmeric Powder 200g,Spices & Condiments,6,68.0,Monday,22,synthetic,False,False
+2026-10-05,P010,Bath Soap 125g,Personal Care,10,42.0,Monday,47,synthetic,False,False
+2026-10-06,P001,Full Cream Milk 500ml,Dairy,47,34.0,Tuesday,153,synthetic,False,False
+2026-10-06,P002,Curd Pouch 400g,Dairy,9,36.0,Tuesday,71,synthetic,False,False
+2026-10-06,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Tuesday,36,synthetic,False,False
+2026-10-06,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Tuesday,32,synthetic,False,False
+2026-10-06,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Tuesday,21,synthetic,False,False
+2026-10-06,P006,Toor Dal 1kg,Pulses,8,165.0,Tuesday,54,synthetic,False,False
+2026-10-06,P007,Assam Tea Pack 250g,Beverages,7,120.0,Tuesday,50,synthetic,False,False
+2026-10-06,P008,Cream Biscuits 150g,Snacks,13,25.0,Tuesday,108,synthetic,False,False
+2026-10-06,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Tuesday,16,synthetic,False,False
+2026-10-06,P010,Bath Soap 125g,Personal Care,4,42.0,Tuesday,37,synthetic,False,False
+2026-10-07,P001,Full Cream Milk 500ml,Dairy,37,34.0,Wednesday,106,synthetic,False,False
+2026-10-07,P002,Curd Pouch 400g,Dairy,12,36.0,Wednesday,62,synthetic,False,False
+2026-10-07,P003,Whole Wheat Atta 5kg,Grains & Flour,12,265.0,Wednesday,29,synthetic,False,False
+2026-10-07,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Wednesday,29,synthetic,False,False
+2026-10-07,P005,Sunflower Cooking Oil 1L,Cooking Oil,3,145.0,Wednesday,57,synthetic,False,False
+2026-10-07,P006,Toor Dal 1kg,Pulses,5,165.0,Wednesday,46,synthetic,False,False
+2026-10-07,P007,Assam Tea Pack 250g,Beverages,8,120.0,Wednesday,43,synthetic,False,False
+2026-10-07,P008,Cream Biscuits 150g,Snacks,21,23.75,Wednesday,95,synthetic,False,False
+2026-10-07,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Wednesday,11,synthetic,False,False
+2026-10-07,P010,Bath Soap 125g,Personal Care,9,42.0,Wednesday,33,synthetic,False,False
+2026-10-08,P001,Full Cream Milk 500ml,Dairy,52,34.0,Thursday,209,synthetic,False,False
+2026-10-08,P002,Curd Pouch 400g,Dairy,8,36.0,Thursday,50,synthetic,False,False
+2026-10-08,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Thursday,17,synthetic,False,False
+2026-10-08,P004,Sona Masoori Rice 5kg,Grains & Flour,8,310.0,Thursday,25,synthetic,False,False
+2026-10-08,P005,Sunflower Cooking Oil 1L,Cooking Oil,0,145.0,Thursday,54,synthetic,False,False
+2026-10-08,P006,Toor Dal 1kg,Pulses,7,165.0,Thursday,41,synthetic,False,False
+2026-10-08,P007,Assam Tea Pack 250g,Beverages,10,120.0,Thursday,35,synthetic,False,False
+2026-10-08,P008,Cream Biscuits 150g,Snacks,21,25.0,Thursday,74,synthetic,False,False
+2026-10-08,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Thursday,41,synthetic,False,False
+2026-10-08,P010,Bath Soap 125g,Personal Care,17,42.0,Thursday,87,synthetic,False,False
+2026-10-09,P001,Full Cream Milk 500ml,Dairy,45,34.0,Friday,157,synthetic,False,False
+2026-10-09,P002,Curd Pouch 400g,Dairy,15,36.0,Friday,42,synthetic,False,False
+2026-10-09,P003,Whole Wheat Atta 5kg,Grains & Flour,6,251.75,Friday,11,synthetic,False,False
+2026-10-09,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Friday,17,synthetic,False,False
+2026-10-09,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Friday,54,synthetic,False,False
+2026-10-09,P006,Toor Dal 1kg,Pulses,12,165.0,Friday,34,synthetic,False,False
+2026-10-09,P007,Assam Tea Pack 250g,Beverages,7,120.0,Friday,25,synthetic,False,False
+2026-10-09,P008,Cream Biscuits 150g,Snacks,15,25.0,Friday,53,synthetic,False,False
+2026-10-09,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Friday,41,synthetic,False,False
+2026-10-09,P010,Bath Soap 125g,Personal Care,18,42.0,Friday,70,synthetic,False,False
+2026-10-10,P001,Full Cream Milk 500ml,Dairy,21,34.0,Saturday,112,synthetic,False,False
+2026-10-10,P002,Curd Pouch 400g,Dairy,18,36.0,Saturday,27,synthetic,False,False
+2026-10-10,P003,Whole Wheat Atta 5kg,Grains & Flour,10,265.0,Saturday,41,synthetic,False,False
+2026-10-10,P004,Sona Masoori Rice 5kg,Grains & Flour,7,310.0,Saturday,11,synthetic,False,False
+2026-10-10,P005,Sunflower Cooking Oil 1L,Cooking Oil,12,145.0,Saturday,46,synthetic,False,False
+2026-10-10,P006,Toor Dal 1kg,Pulses,9,165.0,Saturday,22,synthetic,False,False
+2026-10-10,P007,Assam Tea Pack 250g,Beverages,20,120.0,Saturday,66,synthetic,False,True
+2026-10-10,P008,Cream Biscuits 150g,Snacks,0,25.0,Saturday,146,synthetic,False,False
+2026-10-10,P009,Turmeric Powder 200g,Spices & Condiments,11,68.0,Saturday,37,synthetic,False,False
+2026-10-10,P010,Bath Soap 125g,Personal Care,7,42.0,Saturday,52,synthetic,False,False
+2026-10-11,P001,Full Cream Milk 500ml,Dairy,24,34.0,Sunday,91,synthetic,False,False
+2026-10-11,P002,Curd Pouch 400g,Dairy,9,36.0,Sunday,9,synthetic,False,False
+2026-10-11,P003,Whole Wheat Atta 5kg,Grains & Flour,14,265.0,Sunday,31,synthetic,False,True
+2026-10-11,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Sunday,4,synthetic,False,False
+2026-10-11,P005,Sunflower Cooking Oil 1L,Cooking Oil,11,145.0,Sunday,34,synthetic,False,False
+2026-10-11,P006,Toor Dal 1kg,Pulses,3,165.0,Sunday,13,synthetic,False,False
+2026-10-11,P007,Assam Tea Pack 250g,Beverages,18,120.0,Sunday,46,synthetic,False,False
+2026-10-11,P008,Cream Biscuits 150g,Snacks,32,25.0,Sunday,146,synthetic,False,False
+2026-10-11,P009,Turmeric Powder 200g,Spices & Condiments,9,68.0,Sunday,26,synthetic,False,False
+2026-10-11,P010,Bath Soap 125g,Personal Care,5,42.0,Sunday,45,synthetic,False,False
+2026-10-12,P001,Full Cream Milk 500ml,Dairy,29,34.0,Monday,207,synthetic,False,False
+2026-10-12,P002,Curd Pouch 400g,Dairy,10,36.0,Monday,70,synthetic,False,False
+2026-10-12,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Monday,17,synthetic,False,False
+2026-10-12,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Monday,4,synthetic,False,False
+2026-10-12,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Monday,23,synthetic,False,False
+2026-10-12,P006,Toor Dal 1kg,Pulses,3,165.0,Monday,52,synthetic,False,False
+2026-10-12,P007,Assam Tea Pack 250g,Beverages,10,120.0,Monday,28,synthetic,False,False
+2026-10-12,P008,Cream Biscuits 150g,Snacks,26,25.0,Monday,114,synthetic,False,False
+2026-10-12,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Monday,17,synthetic,False,False
+2026-10-12,P010,Bath Soap 125g,Personal Care,12,42.0,Monday,40,synthetic,False,False
+2026-10-13,P001,Full Cream Milk 500ml,Dairy,32,34.0,Tuesday,178,synthetic,False,False
+2026-10-13,P002,Curd Pouch 400g,Dairy,14,36.0,Tuesday,60,synthetic,False,False
+2026-10-13,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Tuesday,11,synthetic,False,False
+2026-10-13,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Tuesday,0,synthetic,True,False
+2026-10-13,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Tuesday,59,synthetic,False,False
+2026-10-13,P006,Toor Dal 1kg,Pulses,6,165.0,Tuesday,49,synthetic,False,False
+2026-10-13,P007,Assam Tea Pack 250g,Beverages,0,120.0,Tuesday,18,synthetic,False,False
+2026-10-13,P008,Cream Biscuits 150g,Snacks,18,25.0,Tuesday,88,synthetic,False,False
+2026-10-13,P009,Turmeric Powder 200g,Spices & Condiments,8,68.0,Tuesday,17,synthetic,False,False
+2026-10-13,P010,Bath Soap 125g,Personal Care,0,42.0,Tuesday,28,synthetic,False,False
+2026-10-14,P001,Full Cream Milk 500ml,Dairy,24,34.0,Wednesday,146,synthetic,False,False
+2026-10-14,P002,Curd Pouch 400g,Dairy,14,36.0,Wednesday,46,synthetic,False,False
+2026-10-14,P003,Whole Wheat Atta 5kg,Grains & Flour,8,251.75,Wednesday,40,synthetic,False,False
+2026-10-14,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Wednesday,32,synthetic,False,False
+2026-10-14,P005,Sunflower Cooking Oil 1L,Cooking Oil,2,137.75,Wednesday,49,synthetic,False,False
+2026-10-14,P006,Toor Dal 1kg,Pulses,7,165.0,Wednesday,43,synthetic,False,False
+2026-10-14,P007,Assam Tea Pack 250g,Beverages,7,120.0,Wednesday,18,synthetic,False,False
+2026-10-14,P008,Cream Biscuits 150g,Snacks,17,25.0,Wednesday,70,synthetic,False,False
+2026-10-14,P009,Turmeric Powder 200g,Spices & Condiments,7,68.0,Wednesday,9,synthetic,False,False
+2026-10-14,P010,Bath Soap 125g,Personal Care,1,42.0,Wednesday,91,synthetic,False,False
+2026-10-15,P001,Full Cream Milk 500ml,Dairy,23,34.0,Thursday,122,synthetic,False,False
+2026-10-15,P002,Curd Pouch 400g,Dairy,9,36.0,Thursday,102,synthetic,False,False
+2026-10-15,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Thursday,32,synthetic,False,False
+2026-10-15,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Thursday,30,synthetic,False,False
+2026-10-15,P005,Sunflower Cooking Oil 1L,Cooking Oil,13,145.0,Thursday,47,synthetic,False,False
+2026-10-15,P006,Toor Dal 1kg,Pulses,4,165.0,Thursday,36,synthetic,False,False
+2026-10-15,P007,Assam Tea Pack 250g,Beverages,0,120.0,Thursday,11,synthetic,False,False
+2026-10-15,P008,Cream Biscuits 150g,Snacks,20,25.0,Thursday,161,synthetic,False,False
+2026-10-15,P009,Turmeric Powder 200g,Spices & Condiments,2,68.0,Thursday,32,synthetic,False,False
+2026-10-15,P010,Bath Soap 125g,Personal Care,8,42.0,Thursday,90,synthetic,False,False
+2026-10-16,P001,Full Cream Milk 500ml,Dairy,24,34.0,Friday,99,synthetic,False,False
+2026-10-16,P002,Curd Pouch 400g,Dairy,19,36.0,Friday,93,synthetic,False,False
+2026-10-16,P003,Whole Wheat Atta 5kg,Grains & Flour,11,265.0,Friday,27,synthetic,False,False
+2026-10-16,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Friday,26,synthetic,False,False
+2026-10-16,P005,Sunflower Cooking Oil 1L,Cooking Oil,0,145.0,Friday,34,synthetic,False,False
+2026-10-16,P006,Toor Dal 1kg,Pulses,5,165.0,Friday,32,synthetic,False,False
+2026-10-16,P007,Assam Tea Pack 250g,Beverages,7,120.0,Friday,59,synthetic,False,False
+2026-10-16,P008,Cream Biscuits 150g,Snacks,30,25.0,Friday,141,synthetic,False,False
+2026-10-16,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Friday,30,synthetic,False,False
+2026-10-16,P010,Bath Soap 125g,Personal Care,0,42.0,Friday,82,synthetic,False,False
+2026-10-17,P001,Full Cream Milk 500ml,Dairy,42,34.0,Saturday,215,synthetic,False,False
+2026-10-17,P002,Curd Pouch 400g,Dairy,17,36.0,Saturday,74,synthetic,False,False
+2026-10-17,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Saturday,16,synthetic,False,False
+2026-10-17,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Saturday,26,synthetic,False,False
+2026-10-17,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Saturday,34,synthetic,False,False
+2026-10-17,P006,Toor Dal 1kg,Pulses,15,165.0,Saturday,27,synthetic,False,True
+2026-10-17,P007,Assam Tea Pack 250g,Beverages,0,120.0,Saturday,52,synthetic,False,False
+2026-10-17,P008,Cream Biscuits 150g,Snacks,23,25.0,Saturday,111,synthetic,False,False
+2026-10-17,P009,Turmeric Powder 200g,Spices & Condiments,8,68.0,Saturday,27,synthetic,False,False
+2026-10-17,P010,Bath Soap 125g,Personal Care,9,42.0,Saturday,82,synthetic,False,False
+2026-10-18,P001,Full Cream Milk 500ml,Dairy,21,34.0,Sunday,173,synthetic,False,False
+2026-10-18,P002,Curd Pouch 400g,Dairy,16,36.0,Sunday,57,synthetic,False,False
+2026-10-18,P003,Whole Wheat Atta 5kg,Grains & Flour,9,251.75,Sunday,10,synthetic,False,False
+2026-10-18,P004,Sona Masoori Rice 5kg,Grains & Flour,8,310.0,Sunday,23,synthetic,False,False
+2026-10-18,P005,Sunflower Cooking Oil 1L,Cooking Oil,13,145.0,Sunday,24,synthetic,False,False
+2026-10-18,P006,Toor Dal 1kg,Pulses,3,165.0,Sunday,12,synthetic,False,False
+2026-10-18,P007,Assam Tea Pack 250g,Beverages,8,120.0,Sunday,52,synthetic,False,False
+2026-10-18,P008,Cream Biscuits 150g,Snacks,32,25.0,Sunday,88,synthetic,False,False
+2026-10-18,P009,Turmeric Powder 200g,Spices & Condiments,8,68.0,Sunday,19,synthetic,False,False
+2026-10-18,P010,Bath Soap 125g,Personal Care,9,42.0,Sunday,73,synthetic,False,False
+2026-10-19,P001,Full Cream Milk 500ml,Dairy,20,34.0,Monday,152,synthetic,False,False
+2026-10-19,P002,Curd Pouch 400g,Dairy,18,36.0,Monday,41,synthetic,False,False
+2026-10-19,P003,Whole Wheat Atta 5kg,Grains & Flour,1,265.0,Monday,1,synthetic,False,False
+2026-10-19,P004,Sona Masoori Rice 5kg,Grains & Flour,7,310.0,Monday,15,synthetic,False,False
+2026-10-19,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Monday,53,synthetic,False,False
+2026-10-19,P006,Toor Dal 1kg,Pulses,9,165.0,Monday,51,synthetic,False,False
+2026-10-19,P007,Assam Tea Pack 250g,Beverages,5,120.0,Monday,44,synthetic,False,False
+2026-10-19,P008,Cream Biscuits 150g,Snacks,16,25.0,Monday,56,synthetic,False,False
+2026-10-19,P009,Turmeric Powder 200g,Spices & Condiments,1,68.0,Monday,11,synthetic,False,False
+2026-10-19,P010,Bath Soap 125g,Personal Care,15,39.9,Monday,64,synthetic,False,False
+2026-10-20,P001,Full Cream Milk 500ml,Dairy,0,34.0,Tuesday,132,synthetic,False,False
+2026-10-20,P002,Curd Pouch 400g,Dairy,14,36.0,Tuesday,23,synthetic,False,False
+2026-10-20,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Tuesday,0,synthetic,True,False
+2026-10-20,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Tuesday,8,synthetic,False,False
+2026-10-20,P005,Sunflower Cooking Oil 1L,Cooking Oil,0,145.0,Tuesday,46,synthetic,False,False
+2026-10-20,P006,Toor Dal 1kg,Pulses,6,165.0,Tuesday,42,synthetic,False,False
+2026-10-20,P007,Assam Tea Pack 250g,Beverages,13,120.0,Tuesday,39,synthetic,False,False
+2026-10-20,P008,Cream Biscuits 150g,Snacks,48,23.75,Tuesday,148,synthetic,False,True
+2026-10-20,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Tuesday,10,synthetic,False,False
+2026-10-20,P010,Bath Soap 125g,Personal Care,11,42.0,Tuesday,49,synthetic,False,False
+2026-10-21,P001,Full Cream Milk 500ml,Dairy,26,34.0,Wednesday,132,synthetic,False,False
+2026-10-21,P002,Curd Pouch 400g,Dairy,9,36.0,Wednesday,9,synthetic,False,False
+2026-10-21,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Wednesday,0,synthetic,True,False
+2026-10-21,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Wednesday,40,synthetic,False,False
+2026-10-21,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Wednesday,46,synthetic,False,False
+2026-10-21,P006,Toor Dal 1kg,Pulses,6,165.0,Wednesday,36,synthetic,False,False
+2026-10-21,P007,Assam Tea Pack 250g,Beverages,9,114.0,Wednesday,26,synthetic,False,False
+2026-10-21,P008,Cream Biscuits 150g,Snacks,6,25.0,Wednesday,100,synthetic,False,False
+2026-10-21,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Wednesday,36,synthetic,False,False
+2026-10-21,P010,Bath Soap 125g,Personal Care,10,42.0,Wednesday,38,synthetic,False,False
+2026-10-22,P001,Full Cream Milk 500ml,Dairy,33,34.0,Thursday,106,synthetic,False,False
+2026-10-22,P002,Curd Pouch 400g,Dairy,16,36.0,Thursday,70,synthetic,False,False
+2026-10-22,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Thursday,36,synthetic,False,False
+2026-10-22,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Thursday,35,synthetic,False,False
+2026-10-22,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Thursday,36,synthetic,False,False
+2026-10-22,P006,Toor Dal 1kg,Pulses,5,165.0,Thursday,30,synthetic,False,False
+2026-10-22,P007,Assam Tea Pack 250g,Beverages,7,120.0,Thursday,17,synthetic,False,False
+2026-10-22,P008,Cream Biscuits 150g,Snacks,28,25.0,Thursday,94,synthetic,False,False
+2026-10-22,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Thursday,32,synthetic,False,False
+2026-10-22,P010,Bath Soap 125g,Personal Care,8,42.0,Thursday,28,synthetic,False,False
+2026-10-23,P001,Full Cream Milk 500ml,Dairy,51,34.0,Friday,213,synthetic,False,False
+2026-10-23,P002,Curd Pouch 400g,Dairy,22,36.0,Friday,54,synthetic,False,False
+2026-10-23,P003,Whole Wheat Atta 5kg,Grains & Flour,8,265.0,Friday,29,synthetic,False,False
+2026-10-23,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Friday,35,synthetic,False,False
+2026-10-23,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Friday,26,synthetic,False,False
+2026-10-23,P006,Toor Dal 1kg,Pulses,6,165.0,Friday,25,synthetic,False,False
+2026-10-23,P007,Assam Tea Pack 250g,Beverages,6,120.0,Friday,10,synthetic,False,False
+2026-10-23,P008,Cream Biscuits 150g,Snacks,23,25.0,Friday,66,synthetic,False,False
+2026-10-23,P009,Turmeric Powder 200g,Spices & Condiments,2,68.0,Friday,27,synthetic,False,False
+2026-10-23,P010,Bath Soap 125g,Personal Care,8,42.0,Friday,83,synthetic,False,False
+2026-10-24,P001,Full Cream Milk 500ml,Dairy,36,34.0,Saturday,162,synthetic,False,False
+2026-10-24,P002,Curd Pouch 400g,Dairy,17,36.0,Saturday,102,synthetic,False,False
+2026-10-24,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Saturday,21,synthetic,False,False
+2026-10-24,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Saturday,32,synthetic,False,False
+2026-10-24,P005,Sunflower Cooking Oil 1L,Cooking Oil,3,137.75,Saturday,19,synthetic,False,False
+2026-10-24,P006,Toor Dal 1kg,Pulses,0,165.0,Saturday,19,synthetic,False,False
+2026-10-24,P007,Assam Tea Pack 250g,Beverages,4,120.0,Saturday,4,synthetic,False,False
+2026-10-24,P008,Cream Biscuits 150g,Snacks,27,25.0,Saturday,151,synthetic,False,False
+2026-10-24,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Saturday,25,synthetic,False,False
+2026-10-24,P010,Bath Soap 125g,Personal Care,11,42.0,Saturday,75,synthetic,False,False
+2026-10-25,P001,Full Cream Milk 500ml,Dairy,50,34.0,Sunday,126,synthetic,False,False
+2026-10-25,P002,Curd Pouch 400g,Dairy,0,36.0,Sunday,85,synthetic,False,False
+2026-10-25,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Sunday,18,synthetic,False,False
+2026-10-25,P004,Sona Masoori Rice 5kg,Grains & Flour,1,310.0,Sunday,29,synthetic,False,False
+2026-10-25,P005,Sunflower Cooking Oil 1L,Cooking Oil,11,145.0,Sunday,16,synthetic,False,False
+2026-10-25,P006,Toor Dal 1kg,Pulses,8,165.0,Sunday,61,synthetic,False,False
+2026-10-25,P007,Assam Tea Pack 250g,Beverages,16,120.0,Sunday,48,synthetic,False,False
+2026-10-25,P008,Cream Biscuits 150g,Snacks,31,25.0,Sunday,124,synthetic,False,False
+2026-10-25,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Sunday,25,synthetic,False,False
+2026-10-25,P010,Bath Soap 125g,Personal Care,11,42.0,Sunday,64,synthetic,False,False
+2026-10-26,P001,Full Cream Milk 500ml,Dairy,38,34.0,Monday,216,synthetic,False,False
+2026-10-26,P002,Curd Pouch 400g,Dairy,16,36.0,Monday,85,synthetic,False,False
+2026-10-26,P003,Whole Wheat Atta 5kg,Grains & Flour,14,265.0,Monday,47,synthetic,False,True
+2026-10-26,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Monday,28,synthetic,False,False
+2026-10-26,P005,Sunflower Cooking Oil 1L,Cooking Oil,5,145.0,Monday,5,synthetic,False,False
+2026-10-26,P006,Toor Dal 1kg,Pulses,9,165.0,Monday,53,synthetic,False,False
+2026-10-26,P007,Assam Tea Pack 250g,Beverages,0,120.0,Monday,32,synthetic,False,False
+2026-10-26,P008,Cream Biscuits 150g,Snacks,27,25.0,Monday,93,synthetic,False,False
+2026-10-26,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Monday,21,synthetic,False,False
+2026-10-26,P010,Bath Soap 125g,Personal Care,16,42.0,Monday,53,synthetic,False,False
+2026-10-27,P001,Full Cream Milk 500ml,Dairy,22,34.0,Tuesday,178,synthetic,False,False
+2026-10-27,P002,Curd Pouch 400g,Dairy,18,36.0,Tuesday,69,synthetic,False,False
+2026-10-27,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Tuesday,33,synthetic,False,False
+2026-10-27,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Tuesday,25,synthetic,False,False
+2026-10-27,P005,Sunflower Cooking Oil 1L,Cooking Oil,11,145.0,Tuesday,42,synthetic,False,False
+2026-10-27,P006,Toor Dal 1kg,Pulses,4,165.0,Tuesday,44,synthetic,False,False
+2026-10-27,P007,Assam Tea Pack 250g,Beverages,5,120.0,Tuesday,32,synthetic,False,False
+2026-10-27,P008,Cream Biscuits 150g,Snacks,13,25.0,Tuesday,66,synthetic,False,False
+2026-10-27,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Tuesday,21,synthetic,False,False
+2026-10-27,P010,Bath Soap 125g,Personal Care,12,42.0,Tuesday,37,synthetic,False,False
+2026-10-28,P001,Full Cream Milk 500ml,Dairy,0,34.0,Wednesday,156,synthetic,False,False
+2026-10-28,P002,Curd Pouch 400g,Dairy,14,36.0,Wednesday,51,synthetic,False,False
+2026-10-28,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Wednesday,26,synthetic,False,False
+2026-10-28,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Wednesday,22,synthetic,False,False
+2026-10-28,P005,Sunflower Cooking Oil 1L,Cooking Oil,0,145.0,Wednesday,31,synthetic,False,False
+2026-10-28,P006,Toor Dal 1kg,Pulses,5,165.0,Wednesday,40,synthetic,False,False
+2026-10-28,P007,Assam Tea Pack 250g,Beverages,12,120.0,Wednesday,27,synthetic,False,False
+2026-10-28,P008,Cream Biscuits 150g,Snacks,22,25.0,Wednesday,161,synthetic,False,False
+2026-10-28,P009,Turmeric Powder 200g,Spices & Condiments,6,68.0,Wednesday,21,synthetic,False,False
+2026-10-28,P010,Bath Soap 125g,Personal Care,14,42.0,Wednesday,25,synthetic,False,False
+2026-10-29,P001,Full Cream Milk 500ml,Dairy,30,34.0,Thursday,156,synthetic,False,False
+2026-10-29,P002,Curd Pouch 400g,Dairy,15,36.0,Thursday,107,synthetic,False,False
+2026-10-29,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Thursday,20,synthetic,False,False
+2026-10-29,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Thursday,22,synthetic,False,False
+2026-10-29,P005,Sunflower Cooking Oil 1L,Cooking Oil,0,145.0,Thursday,31,synthetic,False,False
+2026-10-29,P006,Toor Dal 1kg,Pulses,5,165.0,Thursday,35,synthetic,False,False
+2026-10-29,P007,Assam Tea Pack 250g,Beverages,11,120.0,Thursday,63,synthetic,False,False
+2026-10-29,P008,Cream Biscuits 150g,Snacks,29,25.0,Thursday,139,synthetic,False,False
+2026-10-29,P009,Turmeric Powder 200g,Spices & Condiments,9,68.0,Thursday,45,synthetic,False,False
+2026-10-29,P010,Bath Soap 125g,Personal Care,7,42.0,Thursday,74,synthetic,False,False
+2026-10-30,P001,Full Cream Milk 500ml,Dairy,34,34.0,Friday,126,synthetic,False,False
+2026-10-30,P002,Curd Pouch 400g,Dairy,14,36.0,Friday,92,synthetic,False,False
+2026-10-30,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Friday,14,synthetic,False,False
+2026-10-30,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Friday,19,synthetic,False,False
+2026-10-30,P005,Sunflower Cooking Oil 1L,Cooking Oil,3,145.0,Friday,31,synthetic,False,False
+2026-10-30,P006,Toor Dal 1kg,Pulses,4,165.0,Friday,30,synthetic,False,False
+2026-10-30,P007,Assam Tea Pack 250g,Beverages,11,120.0,Friday,52,synthetic,False,False
+2026-10-30,P008,Cream Biscuits 150g,Snacks,18,25.0,Friday,110,synthetic,False,False
+2026-10-30,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Friday,36,synthetic,False,False
+2026-10-30,P010,Bath Soap 125g,Personal Care,10,39.9,Friday,67,synthetic,False,False
+2026-10-31,P001,Full Cream Milk 500ml,Dairy,38,34.0,Saturday,92,synthetic,False,False
+2026-10-31,P002,Curd Pouch 400g,Dairy,31,36.0,Saturday,78,synthetic,False,True
+2026-10-31,P003,Whole Wheat Atta 5kg,Grains & Flour,14,265.0,Saturday,50,synthetic,False,True
+2026-10-31,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Saturday,15,synthetic,False,False
+2026-10-31,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Saturday,28,synthetic,False,False
+2026-10-31,P006,Toor Dal 1kg,Pulses,8,165.0,Saturday,26,synthetic,False,False
+2026-10-31,P007,Assam Tea Pack 250g,Beverages,14,120.0,Saturday,41,synthetic,False,False
+2026-10-31,P008,Cream Biscuits 150g,Snacks,26,25.0,Saturday,92,synthetic,False,False
+2026-10-31,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Saturday,31,synthetic,False,False
+2026-10-31,P010,Bath Soap 125g,Personal Care,6,42.0,Saturday,57,synthetic,False,False
+2026-11-01,P001,Full Cream Milk 500ml,Dairy,0,34.0,Sunday,194,synthetic,False,False
+2026-11-01,P002,Curd Pouch 400g,Dairy,21,36.0,Sunday,47,synthetic,False,False
+2026-11-01,P003,Whole Wheat Atta 5kg,Grains & Flour,8,265.0,Sunday,36,synthetic,False,False
+2026-11-01,P004,Sona Masoori Rice 5kg,Grains & Flour,11,310.0,Sunday,43,synthetic,False,False
+2026-11-01,P005,Sunflower Cooking Oil 1L,Cooking Oil,18,145.0,Sunday,22,synthetic,False,False
+2026-11-01,P006,Toor Dal 1kg,Pulses,17,165.0,Sunday,18,synthetic,False,True
+2026-11-01,P007,Assam Tea Pack 250g,Beverages,8,120.0,Sunday,27,synthetic,False,False
+2026-11-01,P008,Cream Biscuits 150g,Snacks,24,25.0,Sunday,66,synthetic,False,False
+2026-11-01,P009,Turmeric Powder 200g,Spices & Condiments,7,68.0,Sunday,31,synthetic,False,False
+2026-11-01,P010,Bath Soap 125g,Personal Care,20,42.0,Sunday,51,synthetic,False,False
+2026-11-02,P001,Full Cream Milk 500ml,Dairy,44,34.0,Monday,194,synthetic,False,False
+2026-11-02,P002,Curd Pouch 400g,Dairy,17,36.0,Monday,96,synthetic,False,False
+2026-11-02,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Monday,28,synthetic,False,False
+2026-11-02,P004,Sona Masoori Rice 5kg,Grains & Flour,9,310.0,Monday,32,synthetic,False,False
+2026-11-02,P005,Sunflower Cooking Oil 1L,Cooking Oil,4,145.0,Monday,4,synthetic,False,False
+2026-11-02,P006,Toor Dal 1kg,Pulses,1,165.0,Monday,1,synthetic,False,False
+2026-11-02,P007,Assam Tea Pack 250g,Beverages,6,120.0,Monday,67,synthetic,False,False
+2026-11-02,P008,Cream Biscuits 150g,Snacks,16,25.0,Monday,150,synthetic,False,False
+2026-11-02,P009,Turmeric Powder 200g,Spices & Condiments,10,68.0,Monday,24,synthetic,False,False
+2026-11-02,P010,Bath Soap 125g,Personal Care,9,42.0,Monday,31,synthetic,False,False
+2026-11-03,P001,Full Cream Milk 500ml,Dairy,22,34.0,Tuesday,150,synthetic,False,False
+2026-11-03,P002,Curd Pouch 400g,Dairy,8,36.0,Tuesday,79,synthetic,False,False
+2026-11-03,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Tuesday,23,synthetic,False,False
+2026-11-03,P004,Sona Masoori Rice 5kg,Grains & Flour,7,310.0,Tuesday,23,synthetic,False,False
+2026-11-03,P005,Sunflower Cooking Oil 1L,Cooking Oil,0,145.0,Tuesday,0,synthetic,True,False
+2026-11-03,P006,Toor Dal 1kg,Pulses,0,165.0,Tuesday,0,synthetic,True,False
+2026-11-03,P007,Assam Tea Pack 250g,Beverages,3,120.0,Tuesday,61,synthetic,False,False
+2026-11-03,P008,Cream Biscuits 150g,Snacks,16,25.0,Tuesday,134,synthetic,False,False
+2026-11-03,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Tuesday,14,synthetic,False,False
+2026-11-03,P010,Bath Soap 125g,Personal Care,0,42.0,Tuesday,22,synthetic,False,False
+2026-11-04,P001,Full Cream Milk 500ml,Dairy,35,34.0,Wednesday,128,synthetic,False,False
+2026-11-04,P002,Curd Pouch 400g,Dairy,13,36.0,Wednesday,71,synthetic,False,False
+2026-11-04,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Wednesday,16,synthetic,False,False
+2026-11-04,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Wednesday,16,synthetic,False,False
+2026-11-04,P005,Sunflower Cooking Oil 1L,Cooking Oil,0,145.0,Wednesday,0,synthetic,True,False
+2026-11-04,P006,Toor Dal 1kg,Pulses,0,165.0,Wednesday,0,synthetic,True,False
+2026-11-04,P007,Assam Tea Pack 250g,Beverages,7,120.0,Wednesday,58,synthetic,False,False
+2026-11-04,P008,Cream Biscuits 150g,Snacks,18,25.0,Wednesday,118,synthetic,False,False
+2026-11-04,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Wednesday,9,synthetic,False,False
+2026-11-04,P010,Bath Soap 125g,Personal Care,6,42.0,Wednesday,85,synthetic,False,False
+2026-11-05,P001,Full Cream Milk 500ml,Dairy,29,34.0,Thursday,93,synthetic,False,False
+2026-11-05,P002,Curd Pouch 400g,Dairy,9,36.0,Thursday,58,synthetic,False,False
+2026-11-05,P003,Whole Wheat Atta 5kg,Grains & Flour,9,265.0,Thursday,45,synthetic,False,False
+2026-11-05,P004,Sona Masoori Rice 5kg,Grains & Flour,9,294.5,Thursday,12,synthetic,False,False
+2026-11-05,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Thursday,42,synthetic,False,False
+2026-11-05,P006,Toor Dal 1kg,Pulses,15,165.0,Thursday,42,synthetic,False,True
+2026-11-05,P007,Assam Tea Pack 250g,Beverages,14,120.0,Thursday,51,synthetic,False,False
+2026-11-05,P008,Cream Biscuits 150g,Snacks,20,25.0,Thursday,100,synthetic,False,False
+2026-11-05,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Thursday,4,synthetic,False,False
+2026-11-05,P010,Bath Soap 125g,Personal Care,12,42.0,Thursday,79,synthetic,False,False
+2026-11-06,P001,Full Cream Milk 500ml,Dairy,37,34.0,Friday,64,synthetic,False,False
+2026-11-06,P002,Curd Pouch 400g,Dairy,9,36.0,Friday,49,synthetic,False,False
+2026-11-06,P003,Whole Wheat Atta 5kg,Grains & Flour,9,265.0,Friday,36,synthetic,False,False
+2026-11-06,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Friday,3,synthetic,False,False
+2026-11-06,P005,Sunflower Cooking Oil 1L,Cooking Oil,9,145.0,Friday,35,synthetic,False,False
+2026-11-06,P006,Toor Dal 1kg,Pulses,8,165.0,Friday,27,synthetic,False,False
+2026-11-06,P007,Assam Tea Pack 250g,Beverages,7,120.0,Friday,37,synthetic,False,False
+2026-11-06,P008,Cream Biscuits 150g,Snacks,18,25.0,Friday,80,synthetic,False,False
+2026-11-06,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Friday,31,synthetic,False,False
+2026-11-06,P010,Bath Soap 125g,Personal Care,9,42.0,Friday,67,synthetic,False,False
+2026-11-07,P001,Full Cream Milk 500ml,Dairy,25,34.0,Saturday,27,synthetic,False,False
+2026-11-07,P002,Curd Pouch 400g,Dairy,21,36.0,Saturday,110,synthetic,False,False
+2026-11-07,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Saturday,27,synthetic,False,False
+2026-11-07,P004,Sona Masoori Rice 5kg,Grains & Flour,0,294.5,Saturday,0,synthetic,True,False
+2026-11-07,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Saturday,26,synthetic,False,False
+2026-11-07,P006,Toor Dal 1kg,Pulses,6,165.0,Saturday,19,synthetic,False,False
+2026-11-07,P007,Assam Tea Pack 250g,Beverages,14,120.0,Saturday,30,synthetic,False,False
+2026-11-07,P008,Cream Biscuits 150g,Snacks,28,25.0,Saturday,62,synthetic,False,False
+2026-11-07,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Saturday,31,synthetic,False,False
+2026-11-07,P010,Bath Soap 125g,Personal Care,0,42.0,Saturday,58,synthetic,False,False
+2026-11-08,P001,Full Cream Milk 500ml,Dairy,2,34.0,Sunday,2,synthetic,False,False
+2026-11-08,P002,Curd Pouch 400g,Dairy,22,36.0,Sunday,89,synthetic,False,False
+2026-11-08,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Sunday,20,synthetic,False,False
+2026-11-08,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Sunday,0,synthetic,True,False
+2026-11-08,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Sunday,62,synthetic,False,False
+2026-11-08,P006,Toor Dal 1kg,Pulses,10,165.0,Sunday,13,synthetic,False,False
+2026-11-08,P007,Assam Tea Pack 250g,Beverages,0,120.0,Sunday,64,synthetic,False,False
+2026-11-08,P008,Cream Biscuits 150g,Snacks,22,25.0,Sunday,142,synthetic,False,False
+2026-11-08,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Sunday,26,synthetic,False,False
+2026-11-08,P010,Bath Soap 125g,Personal Care,11,42.0,Sunday,58,synthetic,False,False
+2026-11-09,P001,Full Cream Milk 500ml,Dairy,29,34.0,Monday,140,synthetic,False,False
+2026-11-09,P002,Curd Pouch 400g,Dairy,10,36.0,Monday,67,synthetic,False,False
+2026-11-09,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Monday,14,synthetic,False,False
+2026-11-09,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Monday,32,synthetic,False,False
+2026-11-09,P005,Sunflower Cooking Oil 1L,Cooking Oil,14,145.0,Monday,54,synthetic,False,False
+2026-11-09,P006,Toor Dal 1kg,Pulses,3,165.0,Monday,3,synthetic,False,False
+2026-11-09,P007,Assam Tea Pack 250g,Beverages,10,120.0,Monday,64,synthetic,False,False
+2026-11-09,P008,Cream Biscuits 150g,Snacks,20,25.0,Monday,120,synthetic,False,False
+2026-11-09,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Monday,22,synthetic,False,False
+2026-11-09,P010,Bath Soap 125g,Personal Care,20,42.0,Monday,47,synthetic,False,False
+2026-11-10,P001,Full Cream Milk 500ml,Dairy,17,34.0,Tuesday,111,synthetic,False,False
+2026-11-10,P002,Curd Pouch 400g,Dairy,13,36.0,Tuesday,57,synthetic,False,False
+2026-11-10,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Tuesday,50,synthetic,False,False
+2026-11-10,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Tuesday,30,synthetic,False,False
+2026-11-10,P005,Sunflower Cooking Oil 1L,Cooking Oil,5,137.75,Tuesday,40,synthetic,False,False
+2026-11-10,P006,Toor Dal 1kg,Pulses,0,165.0,Tuesday,0,synthetic,True,False
+2026-11-10,P007,Assam Tea Pack 250g,Beverages,9,120.0,Tuesday,54,synthetic,False,False
+2026-11-10,P008,Cream Biscuits 150g,Snacks,8,25.0,Tuesday,100,synthetic,False,False
+2026-11-10,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Tuesday,22,synthetic,False,False
+2026-11-10,P010,Bath Soap 125g,Personal Care,3,42.0,Tuesday,27,synthetic,False,False
+2026-11-11,P001,Full Cream Milk 500ml,Dairy,31,34.0,Wednesday,94,synthetic,False,False
+2026-11-11,P002,Curd Pouch 400g,Dairy,18,36.0,Wednesday,44,synthetic,False,False
+2026-11-11,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Wednesday,45,synthetic,False,False
+2026-11-11,P004,Sona Masoori Rice 5kg,Grains & Flour,1,310.0,Wednesday,27,synthetic,False,False
+2026-11-11,P005,Sunflower Cooking Oil 1L,Cooking Oil,3,145.0,Wednesday,35,synthetic,False,False
+2026-11-11,P006,Toor Dal 1kg,Pulses,4,165.0,Wednesday,42,synthetic,False,False
+2026-11-11,P007,Assam Tea Pack 250g,Beverages,6,120.0,Wednesday,45,synthetic,False,False
+2026-11-11,P008,Cream Biscuits 150g,Snacks,0,25.0,Wednesday,92,synthetic,False,False
+2026-11-11,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Wednesday,19,synthetic,False,False
+2026-11-11,P010,Bath Soap 125g,Personal Care,11,42.0,Wednesday,24,synthetic,False,False
+2026-11-12,P001,Full Cream Milk 500ml,Dairy,38,34.0,Thursday,203,synthetic,False,False
+2026-11-12,P002,Curd Pouch 400g,Dairy,6,36.0,Thursday,96,synthetic,False,False
+2026-11-12,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Thursday,42,synthetic,False,False
+2026-11-12,P004,Sona Masoori Rice 5kg,Grains & Flour,2,310.0,Thursday,26,synthetic,False,False
+2026-11-12,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Thursday,32,synthetic,False,False
+2026-11-12,P006,Toor Dal 1kg,Pulses,0,165.0,Thursday,38,synthetic,False,False
+2026-11-12,P007,Assam Tea Pack 250g,Beverages,8,120.0,Thursday,39,synthetic,False,False
+2026-11-12,P008,Cream Biscuits 150g,Snacks,12,25.0,Thursday,92,synthetic,False,False
+2026-11-12,P009,Turmeric Powder 200g,Spices & Condiments,9,68.0,Thursday,49,synthetic,False,False
+2026-11-12,P010,Bath Soap 125g,Personal Care,6,42.0,Thursday,76,synthetic,False,False
+2026-11-13,P001,Full Cream Milk 500ml,Dairy,55,34.0,Friday,165,synthetic,False,False
+2026-11-13,P002,Curd Pouch 400g,Dairy,25,36.0,Friday,90,synthetic,False,False
+2026-11-13,P003,Whole Wheat Atta 5kg,Grains & Flour,10,265.0,Friday,38,synthetic,False,False
+2026-11-13,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Friday,24,synthetic,False,False
+2026-11-13,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Friday,24,synthetic,False,False
+2026-11-13,P006,Toor Dal 1kg,Pulses,4,165.0,Friday,38,synthetic,False,False
+2026-11-13,P007,Assam Tea Pack 250g,Beverages,12,114.0,Friday,31,synthetic,False,False
+2026-11-13,P008,Cream Biscuits 150g,Snacks,16,25.0,Friday,80,synthetic,False,False
+2026-11-13,P009,Turmeric Powder 200g,Spices & Condiments,7,68.0,Friday,40,synthetic,False,False
+2026-11-13,P010,Bath Soap 125g,Personal Care,7,42.0,Friday,70,synthetic,False,False
+2026-11-14,P001,Full Cream Milk 500ml,Dairy,29,34.0,Saturday,110,synthetic,False,False
+2026-11-14,P002,Curd Pouch 400g,Dairy,19,36.0,Saturday,65,synthetic,False,False
+2026-11-14,P003,Whole Wheat Atta 5kg,Grains & Flour,10,265.0,Saturday,28,synthetic,False,False
+2026-11-14,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Saturday,24,synthetic,False,False
+2026-11-14,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Saturday,56,synthetic,False,False
+2026-11-14,P006,Toor Dal 1kg,Pulses,10,165.0,Saturday,34,synthetic,False,False
+2026-11-14,P007,Assam Tea Pack 250g,Beverages,14,120.0,Saturday,19,synthetic,False,False
+2026-11-14,P008,Cream Biscuits 150g,Snacks,25,25.0,Saturday,64,synthetic,False,False
+2026-11-14,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Saturday,33,synthetic,False,False
+2026-11-14,P010,Bath Soap 125g,Personal Care,22,42.0,Saturday,63,synthetic,False,False
+2026-11-15,P001,Full Cream Milk 500ml,Dairy,34,34.0,Sunday,81,synthetic,False,False
+2026-11-15,P002,Curd Pouch 400g,Dairy,12,36.0,Sunday,46,synthetic,False,False
+2026-11-15,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Sunday,18,synthetic,False,False
+2026-11-15,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Sunday,21,synthetic,False,False
+2026-11-15,P005,Sunflower Cooking Oil 1L,Cooking Oil,11,145.0,Sunday,49,synthetic,False,False
+2026-11-15,P006,Toor Dal 1kg,Pulses,7,165.0,Sunday,24,synthetic,False,False
+2026-11-15,P007,Assam Tea Pack 250g,Beverages,10,120.0,Sunday,53,synthetic,False,False
+2026-11-15,P008,Cream Biscuits 150g,Snacks,34,25.0,Sunday,147,synthetic,False,False
+2026-11-15,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Sunday,30,synthetic,False,False
+2026-11-15,P010,Bath Soap 125g,Personal Care,8,42.0,Sunday,41,synthetic,False,False
+2026-11-16,P001,Full Cream Milk 500ml,Dairy,24,34.0,Monday,187,synthetic,False,False
+2026-11-16,P002,Curd Pouch 400g,Dairy,16,36.0,Monday,104,synthetic,False,False
+2026-11-16,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Monday,15,synthetic,False,False
+2026-11-16,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Monday,17,synthetic,False,False
+2026-11-16,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Monday,38,synthetic,False,False
+2026-11-16,P006,Toor Dal 1kg,Pulses,0,165.0,Monday,17,synthetic,False,False
+2026-11-16,P007,Assam Tea Pack 250g,Beverages,7,120.0,Monday,43,synthetic,False,False
+2026-11-16,P008,Cream Biscuits 150g,Snacks,16,25.0,Monday,113,synthetic,False,False
+2026-11-16,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Monday,25,synthetic,False,False
+2026-11-16,P010,Bath Soap 125g,Personal Care,3,42.0,Monday,33,synthetic,False,False
+2026-11-17,P001,Full Cream Milk 500ml,Dairy,22,34.0,Tuesday,163,synthetic,False,False
+2026-11-17,P002,Curd Pouch 400g,Dairy,11,36.0,Tuesday,88,synthetic,False,False
+2026-11-17,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Tuesday,51,synthetic,False,False
+2026-11-17,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Tuesday,44,synthetic,False,False
+2026-11-17,P005,Sunflower Cooking Oil 1L,Cooking Oil,2,145.0,Tuesday,31,synthetic,False,False
+2026-11-17,P006,Toor Dal 1kg,Pulses,0,165.0,Tuesday,17,synthetic,False,False
+2026-11-17,P007,Assam Tea Pack 250g,Beverages,6,120.0,Tuesday,36,synthetic,False,False
+2026-11-17,P008,Cream Biscuits 150g,Snacks,15,25.0,Tuesday,97,synthetic,False,False
+2026-11-17,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Tuesday,22,synthetic,False,False
+2026-11-17,P010,Bath Soap 125g,Personal Care,5,42.0,Tuesday,93,synthetic,False,False
+2026-11-18,P001,Full Cream Milk 500ml,Dairy,22,34.0,Wednesday,141,synthetic,False,False
+2026-11-18,P002,Curd Pouch 400g,Dairy,13,36.0,Wednesday,77,synthetic,False,False
+2026-11-18,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Wednesday,47,synthetic,False,False
+2026-11-18,P004,Sona Masoori Rice 5kg,Grains & Flour,7,310.0,Wednesday,44,synthetic,False,False
+2026-11-18,P005,Sunflower Cooking Oil 1L,Cooking Oil,7,145.0,Wednesday,29,synthetic,False,False
+2026-11-18,P006,Toor Dal 1kg,Pulses,9,165.0,Wednesday,17,synthetic,False,False
+2026-11-18,P007,Assam Tea Pack 250g,Beverages,7,114.0,Wednesday,30,synthetic,False,False
+2026-11-18,P008,Cream Biscuits 150g,Snacks,17,25.0,Wednesday,82,synthetic,False,False
+2026-11-18,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Wednesday,18,synthetic,False,False
+2026-11-18,P010,Bath Soap 125g,Personal Care,13,42.0,Wednesday,88,synthetic,False,False
+2026-11-19,P001,Full Cream Milk 500ml,Dairy,27,34.0,Thursday,119,synthetic,False,False
+2026-11-19,P002,Curd Pouch 400g,Dairy,5,36.0,Thursday,64,synthetic,False,False
+2026-11-19,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Thursday,40,synthetic,False,False
+2026-11-19,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Thursday,37,synthetic,False,False
+2026-11-19,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Thursday,22,synthetic,False,False
+2026-11-19,P006,Toor Dal 1kg,Pulses,3,165.0,Thursday,8,synthetic,False,False
+2026-11-19,P007,Assam Tea Pack 250g,Beverages,9,120.0,Thursday,71,synthetic,False,False
+2026-11-19,P008,Cream Biscuits 150g,Snacks,33,25.0,Thursday,65,synthetic,False,False
+2026-11-19,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Thursday,13,synthetic,False,False
+2026-11-19,P010,Bath Soap 125g,Personal Care,6,42.0,Thursday,75,synthetic,False,False
+2026-11-20,P001,Full Cream Milk 500ml,Dairy,20,34.0,Friday,92,synthetic,False,False
+2026-11-20,P002,Curd Pouch 400g,Dairy,13,36.0,Friday,59,synthetic,False,False
+2026-11-20,P003,Whole Wheat Atta 5kg,Grains & Flour,3,265.0,Friday,35,synthetic,False,False
+2026-11-20,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Friday,32,synthetic,False,False
+2026-11-20,P005,Sunflower Cooking Oil 1L,Cooking Oil,2,145.0,Friday,56,synthetic,False,False
+2026-11-20,P006,Toor Dal 1kg,Pulses,9,165.0,Friday,47,synthetic,False,False
+2026-11-20,P007,Assam Tea Pack 250g,Beverages,16,120.0,Friday,62,synthetic,False,False
+2026-11-20,P008,Cream Biscuits 150g,Snacks,30,25.0,Friday,140,synthetic,False,False
+2026-11-20,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Friday,39,synthetic,False,False
+2026-11-20,P010,Bath Soap 125g,Personal Care,15,42.0,Friday,69,synthetic,False,False
+2026-11-21,P001,Full Cream Milk 500ml,Dairy,28,34.0,Saturday,212,synthetic,False,False
+2026-11-21,P002,Curd Pouch 400g,Dairy,18,36.0,Saturday,46,synthetic,False,False
+2026-11-21,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Saturday,32,synthetic,False,False
+2026-11-21,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Saturday,32,synthetic,False,False
+2026-11-21,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Saturday,54,synthetic,False,False
+2026-11-21,P006,Toor Dal 1kg,Pulses,5,165.0,Saturday,38,synthetic,False,False
+2026-11-21,P007,Assam Tea Pack 250g,Beverages,15,120.0,Saturday,46,synthetic,False,False
+2026-11-21,P008,Cream Biscuits 150g,Snacks,31,25.0,Saturday,110,synthetic,False,False
+2026-11-21,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Saturday,34,synthetic,False,False
+2026-11-21,P010,Bath Soap 125g,Personal Care,0,42.0,Saturday,54,synthetic,False,False
+2026-11-22,P001,Full Cream Milk 500ml,Dairy,39,34.0,Sunday,184,synthetic,False,False
+2026-11-22,P002,Curd Pouch 400g,Dairy,17,36.0,Sunday,98,synthetic,False,False
+2026-11-22,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Sunday,26,synthetic,False,False
+2026-11-22,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Sunday,26,synthetic,False,False
+2026-11-22,P005,Sunflower Cooking Oil 1L,Cooking Oil,9,145.0,Sunday,46,synthetic,False,False
+2026-11-22,P006,Toor Dal 1kg,Pulses,7,165.0,Sunday,33,synthetic,False,False
+2026-11-22,P007,Assam Tea Pack 250g,Beverages,7,120.0,Sunday,31,synthetic,False,False
+2026-11-22,P008,Cream Biscuits 150g,Snacks,0,25.0,Sunday,79,synthetic,False,False
+2026-11-22,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Sunday,29,synthetic,False,False
+2026-11-22,P010,Bath Soap 125g,Personal Care,17,42.0,Sunday,54,synthetic,False,False
+2026-11-23,P001,Full Cream Milk 500ml,Dairy,19,34.0,Monday,145,synthetic,False,False
+2026-11-23,P002,Curd Pouch 400g,Dairy,8,36.0,Monday,81,synthetic,False,False
+2026-11-23,P003,Whole Wheat Atta 5kg,Grains & Flour,5,265.0,Monday,19,synthetic,False,False
+2026-11-23,P004,Sona Masoori Rice 5kg,Grains & Flour,5,310.0,Monday,23,synthetic,False,False
+2026-11-23,P005,Sunflower Cooking Oil 1L,Cooking Oil,10,145.0,Monday,37,synthetic,False,False
+2026-11-23,P006,Toor Dal 1kg,Pulses,9,165.0,Monday,26,synthetic,False,False
+2026-11-23,P007,Assam Tea Pack 250g,Beverages,6,120.0,Monday,24,synthetic,False,False
+2026-11-23,P008,Cream Biscuits 150g,Snacks,36,25.0,Monday,79,synthetic,False,False
+2026-11-23,P009,Turmeric Powder 200g,Spices & Condiments,2,68.0,Monday,24,synthetic,False,False
+2026-11-23,P010,Bath Soap 125g,Personal Care,10,42.0,Monday,37,synthetic,False,False
+2026-11-24,P001,Full Cream Milk 500ml,Dairy,27,34.0,Tuesday,126,synthetic,False,False
+2026-11-24,P002,Curd Pouch 400g,Dairy,11,36.0,Tuesday,73,synthetic,False,False
+2026-11-24,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Tuesday,14,synthetic,False,False
+2026-11-24,P004,Sona Masoori Rice 5kg,Grains & Flour,3,310.0,Tuesday,18,synthetic,False,False
+2026-11-24,P005,Sunflower Cooking Oil 1L,Cooking Oil,6,145.0,Tuesday,27,synthetic,False,False
+2026-11-24,P006,Toor Dal 1kg,Pulses,5,165.0,Tuesday,17,synthetic,False,False
+2026-11-24,P007,Assam Tea Pack 250g,Beverages,7,120.0,Tuesday,18,synthetic,False,False
+2026-11-24,P008,Cream Biscuits 150g,Snacks,14,25.0,Tuesday,43,synthetic,False,False
+2026-11-24,P009,Turmeric Powder 200g,Spices & Condiments,5,68.0,Tuesday,22,synthetic,False,False
+2026-11-24,P010,Bath Soap 125g,Personal Care,8,42.0,Tuesday,27,synthetic,False,False
+2026-11-25,P001,Full Cream Milk 500ml,Dairy,29,34.0,Wednesday,99,synthetic,False,False
+2026-11-25,P002,Curd Pouch 400g,Dairy,19,36.0,Wednesday,62,synthetic,False,False
+2026-11-25,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Wednesday,10,synthetic,False,False
+2026-11-25,P004,Sona Masoori Rice 5kg,Grains & Flour,0,310.0,Wednesday,15,synthetic,False,False
+2026-11-25,P005,Sunflower Cooking Oil 1L,Cooking Oil,4,145.0,Wednesday,21,synthetic,False,False
+2026-11-25,P006,Toor Dal 1kg,Pulses,1,165.0,Wednesday,54,synthetic,False,False
+2026-11-25,P007,Assam Tea Pack 250g,Beverages,10,120.0,Wednesday,11,synthetic,False,False
+2026-11-25,P008,Cream Biscuits 150g,Snacks,9,25.0,Wednesday,29,synthetic,False,False
+2026-11-25,P009,Turmeric Powder 200g,Spices & Condiments,2,68.0,Wednesday,17,synthetic,False,False
+2026-11-25,P010,Bath Soap 125g,Personal Care,9,39.9,Wednesday,82,synthetic,False,False
+2026-11-26,P001,Full Cream Milk 500ml,Dairy,29,34.0,Thursday,210,synthetic,False,False
+2026-11-26,P002,Curd Pouch 400g,Dairy,13,36.0,Thursday,43,synthetic,False,False
+2026-11-26,P003,Whole Wheat Atta 5kg,Grains & Flour,6,265.0,Thursday,6,synthetic,False,False
+2026-11-26,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Thursday,47,synthetic,False,False
+2026-11-26,P005,Sunflower Cooking Oil 1L,Cooking Oil,4,145.0,Thursday,59,synthetic,False,False
+2026-11-26,P006,Toor Dal 1kg,Pulses,2,165.0,Thursday,53,synthetic,False,False
+2026-11-26,P007,Assam Tea Pack 250g,Beverages,1,120.0,Thursday,1,synthetic,False,False
+2026-11-26,P008,Cream Biscuits 150g,Snacks,15,25.0,Thursday,20,synthetic,False,False
+2026-11-26,P009,Turmeric Powder 200g,Spices & Condiments,0,68.0,Thursday,15,synthetic,False,False
+2026-11-26,P010,Bath Soap 125g,Personal Care,8,42.0,Thursday,73,synthetic,False,False
+2026-11-27,P001,Full Cream Milk 500ml,Dairy,25,34.0,Friday,181,synthetic,False,False
+2026-11-27,P002,Curd Pouch 400g,Dairy,16,36.0,Friday,100,synthetic,False,False
+2026-11-27,P003,Whole Wheat Atta 5kg,Grains & Flour,0,265.0,Friday,0,synthetic,True,False
+2026-11-27,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Friday,43,synthetic,False,False
+2026-11-27,P005,Sunflower Cooking Oil 1L,Cooking Oil,11,145.0,Friday,55,synthetic,False,False
+2026-11-27,P006,Toor Dal 1kg,Pulses,7,165.0,Friday,51,synthetic,False,False
+2026-11-27,P007,Assam Tea Pack 250g,Beverages,8,120.0,Friday,48,synthetic,False,False
+2026-11-27,P008,Cream Biscuits 150g,Snacks,5,23.75,Friday,5,synthetic,False,False
+2026-11-27,P009,Turmeric Powder 200g,Spices & Condiments,3,68.0,Friday,45,synthetic,False,False
+2026-11-27,P010,Bath Soap 125g,Personal Care,16,42.0,Friday,65,synthetic,False,False
+2026-11-28,P001,Full Cream Milk 500ml,Dairy,31,34.0,Saturday,156,synthetic,False,False
+2026-11-28,P002,Curd Pouch 400g,Dairy,17,36.0,Saturday,84,synthetic,False,False
+2026-11-28,P003,Whole Wheat Atta 5kg,Grains & Flour,14,265.0,Saturday,36,synthetic,False,True
+2026-11-28,P004,Sona Masoori Rice 5kg,Grains & Flour,6,310.0,Saturday,37,synthetic,False,False
+2026-11-28,P005,Sunflower Cooking Oil 1L,Cooking Oil,8,145.0,Saturday,44,synthetic,False,False
+2026-11-28,P006,Toor Dal 1kg,Pulses,6,165.0,Saturday,44,synthetic,False,False
+2026-11-28,P007,Assam Tea Pack 250g,Beverages,5,120.0,Saturday,40,synthetic,False,False
+2026-11-28,P008,Cream Biscuits 150g,Snacks,33,25.0,Saturday,108,synthetic,False,False
+2026-11-28,P009,Turmeric Powder 200g,Spices & Condiments,6,68.0,Saturday,42,synthetic,False,False
+2026-11-28,P010,Bath Soap 125g,Personal Care,6,42.0,Saturday,49,synthetic,False,False
+2026-11-29,P001,Full Cream Milk 500ml,Dairy,61,34.0,Sunday,125,synthetic,False,True
+2026-11-29,P002,Curd Pouch 400g,Dairy,24,36.0,Sunday,67,synthetic,False,False
+2026-11-29,P003,Whole Wheat Atta 5kg,Grains & Flour,7,265.0,Sunday,22,synthetic,False,False
+2026-11-29,P004,Sona Masoori Rice 5kg,Grains & Flour,4,310.0,Sunday,31,synthetic,False,False
+2026-11-29,P005,Sunflower Cooking Oil 1L,Cooking Oil,12,145.0,Sunday,36,synthetic,False,False
+2026-11-29,P006,Toor Dal 1kg,Pulses,12,165.0,Sunday,38,synthetic,False,False
+2026-11-29,P007,Assam Tea Pack 250g,Beverages,10,120.0,Sunday,35,synthetic,False,False
+2026-11-29,P008,Cream Biscuits 150g,Snacks,28,25.0,Sunday,75,synthetic,False,False
+2026-11-29,P009,Turmeric Powder 200g,Spices & Condiments,9,68.0,Sunday,36,synthetic,False,False
+2026-11-29,P010,Bath Soap 125g,Personal Care,21,42.0,Sunday,43,synthetic,False,False
+2026-11-30,P001,Full Cream Milk 500ml,Dairy,41,34.0,Monday,204,synthetic,False,False
+2026-11-30,P002,Curd Pouch 400g,Dairy,14,36.0,Monday,43,synthetic,False,False
+2026-11-30,P003,Whole Wheat Atta 5kg,Grains & Flour,4,265.0,Monday,15,synthetic,False,False
+2026-11-30,P004,Sona Masoori Rice 5kg,Grains & Flour,9,310.0,Monday,27,synthetic,False,False
+2026-11-30,P005,Sunflower Cooking Oil 1L,Cooking Oil,3,145.0,Monday,24,synthetic,False,False
+2026-11-30,P006,Toor Dal 1kg,Pulses,2,165.0,Monday,26,synthetic,False,False
+2026-11-30,P007,Assam Tea Pack 250g,Beverages,10,120.0,Monday,25,synthetic,False,False
+2026-11-30,P008,Cream Biscuits 150g,Snacks,0,25.0,Monday,47,synthetic,False,False
+2026-11-30,P009,Turmeric Powder 200g,Spices & Condiments,4,68.0,Monday,27,synthetic,False,False
+2026-11-30,P010,Bath Soap 125g,Personal Care,4,42.0,Monday,22,synthetic,False,False

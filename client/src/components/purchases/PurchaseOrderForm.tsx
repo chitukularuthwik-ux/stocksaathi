@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { FormAlert } from '../auth/FormAlert';
 import type { Product, Supplier } from '../../types';
@@ -21,10 +21,10 @@ interface PurchaseOrderFormProps {
       productId: string;
       quantity: number;
       costPrice: number;
-      batchNumber: string;
+      batchNumber?: string;
       expiryDate?: string;
     }>;
-  }) => { ok: boolean; error?: string };
+  }) => Promise<{ ok: boolean; error?: string }> | { ok: boolean; error?: string };
 }
 
 function createLine(product?: Product): PurchaseLineInput {
@@ -43,7 +43,10 @@ export function PurchaseOrderForm({
   products,
   onSubmitPurchase,
 }: PurchaseOrderFormProps) {
-  const activeSuppliers = suppliers.filter((s) => s.isActive);
+  const activeSuppliers = useMemo(
+    () => suppliers.filter((s) => s.isActive),
+    [suppliers]
+  );
   const [supplierId, setSupplierId] = useState(activeSuppliers[0]?.id ?? '');
   const [invoiceNumber, setInvoiceNumber] = useState('');
   const [purchaseDate, setPurchaseDate] = useState(todayInIST());
@@ -53,6 +56,19 @@ export function PurchaseOrderForm({
   );
   const [error, setError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (!supplierId && activeSuppliers.length > 0) {
+      setSupplierId(activeSuppliers[0].id);
+    }
+  }, [supplierId, activeSuppliers]);
+
+  useEffect(() => {
+    if (items.length === 0 && products.length > 0) {
+      setItems([createLine(products[0])]);
+    }
+  }, [items.length, products]);
 
   const productMap = new Map(products.map((p) => [p.id, p]));
   const summary = calculatePurchaseTotal(items);
@@ -86,7 +102,7 @@ export function PurchaseOrderForm({
     setError('');
   };
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     setError('');
     setSuccessMessage('');
@@ -102,31 +118,36 @@ export function PurchaseOrderForm({
       return;
     }
 
-    const res = onSubmitPurchase({
-      supplierId,
-      invoiceNumber,
-      purchaseDate,
-      notes,
-      items: items.map((line) => ({
-        productId: line.productId,
-        quantity: Number(line.quantity),
-        costPrice: Number(line.costPrice),
-        batchNumber: line.batchNumber,
-        expiryDate: line.expiryDate || undefined,
-      })),
-    });
+    setSubmitting(true);
+    try {
+      const res = await onSubmitPurchase({
+        supplierId,
+        invoiceNumber: invoiceNumber.trim() || undefined,
+        purchaseDate,
+        notes: notes.trim() || undefined,
+        items: items.map((line) => ({
+          productId: line.productId,
+          quantity: Number(line.quantity),
+          costPrice: Number(line.costPrice),
+          batchNumber: line.batchNumber.trim() || undefined,
+          expiryDate: line.expiryDate || undefined,
+        })),
+      });
 
-    if (!res.ok) {
-      setError(res.error ?? 'Could not record purchase.');
-      return;
+      if (!res.ok) {
+        setError(res.error ?? 'Could not record purchase.');
+        return;
+      }
+
+      const supplierName =
+        activeSuppliers.find((s) => s.id === supplierId)?.name ?? 'supplier';
+      setSuccessMessage(
+        `Purchase recorded from ${supplierName} (${formatINR(summary.total)} across ${items.length} ${items.length === 1 ? 'item' : 'items'}).`
+      );
+      handleReset();
+    } finally {
+      setSubmitting(false);
     }
-
-    const supplierName =
-      activeSuppliers.find((s) => s.id === supplierId)?.name ?? 'supplier';
-    setSuccessMessage(
-      `Purchase recorded from ${supplierName} (${formatINR(summary.total)} across ${items.length} ${items.length === 1 ? 'item' : 'items'}).`
-    );
-    handleReset();
   };
 
   return (
@@ -141,7 +162,7 @@ export function PurchaseOrderForm({
         <button
           type="button"
           onClick={handleAddLine}
-          disabled={products.length === 0}
+          disabled={products.length === 0 || submitting}
           className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-40"
         >
           <Plus className="h-3.5 w-3.5" />
@@ -161,11 +182,12 @@ export function PurchaseOrderForm({
             <select
               id="po-supplier"
               value={supplierId}
+              disabled={submitting || activeSuppliers.length === 0}
               onChange={(e) => {
                 setSupplierId(e.target.value);
                 if (error) setError('');
               }}
-              className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#0F766E] focus:outline-none"
+              className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#0F766E] focus:outline-none disabled:bg-slate-50"
             >
               {activeSuppliers.length === 0 ? (
                 <option value="">No active suppliers</option>
@@ -187,9 +209,10 @@ export function PurchaseOrderForm({
               id="po-invoice"
               type="text"
               value={invoiceNumber}
+              disabled={submitting}
               onChange={(e) => setInvoiceNumber(e.target.value)}
               placeholder="e.g., DAD-1955"
-              className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 font-mono text-sm text-slate-900 focus:border-[#0F766E] focus:outline-none"
+              className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 font-mono text-sm text-slate-900 focus:border-[#0F766E] focus:outline-none disabled:bg-slate-50"
             />
           </div>
 
@@ -200,9 +223,11 @@ export function PurchaseOrderForm({
             <input
               id="po-date"
               type="date"
+              max={todayInIST()}
               value={purchaseDate}
+              disabled={submitting}
               onChange={(e) => setPurchaseDate(e.target.value)}
-              className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900 focus:border-[#0F766E] focus:outline-none"
+              className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900 focus:border-[#0F766E] focus:outline-none disabled:bg-slate-50"
             />
           </div>
         </div>
@@ -210,15 +235,18 @@ export function PurchaseOrderForm({
         <div className="space-y-3">
           {items.length === 0 ? (
             <div className="rounded-lg border border-dashed border-slate-200 px-4 py-8 text-center text-sm text-slate-500">
-              No products added yet. Click &ldquo;Add Product Row&rdquo; to begin.
+              {products.length === 0
+                ? 'Add a product on the Products page first to record a purchase.'
+                : 'No products added yet. Click “Add Product Row” to begin.'}
             </div>
           ) : (
             items.map((line, index) => {
               const product = productMap.get(line.productId);
               const qtyNum = Number(line.quantity);
               const costNum = Number(line.costPrice);
+              const isWhole = product ? isWholeNumberUnit(product.unit) : true;
               const lineTotal =
-                Number.isFinite(qtyNum) && qtyNum > 0 && Number.isFinite(costNum) && costNum > 0
+                Number.isFinite(qtyNum) && qtyNum > 0 && Number.isFinite(costNum) && costNum >= 0
                   ? qtyNum * costNum
                   : 0;
 
@@ -243,9 +271,10 @@ export function PurchaseOrderForm({
                       {items.length > 1 && (
                         <button
                           type="button"
+                          disabled={submitting}
                           onClick={() => handleRemoveLine(line.rowId)}
                           aria-label={`Remove item ${index + 1}`}
-                          className="rounded-md p-1 text-slate-400 transition-colors hover:bg-red-50 hover:text-red-700"
+                          className="rounded-md p-1 text-slate-400 transition-colors hover:bg-red-50 hover:text-red-700 disabled:opacity-40"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -260,6 +289,7 @@ export function PurchaseOrderForm({
                       </label>
                       <select
                         value={line.productId}
+                        disabled={submitting}
                         onChange={(e) => {
                           const nextId = e.target.value;
                           const prod = productMap.get(nextId);
@@ -269,7 +299,7 @@ export function PurchaseOrderForm({
                           });
                         }}
                         aria-label={`Product for item ${index + 1}`}
-                        className="mt-1 h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-900 focus:border-[#0F766E] focus:outline-none"
+                        className="mt-1 h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-900 focus:border-[#0F766E] focus:outline-none disabled:bg-slate-50"
                       >
                         {products.map((p) => (
                           <option key={p.id} value={p.id}>
@@ -285,12 +315,13 @@ export function PurchaseOrderForm({
                       </label>
                       <input
                         type="number"
-                        min="0.001"
-                        step={product && !isWholeNumberUnit(product.unit) ? '0.1' : '1'}
+                        min={isWhole ? '1' : '0.001'}
+                        step={isWhole ? '1' : '0.001'}
                         value={line.quantity}
+                        disabled={submitting}
                         onChange={(e) => updateLine(line.rowId, { quantity: e.target.value })}
                         aria-label={`Quantity for item ${index + 1}`}
-                        className="mt-1 h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 font-mono text-sm tabular-nums focus:border-[#0F766E] focus:outline-none"
+                        className="mt-1 h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 font-mono text-sm tabular-nums focus:border-[#0F766E] focus:outline-none disabled:bg-slate-50"
                       />
                     </div>
 
@@ -303,9 +334,10 @@ export function PurchaseOrderForm({
                         min="0.01"
                         step="0.01"
                         value={line.costPrice}
+                        disabled={submitting}
                         onChange={(e) => updateLine(line.rowId, { costPrice: e.target.value })}
                         aria-label={`Purchase price for item ${index + 1}`}
-                        className="mt-1 h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 font-mono text-sm tabular-nums focus:border-[#0F766E] focus:outline-none"
+                        className="mt-1 h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 font-mono text-sm tabular-nums focus:border-[#0F766E] focus:outline-none disabled:bg-slate-50"
                       />
                     </div>
 
@@ -316,10 +348,11 @@ export function PurchaseOrderForm({
                       <input
                         type="text"
                         value={line.batchNumber}
+                        disabled={submitting}
                         onChange={(e) => updateLine(line.rowId, { batchNumber: e.target.value })}
                         placeholder="B-2612"
                         aria-label={`Batch number for item ${index + 1}`}
-                        className="mt-1 h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 font-mono text-sm focus:border-[#0F766E] focus:outline-none"
+                        className="mt-1 h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 font-mono text-sm focus:border-[#0F766E] focus:outline-none disabled:bg-slate-50"
                       />
                     </div>
 
@@ -329,10 +362,12 @@ export function PurchaseOrderForm({
                       </label>
                       <input
                         type="date"
+                        min={todayInIST()}
                         value={line.expiryDate}
+                        disabled={submitting}
                         onChange={(e) => updateLine(line.rowId, { expiryDate: e.target.value })}
                         aria-label={`Expiry date for item ${index + 1}`}
-                        className="mt-1 h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm focus:border-[#0F766E] focus:outline-none"
+                        className="mt-1 h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm focus:border-[#0F766E] focus:outline-none disabled:bg-slate-50"
                       />
                     </div>
                   </div>
@@ -350,10 +385,12 @@ export function PurchaseOrderForm({
             <input
               id="po-notes"
               type="text"
+              maxLength={500}
               value={notes}
+              disabled={submitting}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Delivery remarks or crate count"
-              className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900 focus:border-[#0F766E] focus:outline-none"
+              className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900 focus:border-[#0F766E] focus:outline-none disabled:bg-slate-50"
             />
           </div>
 
@@ -370,17 +407,24 @@ export function PurchaseOrderForm({
             <div className="flex items-center gap-2.5">
               <button
                 type="button"
+                disabled={submitting}
                 onClick={handleReset}
-                className="h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                className="h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50"
               >
                 Reset
               </button>
               <button
                 type="submit"
-                disabled={items.length === 0 || activeSuppliers.length === 0}
-                className="h-10 whitespace-nowrap rounded-lg bg-[#0F766E] px-5 text-sm font-medium text-white transition-colors hover:bg-[#115E59] disabled:cursor-not-allowed disabled:opacity-50"
+                disabled={items.length === 0 || activeSuppliers.length === 0 || submitting}
+                className="inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#0F766E] px-5 text-sm font-medium text-white transition-colors hover:bg-[#115E59] disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Submit Purchase
+                {submitting && (
+                  <span
+                    aria-hidden="true"
+                    className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                  />
+                )}
+                {submitting ? 'Saving…' : 'Submit Purchase'}
               </button>
             </div>
           </div>

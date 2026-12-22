@@ -1,4 +1,4 @@
-import { isWholeNumberUnit } from './format';
+import { isWholeNumberUnit, todayInIST } from './format';
 import type { UnitType } from '../types';
 
 export const PRODUCT_CATEGORIES = [
@@ -9,6 +9,7 @@ export const PRODUCT_CATEGORIES = [
   'Beverages',
   'Household Care',
   'Snacks & Packaged',
+  'General',
 ];
 
 export const PRODUCT_UNITS: UnitType[] = [
@@ -17,13 +18,15 @@ export const PRODUCT_UNITS: UnitType[] = [
   'dozen',
   'box',
   'kg',
-  'litre',
-  'gm',
+  'g',
+  'l',
+  'ml',
 ];
 
 export interface ProductFormValues {
   name: string;
   sku: string;
+  barcode?: string;
   category: string;
   unit: UnitType;
   supplierId: string;
@@ -53,42 +56,54 @@ export function validateProductForm(
     errors.name = 'Product name is required.';
   } else if (name.length < 2) {
     errors.name = 'Product name must be at least 2 characters.';
+  } else if (name.length > 120) {
+    errors.name = 'Product name must be at most 120 characters.';
   }
 
   const sku = values.sku.trim().toUpperCase();
-  if (!sku) {
-    errors.sku = 'SKU is required.';
-  } else if (!/^[A-Z0-9-]{3,24}$/.test(sku)) {
-    errors.sku = 'Use 3–24 letters, numbers, or hyphens.';
-  } else {
-    const normalizedCurrent = options.currentSku?.trim().toUpperCase();
-    const isDuplicate = options.existingSkus.some((existing) => {
-      const norm = existing.trim().toUpperCase();
-      return norm === sku && norm !== normalizedCurrent;
-    });
-    if (isDuplicate) {
-      errors.sku = `SKU "${sku}" already exists.`;
+  if (sku) {
+    if (sku.length > 40) {
+      errors.sku = 'SKU must be at most 40 characters.';
+    } else if (!/^[A-Z0-9-]{2,40}$/.test(sku)) {
+      errors.sku = 'Use 2–40 letters, numbers, or hyphens.';
+    } else {
+      const normalizedCurrent = options.currentSku?.trim().toUpperCase();
+      const isDuplicate = options.existingSkus.some((existing) => {
+        const norm = existing.trim().toUpperCase();
+        return norm !== '' && norm === sku && norm !== normalizedCurrent;
+      });
+      if (isDuplicate) {
+        errors.sku = `SKU "${sku}" already exists.`;
+      }
     }
+  }
+
+  const barcode = (values.barcode ?? '').trim();
+  if (barcode && !/^\d{8,14}$/.test(barcode)) {
+    errors.barcode = 'Barcode must be 8 to 14 digits.';
   }
 
   if (!values.category.trim()) {
     errors.category = 'Select a category.';
   }
 
-  const cost = Number(values.costPrice);
-  if (!values.costPrice.trim() || !Number.isFinite(cost) || cost <= 0) {
-    errors.costPrice = 'Enter a valid purchase price greater than ₹0.';
+  const costRaw = values.costPrice.trim();
+  const cost = Number(costRaw);
+  if (costRaw !== '' && (!Number.isFinite(cost) || cost < 0)) {
+    errors.costPrice = 'Cost price cannot be negative.';
   }
 
-  const sell = Number(values.sellingPrice);
-  if (!values.sellingPrice.trim() || !Number.isFinite(sell) || sell <= 0) {
-    errors.sellingPrice = 'Enter a valid selling price greater than ₹0.';
+  const sellRaw = values.sellingPrice.trim();
+  const sell = Number(sellRaw);
+  if (!sellRaw || !Number.isFinite(sell) || sell < 0) {
+    errors.sellingPrice = 'Enter a valid selling price (₹0 or more).';
   }
 
-  const reorder = Number(values.reorderLevel);
-  if (values.reorderLevel.trim() === '' || !Number.isFinite(reorder) || reorder < 0) {
+  const reorderRaw = values.reorderLevel.trim();
+  const reorder = Number(reorderRaw);
+  if (reorderRaw !== '' && (!Number.isFinite(reorder) || reorder < 0)) {
     errors.reorderLevel = 'Reorder level must be 0 or greater.';
-  } else if (isWholeNumberUnit(values.unit) && !Number.isInteger(reorder)) {
+  } else if (reorderRaw !== '' && isWholeNumberUnit(values.unit) && !Number.isInteger(reorder)) {
     errors.reorderLevel = `Reorder level for ${values.unit} must be a whole number.`;
   }
 
@@ -101,7 +116,9 @@ export function validateProductForm(
         errors.openingQuantity = `Opening stock for ${values.unit} must be a whole number.`;
       }
       if (values.trackExpiry && !values.openingExpiryDate) {
-        errors.openingExpiryDate = 'Expiry date is required for expiry-tracked opening stock.';
+        errors.openingExpiryDate = 'Expiry date is required when expiry tracking is on.';
+      } else if (values.openingExpiryDate && values.openingExpiryDate < todayInIST()) {
+        errors.openingExpiryDate = 'Expiry date has already passed.';
       }
     }
   }
