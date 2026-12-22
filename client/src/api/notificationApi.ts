@@ -11,6 +11,10 @@ export interface AppNotification {
   productName: string;
   sku: string;
   unit: string;
+  batchId: string | null;
+  batchNumber: string;
+  expiryDate: string | null;
+  daysUntilExpiry: number | null;
   type: NotificationType;
   severity: NotificationSeverity;
   status: NotificationStatus;
@@ -41,6 +45,10 @@ export interface NotificationSummary {
   critical: number;
   warning: number;
   resolved: number;
+  lowStock: number;
+  expiring7d: number;
+  expiring3d: number;
+  expired: number;
 }
 
 export interface NotificationListResponse {
@@ -67,11 +75,23 @@ interface RawNotificationProduct {
   reorderLevel?: number;
 }
 
+interface RawNotificationBatch {
+  _id?: string;
+  id?: string;
+  batchNumber?: string;
+  expiryDate?: string | null;
+  quantityRemaining?: number;
+}
+
 interface RawNotification {
   _id?: string;
   id?: string;
   shopId?: string;
   productId?: string | RawNotificationProduct | null;
+  batchId?: string | RawNotificationBatch | null;
+  batchNumber?: string;
+  expiryDate?: string | null;
+  daysUntilExpiry?: number | null;
   productName?: string;
   sku?: string;
   unit?: string;
@@ -96,14 +116,25 @@ function buildNotificationTitle(
   productName: string,
   status: string,
   type: string,
-  severity: string
+  severity: string,
+  dedupeKey: string
 ): string {
-  if (status === 'resolved') return `${productName} restocked`;
+  if (status === 'resolved') {
+    if (type === 'expired' || type === 'expiring_soon') {
+      return `${productName} expiry alert resolved`;
+    }
+    return `${productName} restocked`;
+  }
+  if (type === 'expired') return `${productName} batch has expired`;
+  if (type === 'expiring_soon') {
+    if (severity === 'critical' || dedupeKey.endsWith(':3d')) {
+      return `${productName} expiring within 3 days`;
+    }
+    return `${productName} expiring within 7 days`;
+  }
   if (type === 'out_of_stock' || (type === 'low_stock' && severity === 'critical')) {
     return `${productName} is out of stock`;
   }
-  if (type === 'expired') return `${productName} has expired`;
-  if (type === 'expiring_soon') return `${productName} expiring soon`;
   if (type === 'reorder_suggestion') return `Reorder suggestion for ${productName}`;
   return `${productName} is running low`;
 }
@@ -117,12 +148,21 @@ export function normalizeNotification(raw: RawNotification): AppNotification {
       ? raw.productId
       : null;
 
+  const batchObj =
+    typeof raw.batchId === 'object' && raw.batchId !== null ? raw.batchId : null;
+  const batchId = batchObj
+    ? String(batchObj._id ?? batchObj.id ?? '') || null
+    : typeof raw.batchId === 'string' && raw.batchId
+      ? raw.batchId
+      : null;
+
   const productName = String(raw.productName ?? productObj?.name ?? 'Product');
   const rawType = String(raw.type ?? 'low_stock');
   const rawSeverity = String(
     raw.severity ?? (rawType === 'out_of_stock' || rawType === 'expired' ? 'critical' : 'warning')
   );
   const rawStatus = String(raw.status ?? (raw.resolvedAt ? 'resolved' : 'active'));
+  const dedupeKey = String(raw.dedupeKey ?? '');
   const isRead = Boolean(raw.isRead ?? raw.read ?? false);
 
   const stockRaw = raw.stockQuantity ?? raw.stockAtAlert ?? productObj?.stockQuantity;
@@ -135,12 +175,19 @@ export function normalizeNotification(raw: RawNotification): AppNotification {
     productName,
     sku: String(raw.sku ?? productObj?.sku ?? ''),
     unit: String(raw.unit ?? productObj?.unit ?? 'pcs'),
+    batchId,
+    batchNumber: String(raw.batchNumber ?? batchObj?.batchNumber ?? ''),
+    expiryDate: raw.expiryDate ?? batchObj?.expiryDate ?? null,
+    daysUntilExpiry:
+      raw.daysUntilExpiry !== undefined && raw.daysUntilExpiry !== null
+        ? Number(raw.daysUntilExpiry)
+        : null,
     type: rawType,
     severity: rawSeverity,
     status: rawStatus,
-    dedupeKey: String(raw.dedupeKey ?? ''),
+    dedupeKey,
     title: String(
-      raw.title ?? buildNotificationTitle(productName, rawStatus, rawType, rawSeverity)
+      raw.title ?? buildNotificationTitle(productName, rawStatus, rawType, rawSeverity, dedupeKey)
     ),
     message: String(raw.message ?? ''),
     stockQuantity: stockRaw !== undefined && stockRaw !== null ? Number(stockRaw) : null,
@@ -159,6 +206,10 @@ function buildFallbackSummary(items: AppNotification[]): NotificationSummary {
   let critical = 0;
   let warning = 0;
   let resolved = 0;
+  let lowStock = 0;
+  let expiring7d = 0;
+  let expiring3d = 0;
+  let expired = 0;
 
   for (const item of items) {
     if (!item.isRead) unread += 1;
@@ -166,12 +217,33 @@ function buildFallbackSummary(items: AppNotification[]): NotificationSummary {
       resolved += 1;
     } else {
       active += 1;
-      if (item.severity === 'critical' || item.type === 'out_of_stock') critical += 1;
-      else warning += 1;
+      if (item.severity === 'critical' || item.type === 'out_of_stock' || item.type === 'expired') {
+        critical += 1;
+      } else {
+        warning += 1;
+      }
+      if (item.type === 'expired') expired += 1;
+      else if (item.type === 'expiring_soon') {
+        if (item.severity === 'critical' || item.dedupeKey.includes(':3d')) expiring3d += 1;
+        else expiring7d += 1;
+      } else if (item.type === 'low_stock' || item.type === 'out_of_stock') {
+        lowStock += 1;
+      }
     }
   }
 
-  return { total: items.length, unread, active, critical, warning, resolved };
+  return {
+    total: items.length,
+    unread,
+    active,
+    critical,
+    warning,
+    resolved,
+    lowStock,
+    expiring7d,
+    expiring3d,
+    expired,
+  };
 }
 
 export async function listNotifications(
@@ -201,6 +273,10 @@ export async function listNotifications(
       critical: data.summary?.critical ?? fallback.critical,
       warning: data.summary?.warning ?? fallback.warning,
       resolved: data.summary?.resolved ?? fallback.resolved,
+      lowStock: data.summary?.lowStock ?? fallback.lowStock,
+      expiring7d: data.summary?.expiring7d ?? fallback.expiring7d,
+      expiring3d: data.summary?.expiring3d ?? fallback.expiring3d,
+      expired: data.summary?.expired ?? fallback.expired,
     },
   };
 }
@@ -231,6 +307,10 @@ export async function syncLowStockNotifications(): Promise<SyncNotificationsResu
       critical: data.summary?.critical ?? fallback.critical,
       warning: data.summary?.warning ?? fallback.warning,
       resolved: data.summary?.resolved ?? fallback.resolved,
+      lowStock: data.summary?.lowStock ?? fallback.lowStock,
+      expiring7d: data.summary?.expiring7d ?? fallback.expiring7d,
+      expiring3d: data.summary?.expiring3d ?? fallback.expiring3d,
+      expired: data.summary?.expired ?? fallback.expired,
     },
   };
 }

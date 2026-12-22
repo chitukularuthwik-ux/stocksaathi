@@ -306,11 +306,11 @@ export function DashboardPage() {
 
           {activeAlerts.length > 0 && (
             <SectionCard
-              title="Active stock alerts"
+              title="Active stock & expiry alerts"
               description={
                 unreadAlertsCount > 0
-                  ? `${unreadAlertsCount} unread · ${activeAlerts.length} active low-stock notifications for this shop`
-                  : `${activeAlerts.length} active low-stock notifications for this shop`
+                  ? `${unreadAlertsCount} unread · ${activeAlerts.length} active stock and expiry notifications for this shop`
+                  : `${activeAlerts.length} active stock and expiry notifications for this shop`
               }
               noPadding
               action={
@@ -324,7 +324,8 @@ export function DashboardPage() {
             >
               <div className="divide-y divide-slate-100">
                 {activeAlerts.slice(0, 4).map((alert) => {
-                  const statusMeta = formatNotificationStatus(alert.status, alert.type, alert.severity);
+                  const statusMeta = formatNotificationStatus(alert.status, alert.type, alert.severity, alert.dedupeKey);
+                  const isExpiry = alert.type === 'expiring_soon' || alert.type === 'expired';
                   return (
                     <div
                       key={alert.id}
@@ -342,10 +343,10 @@ export function DashboardPage() {
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
                         <Link
-                          to="/purchases?new=1"
+                          to={isExpiry ? '/expiry' : '/purchases?new=1'}
                           className="inline-flex h-8 items-center whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-[#0F766E] hover:bg-[#F0FDFA]"
                         >
-                          Restock
+                          {isExpiry ? 'View expiry' : 'Restock'}
                         </Link>
                         {!alert.isRead && (
                           <button

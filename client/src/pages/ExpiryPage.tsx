@@ -30,7 +30,7 @@ import { buildCsvContent, downloadCsv } from '../utils/inventory';
 import { PRODUCT_CATEGORIES } from '../utils/productValidation';
 
 type StatusTab = 'all' | 'expired' | 'soon' | 'healthy';
-type WindowFilter = 'all' | '7' | '14' | '30';
+type WindowFilter = 'all' | '3' | '7' | '14' | '30';
 
 const STATUS_BADGE_STYLES: Record<ExpiryStatus, { label: string; className: string }> = {
   expired: {
@@ -405,6 +405,7 @@ export function ExpiryPage() {
                 className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 focus:border-[#0F766E] focus:outline-none"
               >
                 <option value="all">All dates</option>
+                <option value="3">Expired or ≤3 days</option>
                 <option value="7">Expired or ≤7 days</option>
                 <option value="14">Expired or ≤14 days</option>
                 <option value="30">Expired or ≤30 days</option>

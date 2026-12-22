@@ -26,7 +26,10 @@ import {
 const FILTER_TABS: ReadonlyArray<readonly [NotificationFilterTab, string]> = [
   ['all', 'All'],
   ['unread', 'Unread'],
-  ['active', 'Active'],
+  ['low_stock', 'Low stock'],
+  ['expiring_7d', 'Expiring ≤7d'],
+  ['expiring_3d', 'Expiring ≤3d'],
+  ['expired', 'Expired'],
   ['resolved', 'Resolved'],
 ];
 
@@ -87,11 +90,11 @@ export function NotificationsPage() {
       if (res.resolved > 0) parts.push(`${res.resolved} resolved`);
       setNotice(
         parts.length > 0
-          ? `Inventory checked: ${parts.join(', ')}.`
-          : 'Inventory checked: all active low-stock alerts are already up to date.'
+          ? `Stock and expiry checked: ${parts.join(', ')}.`
+          : 'Stock and expiry checked: all active alerts are already up to date.'
       );
     } catch (err) {
-      setError(extractApiError(err, 'Could not check stock levels.').message);
+      setError(extractApiError(err, 'Could not check stock and expiry levels.').message);
     } finally {
       setSyncing(false);
     }
@@ -138,6 +141,8 @@ export function NotificationsPage() {
     }
   };
 
+  const totalExpiring7d = summary.expiring7d + summary.expiring3d;
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
@@ -146,7 +151,7 @@ export function NotificationsPage() {
             Notifications
           </h1>
           <p className="mt-1 text-sm text-slate-500">
-            Shop-specific low-stock and out-of-stock alerts synced against product reorder levels
+            Shop-specific low-stock and batch expiry alerts synced automatically in IST
           </p>
         </div>
 
@@ -171,7 +176,7 @@ export function NotificationsPage() {
               className={`h-3.5 w-3.5 ${syncing ? 'animate-spin' : ''}`}
               aria-hidden="true"
             />
-            {syncing ? 'Checking…' : 'Check stock levels'}
+            {syncing ? 'Checking…' : 'Check stock & expiry'}
           </button>
         </div>
       </div>
@@ -208,33 +213,29 @@ export function NotificationsPage() {
               subtext={summary.unread === 0 ? 'All caught up' : 'Waiting for review'}
             />
             <MetricCard
-              label="Active stock alerts"
+              label="Active alerts"
               value={String(summary.active)}
-              subtext={`${summary.warning} low stock · ${summary.critical} out of stock`}
+              subtext={`${summary.lowStock} low stock · ${summary.resolved} resolved`}
             />
             <MetricCard
-              label="Out of stock"
-              value={String(summary.critical)}
-              subtext={
-                summary.critical === 0
-                  ? 'No zero-stock active alerts'
-                  : 'Needs immediate restock'
-              }
+              label="Expiring ≤7 days"
+              value={String(totalExpiring7d)}
+              subtext={`${summary.expiring3d} within 3 days · ${summary.expiring7d} in 4–7 days`}
             />
             <MetricCard
-              label="Resolved alerts"
-              value={String(summary.resolved)}
-              subtext="Replenished above reorder level"
+              label="Expired batches"
+              value={String(summary.expired)}
+              subtext={summary.expired === 0 ? 'No expired stock on shelf' : 'Blocked from normal sales'}
             />
           </section>
 
           <SectionCard
-            title="Inventory alerts"
-            description="Duplicate active alerts are prevented automatically and resolved once stock is replenished"
+            title="Inventory & expiry alerts"
+            description="Duplicate active alerts are prevented automatically using batch-level expiry dates and product reorder levels"
             noPadding
           >
-            <div className="flex flex-col gap-3 border-b border-slate-100 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-              <div className="inline-flex max-w-full flex-wrap rounded-lg bg-slate-100 p-1">
+            <div className="flex flex-col gap-3 border-b border-slate-100 px-4 py-3.5 lg:flex-row lg:items-center lg:justify-between sm:px-6">
+              <div className="inline-flex max-w-full flex-wrap gap-1 rounded-lg bg-slate-100 p-1">
                 {FILTER_TABS.map(([key, label]) => (
                   <button
                     key={key}
@@ -256,7 +257,7 @@ export function NotificationsPage() {
                 ))}
               </div>
 
-              <div className="relative w-full sm:w-64">
+              <div className="relative w-full lg:w-64">
                 <Search
                   className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
                   aria-hidden="true"
@@ -265,7 +266,7 @@ export function NotificationsPage() {
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search product or alert…"
+                  placeholder="Search product, batch, or alert…"
                   aria-label="Search notifications"
                   className="h-8 w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 text-xs text-slate-700 focus:border-[#0F766E] focus:outline-none"
                 />
@@ -274,14 +275,10 @@ export function NotificationsPage() {
 
             {visibleNotifications.length === 0 ? (
               <EmptyState
-                title={
-                  notifications.length === 0
-                    ? 'No notifications yet'
-                    : 'No matching notifications'
-                }
+                title={notifications.length === 0 ? 'No notifications yet' : 'No matching notifications'}
                 description={
                   notifications.length === 0
-                    ? 'Run a stock check to compare your active products against their reorder levels.'
+                    ? 'Run a check to compare active products against reorder levels and scan batch expiry dates.'
                     : 'Try switching tabs or clearing your search text.'
                 }
                 action={
@@ -292,7 +289,7 @@ export function NotificationsPage() {
                       disabled={syncing}
                       className="inline-flex h-9 items-center rounded-lg bg-[#0F766E] px-4 text-xs font-medium text-white hover:bg-[#115E59] disabled:opacity-50"
                     >
-                      Check stock levels
+                      Check stock & expiry
                     </button>
                   ) : (
                     <button
@@ -311,9 +308,16 @@ export function NotificationsPage() {
             ) : (
               <div className="divide-y divide-slate-100">
                 {visibleNotifications.map((note) => {
-                  const statusMeta = formatNotificationStatus(note.status, note.type, note.severity);
+                  const statusMeta = formatNotificationStatus(
+                    note.status,
+                    note.type,
+                    note.severity,
+                    note.dedupeKey
+                  );
                   const fractional = !isWholeNumberUnit(note.unit);
                   const isActive = note.status === 'active';
+                  const isExpiry = note.type === 'expiring_soon' || note.type === 'expired';
+
                   return (
                     <article
                       key={note.id}
@@ -327,21 +331,15 @@ export function NotificationsPage() {
                             {statusMeta.label}
                           </span>
                           <span aria-hidden="true" className="text-slate-300">·</span>
-                          <span className="text-slate-600">
-                            {note.isRead ? 'Read' : 'Unread'}
-                          </span>
+                          <span className="text-slate-600">{note.isRead ? 'Read' : 'Unread'}</span>
                           <span aria-hidden="true" className="text-slate-300">·</span>
                           <span className="text-slate-500 tabular-nums">
                             {formatDateIST(note.updatedAt || note.createdAt, true)}
                           </span>
                         </div>
 
-                        <h3 className="mt-1 text-sm font-semibold text-slate-900">
-                          {note.title}
-                        </h3>
-                        <p className="mt-0.5 text-sm leading-relaxed text-slate-600">
-                          {note.message}
-                        </p>
+                        <h3 className="mt-1 text-sm font-semibold text-slate-900">{note.title}</h3>
+                        <p className="mt-0.5 text-sm leading-relaxed text-slate-600">{note.message}</p>
 
                         <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 tabular-nums">
                           <span>{note.productName}</span>
@@ -351,20 +349,28 @@ export function NotificationsPage() {
                               <span className="font-mono">{note.sku}</span>
                             </>
                           ) : null}
-                          {note.stockQuantity !== null ? (
+                          {note.batchNumber ? (
                             <>
                               <span aria-hidden="true" className="text-slate-300">·</span>
-                              <span>
-                                Stock {formatQty(note.stockQuantity, note.unit, fractional)}
-                              </span>
+                              <span className="font-mono">Batch {note.batchNumber}</span>
                             </>
                           ) : null}
-                          {note.reorderLevel !== null ? (
+                          {note.expiryDate ? (
                             <>
                               <span aria-hidden="true" className="text-slate-300">·</span>
-                              <span>
-                                Reorder level {formatQty(note.reorderLevel, note.unit, fractional)}
-                              </span>
+                              <span>Exp {formatDateIST(note.expiryDate)}</span>
+                            </>
+                          ) : null}
+                          {!isExpiry && note.stockQuantity !== null ? (
+                            <>
+                              <span aria-hidden="true" className="text-slate-300">·</span>
+                              <span>Stock {formatQty(note.stockQuantity, note.unit, fractional)}</span>
+                            </>
+                          ) : null}
+                          {!isExpiry && note.reorderLevel !== null ? (
+                            <>
+                              <span aria-hidden="true" className="text-slate-300">·</span>
+                              <span>Reorder level {formatQty(note.reorderLevel, note.unit, fractional)}</span>
                             </>
                           ) : null}
                           {note.resolvedAt ? (
@@ -379,10 +385,10 @@ export function NotificationsPage() {
                       <div className="flex shrink-0 items-center gap-2 sm:pt-1">
                         {isActive && (
                           <Link
-                            to="/purchases?new=1"
+                            to={isExpiry ? '/expiry' : '/purchases?new=1'}
                             className="inline-flex h-8 items-center whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-[#0F766E] transition-colors hover:border-[#0F766E]/40 hover:bg-[#F0FDFA]"
                           >
-                            Restock
+                            {isExpiry ? 'View expiry' : 'Restock'}
                           </Link>
                         )}
                         {!note.isRead && (

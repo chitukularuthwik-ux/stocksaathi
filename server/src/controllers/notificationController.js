@@ -1,80 +1,67 @@
 import mongoose from 'mongoose';
 import Notification from '../models/Notification.js';
+import { ApiError } from '../utils/ApiError.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
 import {
   listShopNotifications,
-  syncLowStockAlertsForShop,
+  syncAllAlertsForShop,
 } from '../services/notificationService.js';
 
-export async function getNotifications(req, res, next) {
-  try {
-    const { status, isRead, type, limit, sync } = req.query;
-    const parsedIsRead =
-      isRead === 'true' ? true : isRead === 'false' ? false : undefined;
-
-    if (sync !== 'false') {
-      await syncLowStockAlertsForShop(req.shopId);
-    }
-
-    const result = await listShopNotifications(req.shopId, {
-      status: status === 'active' || status === 'resolved' ? status : undefined,
-      isRead: parsedIsRead,
-      type: typeof type === 'string' && type.trim() ? type.trim() : undefined,
-      limit,
-    });
-    res.json({ status: 'ok', ...result });
-  } catch (err) {
-    next(err);
+export const getNotifications = asyncHandler(async (req, res) => {
+  if (req.query.sync !== 'false') {
+    await syncAllAlertsForShop(req.shopId);
   }
-}
 
-export async function syncNotifications(req, res, next) {
-  try {
-    const result = await syncLowStockAlertsForShop(req.shopId);
-    res.json({ status: 'ok', ...result });
-  } catch (err) {
-    next(err);
+  const isRead =
+    req.query.isRead === 'true'
+      ? true
+      : req.query.isRead === 'false'
+        ? false
+        : undefined;
+
+  const data = await listShopNotifications(req.shopId, {
+    status: req.query.status,
+    type: req.query.type,
+    isRead,
+    limit: req.query.limit,
+  });
+
+  res.json(data);
+});
+
+export const syncNotifications = asyncHandler(async (req, res) => {
+  const result = await syncAllAlertsForShop(req.shopId);
+  res.json(result);
+});
+
+export const markNotificationRead = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  if (!mongoose.isValidObjectId(id)) {
+    throw new ApiError(400, 'Invalid notification ID');
   }
-}
 
-export async function markNotificationRead(req, res, next) {
-  try {
-    const { id } = req.params;
-    if (!mongoose.isValidObjectId(id)) {
-      return res.status(400).json({ message: 'Invalid notification ID' });
-    }
+  const notification = await Notification.findOneAndUpdate(
+    { _id: id, shopId: req.shopId },
+    { $set: { isRead: true, readAt: new Date() } },
+    { new: true }
+  )
+    .populate('productId', 'name sku unit stockQuantity reorderLevel isActive')
+    .populate('batchId', 'batchNumber expiryDate quantityRemaining');
 
-    const updated = await Notification.findOneAndUpdate(
-      { _id: id, shopId: req.shopId },
-      { $set: { isRead: true, readAt: new Date() } },
-      { new: true }
-    )
-      .populate('productId', 'name sku unit stockQuantity reorderLevel isActive')
-      .lean();
-
-    if (!updated) {
-      return res.status(404).json({ message: 'Notification not found' });
-    }
-
-    res.json({
-      status: 'ok',
-      notification: {
-        ...updated,
-        status: updated.status || (updated.resolvedAt ? 'resolved' : 'active'),
-      },
-    });
-  } catch (err) {
-    next(err);
+  if (!notification) {
+    throw new ApiError(404, 'Notification not found');
   }
-}
 
-export async function markAllNotificationsRead(req, res, next) {
-  try {
-    const result = await Notification.updateMany(
-      { shopId: req.shopId, isRead: false },
-      { $set: { isRead: true, readAt: new Date() } }
-    );
-    res.json({ status: 'ok', updatedCount: result.modifiedCount ?? 0 });
-  } catch (err) {
-    next(err);
-  }
-}
+  res.json({ notification });
+});
+
+export const markAllNotificationsRead = asyncHandler(async (req, res) => {
+  const result = await Notification.updateMany(
+    { shopId: req.shopId, isRead: false },
+    { $set: { isRead: true, readAt: new Date() } }
+  );
+
+  res.json({ updatedCount: result.modifiedCount ?? 0 });
+});
+
+export const listNotifications = getNotifications;
