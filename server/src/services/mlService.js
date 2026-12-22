@@ -22,7 +22,7 @@ const callMlService = async (path, options = {}) => {
     }
     throw new ApiError(
       503,
-      'ML forecasting service is currently unavailable. Make sure the FastAPI service is running.'
+      'ML forecasting service is currently unavailable. Please try again later.'
     );
   }
 
@@ -34,10 +34,12 @@ const callMlService = async (path, options = {}) => {
   }
 
   if (!response.ok) {
-    const message =
-      data?.message || data?.detail || `ML forecasting service failed with status ${response.status}.`;
-    const status = response.status >= 400 && response.status < 500 ? response.status : 502;
-    throw new ApiError(status, message);
+    if (response.status >= 400 && response.status < 500) {
+      const safeMessage =
+        data?.message || data?.detail || `Forecast request rejected (${response.status}).`;
+      throw new ApiError(response.status, safeMessage);
+    }
+    throw new ApiError(502, 'ML forecasting service encountered an error. Please try again later.');
   }
 
   return data;

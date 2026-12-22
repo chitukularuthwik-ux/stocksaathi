@@ -20,6 +20,7 @@ const DEFAULT_COVER_DAYS = 7;
 const DEFAULT_SERVICE_Z = 1.65;
 const RECENT_WINDOW_DAYS = 28;
 const DISCRETE_UNITS = new Set(['pcs', 'pack', 'dozen', 'box']);
+const OBJECT_ID_REGEX = /^[a-f\d]{24}$/i;
 
 const addDays = (dateStr, days) => {
   const dt = new Date(`${dateStr}T00:00:00.000Z`);
@@ -48,63 +49,46 @@ const parseGenerateBody = (body) => {
   return parsed.data;
 };
 
-export const getMlHealth = asyncHandler(async (req, res) => {
-  try {
-    const health = await checkMlHealth();
-    res.json({
-      status: health.status || 'ok',
-      mlServiceOnline: true,
-      ml: health,
-    });
-  } catch (err) {
-    res.status(503).json({
-      status: 'unavailable',
-      mlServiceOnline: false,
-      message: err.message,
-    });
-  }
+const sanitizeMlHealth = (health) => ({
+  status: health.status || 'ok',
+  modelLoaded: Boolean(health.model_loaded),
+  featureCount: health.feature_count ?? null,
+  horizonDays: health.horizon_days ?? 7,
+  trainedOn: health.trained_on ?? null,
+  trainRange: health.train_range ?? null,
+  testRange: health.test_range ?? null,
+  metrics: health.metrics ?? null,
 });
 
-export const listForecasts = asyncHandler(async (req, res) => {
-  const forecasts = await Forecast.find({ shopId: req.shopId })
-    .populate({
-      path: 'productId',
-      select: 'name sku category unit sellingPrice stockQuantity reorderLevel supplierId isActive',
-      populate: {
-        path: 'supplierId',
-        select: 'name leadTimeDays',
-      },
-    })
-    .sort({ suggestedReorderQuantity: -1, updatedAt: -1 })
-    .lean();
-
-  res.json({
-    status: 'ok',
-    count: forecasts.length,
-    forecasts,
-  });
-});
-
-export const generateForecasts = asyncHandler(async (req, res) => {
-  const {
-    productIds,
-    coverDays = DEFAULT_COVER_DAYS,
-    lookbackDays = DEFAULT_LOOKBACK_DAYS,
-    serviceZ = DEFAULT_SERVICE_Z,
-  } = parseGenerateBody(req.body);
-
-  const shopObjectId = new mongoose.Types.ObjectId(String(req.shopId));
+const runShopForecasts = async ({
+  shopId,
+  productIds = null,
+  coverDays = DEFAULT_COVER_DAYS,
+  lookbackDays = DEFAULT_LOOKBACK_DAYS,
+  serviceZ = DEFAULT_SERVICE_Z,
+  requireAllRequested = false,
+}) => {
+  const shopObjectId = new mongoose.Types.ObjectId(String(shopId));
   const productFilter = { shopId: shopObjectId, isActive: true };
-  if (productIds?.length) {
-    productFilter._id = { $in: productIds.map((id) => new mongoose.Types.ObjectId(id)) };
+  if (Array.isArray(productIds) && productIds.length > 0) {
+    const uniqueIds = [...new Set(productIds.map(String))];
+    productFilter._id = { $in: uniqueIds.map((id) => new mongoose.Types.ObjectId(id)) };
   }
 
   const products = await Product.find(productFilter)
     .populate('supplierId', 'name leadTimeDays')
     .lean();
 
+  if (requireAllRequested && Array.isArray(productIds) && productIds.length > 0) {
+    const foundIds = new Set(products.map((p) => String(p._id)));
+    const missing = [...new Set(productIds.map(String))].filter((id) => !foundIds.has(id));
+    if (missing.length > 0) {
+      throw new ApiError(404, 'Product not found');
+    }
+  }
+
   if (products.length === 0) {
-    return res.json({
+    return {
       status: 'ok',
       count: 0,
       summary: {},
@@ -112,7 +96,7 @@ export const generateForecasts = asyncHandler(async (req, res) => {
       trainedOn: null,
       disclaimer: null,
       recommendations: [],
-    });
+    };
   }
 
   const selectedIds = products.map((p) => p._id);
@@ -232,9 +216,7 @@ export const generateForecasts = asyncHandler(async (req, res) => {
     salesMap.get(pid).set(row._id.day, roundQty(row.qtySold || 0));
   }
 
-  const firstSaleMap = new Map(
-    firstSaleRows.map((row) => [String(row._id), row.firstDay])
-  );
+  const firstSaleMap = new Map(firstSaleRows.map((row) => [String(row._id), row.firstDay]));
 
   const mlRecords = [];
   const mlEligibleIds = [];
@@ -305,7 +287,10 @@ export const generateForecasts = asyncHandler(async (req, res) => {
     disclaimer = predictResponse.disclaimer || null;
     horizonDays = Number(predictResponse.horizon_days) || 7;
     for (const pred of predictResponse.predictions || []) {
-      predictionMap.set(String(pred.product_id), pred);
+      const predPid = String(pred.product_id);
+      if (productMeta.has(predPid)) {
+        predictionMap.set(predPid, pred);
+      }
     }
   }
 
@@ -344,6 +329,8 @@ export const generateForecasts = asyncHandler(async (req, res) => {
   for (const rec of reorderResponse.recommendations || []) {
     const pid = String(rec.product_id);
     const meta = productMeta.get(pid);
+    if (!meta) continue;
+
     const pred = predictionMap.get(pid);
     const usedMl = rec.demand_source === 'ml_forecast_7d' && Boolean(pred);
     const predictedDemand = usedMl
@@ -392,7 +379,7 @@ export const generateForecasts = asyncHandler(async (req, res) => {
     await Forecast.bulkWrite(bulkOps);
   }
 
-  res.json({
+  return {
     status: 'ok',
     count: enrichedRecommendations.length,
     summary: reorderResponse.summary || {},
@@ -400,5 +387,80 @@ export const generateForecasts = asyncHandler(async (req, res) => {
     trainedOn,
     disclaimer,
     recommendations: enrichedRecommendations,
+  };
+};
+
+export const getMlHealth = asyncHandler(async (req, res) => {
+  try {
+    const health = await checkMlHealth();
+    res.json({
+      status: health.status || 'ok',
+      mlServiceOnline: true,
+      ml: sanitizeMlHealth(health),
+    });
+  } catch (err) {
+    res.status(503).json({
+      status: 'unavailable',
+      mlServiceOnline: false,
+      message: err.message,
+    });
+  }
+});
+
+export const listForecasts = asyncHandler(async (req, res) => {
+  const forecasts = await Forecast.find({ shopId: req.shopId })
+    .populate({
+      path: 'productId',
+      select: 'name sku category unit sellingPrice stockQuantity reorderLevel supplierId isActive',
+      populate: {
+        path: 'supplierId',
+        select: 'name leadTimeDays',
+      },
+    })
+    .sort({ suggestedReorderQuantity: -1, updatedAt: -1 })
+    .lean();
+
+  res.json({
+    status: 'ok',
+    count: forecasts.length,
+    forecasts,
+  });
+});
+
+export const generateForecasts = asyncHandler(async (req, res) => {
+  const { productIds, coverDays, lookbackDays, serviceZ } = parseGenerateBody(req.body);
+  const result = await runShopForecasts({
+    shopId: req.shopId,
+    productIds,
+    coverDays,
+    lookbackDays,
+    serviceZ,
+    requireAllRequested: Boolean(productIds?.length),
+  });
+  res.json(result);
+});
+
+export const getShopForecast = asyncHandler(async (req, res) => {
+  const result = await runShopForecasts({ shopId: req.shopId });
+  res.json(result);
+});
+
+export const getProductForecast = asyncHandler(async (req, res) => {
+  const { productId } = req.params;
+  if (!OBJECT_ID_REGEX.test(productId || '')) {
+    throw new ApiError(400, 'Invalid product ID');
+  }
+
+  const result = await runShopForecasts({
+    shopId: req.shopId,
+    productIds: [productId],
+    requireAllRequested: true,
+  });
+
+  res.json({
+    status: 'ok',
+    trainedOn: result.trainedOn,
+    disclaimer: result.disclaimer,
+    forecast: result.recommendations[0] || null,
   });
 });
