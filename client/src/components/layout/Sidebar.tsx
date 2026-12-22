@@ -9,6 +9,7 @@ import {
   ReceiptIndianRupee,
   Settings,
   ShoppingCart,
+  TrendingUp,
   Truck,
   X,
 } from 'lucide-react';
@@ -30,6 +31,7 @@ const PRIMARY_NAV = [
 ];
 
 const SECONDARY_NAV = [
+  { label: 'AI Insights', to: '/ai-insights', icon: TrendingUp },
   { label: 'Reports', to: '/reports', icon: BarChart3 },
   { label: 'Settings', to: '/settings', icon: Settings },
 ];
