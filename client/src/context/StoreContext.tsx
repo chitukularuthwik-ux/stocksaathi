@@ -1,4 +1,5 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useAuth } from './AuthContext';
 import {
   INITIAL_PRODUCTS,
   INITIAL_PURCHASES,
@@ -115,12 +116,22 @@ interface StoreContextValue {
 const StoreContext = createContext<StoreContextValue | null>(null);
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User>(INITIAL_USER);
-  const [shop, setShop] = useState<Shop>(INITIAL_SHOP);
+  const auth = useAuth();
+  const [user, setUser] = useState<User>(auth.user ?? INITIAL_USER);
+  const [shop, setShop] = useState<Shop>(auth.shop ?? INITIAL_SHOP);
   const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
   const [suppliers, setSuppliers] = useState<Supplier[]>(INITIAL_SUPPLIERS);
   const [sales, setSales] = useState<Sale[]>(INITIAL_SALES);
   const [purchases, setPurchases] = useState<Purchase[]>(INITIAL_PURCHASES);
+
+  useEffect(() => {
+    setUser(auth.user ?? INITIAL_USER);
+    setShop(auth.shop ?? INITIAL_SHOP);
+    setProducts(INITIAL_PRODUCTS);
+    setSuppliers(INITIAL_SUPPLIERS);
+    setSales(INITIAL_SALES);
+    setPurchases(INITIAL_PURCHASES);
+  }, [auth.shopId, auth.user, auth.shop]);
 
   const setRolePreview = (role: UserRole) => {
     setUser((prev) => ({ ...prev, role }));
@@ -128,6 +139,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const updateShop = (updates: Shop) => {
     setShop(updates);
+    if (auth.isAuthenticated) {
+      auth.setShopState(updates);
+    }
   };
 
   const addProduct = (input: NewProductInput): ActionResult => {

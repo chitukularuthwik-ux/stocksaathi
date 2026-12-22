@@ -5,6 +5,7 @@ export interface LoginValues {
 
 export interface RegisterValues {
   fullName: string;
+  shopName: string;
   email: string;
   password: string;
   confirmPassword: string;
@@ -17,6 +18,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function validateEmail(email: string): string | undefined {
   const trimmed = email.trim();
   if (!trimmed) return 'Email address is required.';
+  if (trimmed.length > 254) return 'Email must be at most 254 characters.';
   if (!EMAIL_REGEX.test(trimmed)) return 'Enter a valid email address.';
   return undefined;
 }
@@ -28,8 +30,8 @@ export function validateLoginForm(values: LoginValues): FieldErrors<LoginValues>
 
   if (!values.password) {
     errors.password = 'Password is required.';
-  } else if (values.password.length < 6) {
-    errors.password = 'Password must be at least 6 characters.';
+  } else if (values.password.length > 200) {
+    errors.password = 'Password is too long.';
   }
   return errors;
 }
@@ -37,11 +39,22 @@ export function validateLoginForm(values: LoginValues): FieldErrors<LoginValues>
 export function validateRegisterForm(values: RegisterValues): FieldErrors<RegisterValues> {
   const errors: FieldErrors<RegisterValues> = {};
   const trimmedName = values.fullName.trim();
+  const trimmedShop = values.shopName.trim();
 
   if (!trimmedName) {
     errors.fullName = 'Full name is required.';
   } else if (trimmedName.length < 2) {
-    errors.fullName = 'Enter at least 2 characters.';
+    errors.fullName = 'Name must be at least 2 characters.';
+  } else if (trimmedName.length > 80) {
+    errors.fullName = 'Name must be at most 80 characters.';
+  }
+
+  if (!trimmedShop) {
+    errors.shopName = 'Shop name is required.';
+  } else if (trimmedShop.length < 2) {
+    errors.shopName = 'Shop name must be at least 2 characters.';
+  } else if (trimmedShop.length > 100) {
+    errors.shopName = 'Shop name must be at most 100 characters.';
   }
 
   const emailError = validateEmail(values.email);
@@ -51,6 +64,12 @@ export function validateRegisterForm(values: RegisterValues): FieldErrors<Regist
     errors.password = 'Password is required.';
   } else if (values.password.length < 8) {
     errors.password = 'Password must be at least 8 characters.';
+  } else if (!/[A-Za-z]/.test(values.password)) {
+    errors.password = 'Password must contain at least one letter.';
+  } else if (!/\d/.test(values.password)) {
+    errors.password = 'Password must contain at least one number.';
+  } else if (new TextEncoder().encode(values.password).length > 72) {
+    errors.password = 'Password is too long (maximum 72 bytes).';
   }
 
   if (!values.confirmPassword) {

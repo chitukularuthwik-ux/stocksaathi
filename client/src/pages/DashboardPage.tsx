@@ -1,14 +1,25 @@
-import { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { RefreshCw } from 'lucide-react';
+import { extractApiError } from '../api/client';
+import { getProduct, listProducts } from '../api/productApi';
+import { listPurchases } from '../api/purchaseApi';
+import {
+  getDailySalesSummary,
+  getMonthlySalesSummary,
+  listSales,
+  type DailySalesSummaryResponse,
+} from '../api/saleApi';
+import { listSuppliers } from '../api/supplierApi';
+import { FormAlert } from '../components/auth/FormAlert';
 import { DashboardSkeleton } from '../components/dashboard/DashboardSkeleton';
 import { MetricCard } from '../components/dashboard/MetricCard';
 import { SalesTrendChart } from '../components/dashboard/SalesTrendChart';
 import { SectionCard } from '../components/dashboard/SectionCard';
 import { TopProductsChart } from '../components/dashboard/TopProductsChart';
 import { EmptyState } from '../components/ui/EmptyState';
-import { useStore } from '../context/StoreContext';
-import { WEEKLY_SALES_SERIES } from '../data/seed';
+import { useAuth } from '../context/AuthContext';
+import type { DailySalesPoint, Product, Purchase, Sale, Supplier } from '../types';
 import {
   buildRecentTransactions,
   computeDashboardMetrics,
@@ -18,70 +29,177 @@ import {
 import { formatDateIST, formatINR, formatQty, todayInIST } from '../utils/format';
 import { getStockHealth } from '../utils/inventory';
 
+function getLastNDaysIST(endDate: string, count: number): string[] {
+  const [year, month, day] = endDate.split('-').map(Number);
+  const dates: string[] = [];
+  for (let i = count - 1; i >= 0; i -= 1) {
+    const dt = new Date(Date.UTC(year, month - 1, day - i, 12, 0));
+    dates.push(dt.toISOString().slice(0, 10));
+  }
+  return dates;
+}
+
+function getPreviousMonth(yyyyMm: string): string {
+  const [year, month] = yyyyMm.split('-').map(Number);
+  const dt = new Date(Date.UTC(year, month - 2, 1, 12, 0));
+  return dt.toISOString().slice(0, 7);
+}
+
+function formatShortDayIST(dateStr: string): string {
+  const [year, month, day] = dateStr.split('-').map(Number);
+  const dt = new Date(Date.UTC(year, month - 1, day, 6, 30));
+  return new Intl.DateTimeFormat('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    timeZone: 'Asia/Kolkata',
+  }).format(dt);
+}
+
 export function DashboardPage() {
-  const { products, sales, purchases, suppliers, shop } = useStore();
-  const [searchParams] = useSearchParams();
+  const { shop, shopId } = useAuth();
   const [chartMode, setChartMode] = useState<'both' | 'revenue' | 'profit'>('both');
   const [txFilter, setTxFilter] = useState<'all' | TransactionType>('all');
-  const [refreshing, setRefreshing] = useState(false);
 
-  const forcedState = searchParams.get('state');
-  const isLoading = refreshing || forcedState === 'loading';
-  const isEmptyPreview = forcedState === 'empty';
+  const [products, setProducts] = useState<Product[]>([]);
+  const [totalProductsCount, setTotalProductsCount] = useState(0);
+  const [suppliers, setSuppliers] = useState<Supplier[]>([]);
+  const [activeSuppliersCount, setActiveSuppliersCount] = useState(0);
+  const [sales, setSales] = useState<Sale[]>([]);
+  const [purchases, setPurchases] = useState<Purchase[]>([]);
+  const [dailySummary, setDailySummary] = useState<DailySalesSummaryResponse | null>(null);
+  const [chartSeries, setChartSeries] = useState<DailySalesPoint[]>([]);
 
-  const activeProducts = isEmptyPreview ? [] : products;
-  const activeSales = isEmptyPreview ? [] : sales;
-  const activePurchases = isEmptyPreview ? [] : purchases;
-  const activeSuppliersList = isEmptyPreview ? [] : suppliers;
-  const activeChartSeries = isEmptyPreview ? [] : WEEKLY_SALES_SERIES;
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   const today = todayInIST();
-  const hasSalesToday = activeSales.some(
-    (s) => s.status === 'completed' && s.soldDateIST === today
-  );
-  const latestSaleDate = activeSales
-    .filter((s) => s.status === 'completed')
-    .map((s) => s.soldDateIST)
-    .sort()
-    .at(-1);
-  const salesReferenceDate = hasSalesToday ? today : latestSaleDate ?? today;
+
+  const loadDashboard = useCallback(async () => {
+    if (!shopId) return;
+    setLoading(true);
+    setError('');
+    try {
+      const currentMonth = today.slice(0, 7);
+      const dayOfMonth = Number(today.slice(8, 10));
+      const needsPrevMonth = dayOfMonth <= 7;
+      const last7Dates = getLastNDaysIST(today, 7);
+
+      const [
+        productsRes,
+        suppliersRes,
+        salesRes,
+        purchasesRes,
+        todaySummaryRes,
+        currentMonthRes,
+        prevMonthRes,
+      ] = await Promise.all([
+        listProducts({ status: 'active', limit: 100 }),
+        listSuppliers({ status: 'active', limit: 100 }),
+        listSales({ limit: 50, sort: '-soldAt' }),
+        listPurchases({ limit: 20, sort: '-purchaseDate' }),
+        getDailySalesSummary(today),
+        getMonthlySalesSummary(currentMonth),
+        needsPrevMonth ? getMonthlySalesSummary(getPreviousMonth(currentMonth)) : Promise.resolve(null),
+      ]);
+
+      // Fetch real batch details for stocked or expiry-tracked products to compute batch cost value and 14-day expiry alerts
+      const baseProducts = productsRes.products;
+      const candidates = baseProducts.filter((p) => p.stockQuantity > 0 || p.trackExpiry);
+      const detailResults = await Promise.allSettled(
+        candidates.map((p) => getProduct(p.id))
+      );
+      const detailedMap = new Map<string, Product>();
+      for (const result of detailResults) {
+        if (result.status === 'fulfilled') {
+          detailedMap.set(result.value.product.id, result.value.product);
+        }
+      }
+      const hydratedProducts = baseProducts.map((p) => detailedMap.get(p.id) ?? p);
+
+      const breakdownMap = new Map<
+        string,
+        { salesCount: number; revenue: number; profit: number }
+      >();
+      for (const row of prevMonthRes?.dailyBreakdown ?? []) {
+        breakdownMap.set(row.date, {
+          salesCount: row.salesCount,
+          revenue: row.revenue,
+          profit: row.estimatedGrossProfit,
+        });
+      }
+      for (const row of currentMonthRes.dailyBreakdown ?? []) {
+        breakdownMap.set(row.date, {
+          salesCount: row.salesCount,
+          revenue: row.revenue,
+          profit: row.estimatedGrossProfit,
+        });
+      }
+
+      const series: DailySalesPoint[] = last7Dates.map((date) => {
+        const entry = breakdownMap.get(date);
+        return {
+          date,
+          label: formatShortDayIST(date),
+          revenue: entry?.revenue ?? 0,
+          profit: entry?.profit ?? 0,
+          salesCount: entry?.salesCount ?? 0,
+        };
+      });
+
+      setProducts(hydratedProducts);
+      setTotalProductsCount(productsRes.pagination?.totalItems ?? hydratedProducts.length);
+      setSuppliers(suppliersRes.suppliers);
+      setActiveSuppliersCount(
+        suppliersRes.pagination?.totalItems ?? suppliersRes.suppliers.length
+      );
+      setSales(salesRes.sales);
+      setPurchases(purchasesRes.purchases);
+      setDailySummary(todaySummaryRes);
+      setChartSeries(series);
+    } catch (err) {
+      setError(extractApiError(err, 'Could not load dashboard data.').message);
+    } finally {
+      setLoading(false);
+    }
+  }, [shopId, today]);
+
+  useEffect(() => {
+    loadDashboard();
+  }, [loadDashboard]);
 
   const metrics = useMemo(
-    () =>
-      computeDashboardMetrics(
-        activeProducts,
-        activeSales,
-        activeSuppliersList,
-        salesReferenceDate,
-        14
-      ),
-    [activeProducts, activeSales, activeSuppliersList, salesReferenceDate]
+    () => computeDashboardMetrics(products, sales, suppliers, today, 14),
+    [products, sales, suppliers, today]
   );
 
+  const todaysRevenue = dailySummary?.summary.revenue ?? 0;
+  const todaysCount = dailySummary?.summary.salesCount ?? 0;
+  const todaysProfit = dailySummary?.summary.estimatedGrossProfit ?? 0;
+  const todaysMarginPct =
+    todaysRevenue > 0 ? Math.round((todaysProfit / todaysRevenue) * 1000) / 10 : 0;
+
+  const hasChartSales = chartSeries.some((d) => d.salesCount > 0);
+
   const topProducts = useMemo(
-    () => computeTopSellingProducts(activeSales, 5),
-    [activeSales]
+    () => computeTopSellingProducts(sales, 5),
+    [sales]
   );
 
   const transactions = useMemo(
-    () => buildRecentTransactions(activeSales, activePurchases, txFilter, 6),
-    [activeSales, activePurchases, txFilter]
+    () => buildRecentTransactions(sales, purchases, txFilter, 6),
+    [sales, purchases, txFilter]
   );
-
-  const handleRefresh = () => {
-    setRefreshing(true);
-    window.setTimeout(() => setRefreshing(false), 650);
-  };
 
   return (
     <div className="space-y-6">
+      {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-[28px]">
             Dashboard
           </h1>
           <p className="mt-1 text-sm text-slate-500">
-            {shop.name}
+            {shop?.name ?? 'My Shop'}
             <span aria-hidden="true" className="mx-2 text-slate-300">·</span>
             {formatDateIST(today)}
           </p>
@@ -90,11 +208,11 @@ export function DashboardPage() {
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={handleRefresh}
-            disabled={isLoading}
+            onClick={loadDashboard}
+            disabled={loading}
             className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
           </button>
           <Link
@@ -106,18 +224,35 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {isLoading ? (
+      {error && (
+        <FormAlert
+          variant="error"
+          message={error}
+          action={
+            <button
+              type="button"
+              onClick={loadDashboard}
+              className="text-xs font-semibold text-red-800 underline underline-offset-2 hover:text-red-950"
+            >
+              Retry
+            </button>
+          }
+        />
+      )}
+
+      {loading ? (
         <DashboardSkeleton />
       ) : (
         <>
+          {/* Primary KPI Cards */}
           <section
             aria-label="Store key metrics"
             className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
           >
             <MetricCard
               label="Total products"
-              value={String(metrics.totalProducts)}
-              subtext={`${metrics.activeSuppliers} active suppliers`}
+              value={String(totalProductsCount)}
+              subtext={`${activeSuppliersCount} active ${activeSuppliersCount === 1 ? 'supplier' : 'suppliers'}`}
             />
             <MetricCard
               label="Total inventory value"
@@ -126,26 +261,25 @@ export function DashboardPage() {
             />
             <MetricCard
               label="Today's sales"
-              value={formatINR(metrics.todaysSalesRevenue)}
+              value={formatINR(todaysRevenue)}
               subtext={
-                metrics.todaysSalesCount > 0
-                  ? hasSalesToday
-                    ? `${metrics.todaysSalesCount} completed invoices today`
-                    : `${metrics.todaysSalesCount} invoices · ${formatDateIST(salesReferenceDate)} (sample)`
-                  : 'No completed sales yet'
+                todaysCount > 0
+                  ? `${todaysCount} completed ${todaysCount === 1 ? 'invoice' : 'invoices'} today`
+                  : 'No completed sales today'
               }
             />
             <MetricCard
-              label="Estimated gross profit"
-              value={formatINR(metrics.estimatedGrossProfit)}
+              label="Today's gross profit"
+              value={formatINR(todaysProfit)}
               subtext={
-                metrics.grossMarginPct > 0
-                  ? `${metrics.grossMarginPct.toFixed(1)}% gross margin`
-                  : 'Margin updates after sales'
+                todaysCount > 0
+                  ? `${todaysMarginPct.toFixed(1)}% gross margin`
+                  : 'Updates after sales'
               }
             />
           </section>
 
+          {/* Charts Row */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <SectionCard
               className="lg:col-span-7"
@@ -176,7 +310,7 @@ export function DashboardPage() {
                 </div>
               }
             >
-              {activeChartSeries.length === 0 ? (
+              {!hasChartSales ? (
                 <EmptyState
                   title="No sales data yet"
                   description="Record your first sale to start tracking daily IST revenue and profit."
@@ -190,16 +324,19 @@ export function DashboardPage() {
                   }
                 />
               ) : (
-                <SalesTrendChart data={activeChartSeries} mode={chartMode} />
+                <SalesTrendChart data={chartSeries} mode={chartMode} />
               )}
             </SectionCard>
 
             <SectionCard
               className="lg:col-span-5"
               title="Top-selling products"
-              description="Ranked by completed sales revenue"
+              description="Ranked by recent completed sales revenue"
               action={
-                <Link to="/sales" className="text-xs font-medium text-[#0F766E] hover:text-[#115E59]">
+                <Link
+                  to="/sales"
+                  className="text-xs font-medium text-[#0F766E] hover:text-[#115E59]"
+                >
                   View sales
                 </Link>
               }
@@ -215,13 +352,17 @@ export function DashboardPage() {
             </SectionCard>
           </div>
 
+          {/* Low-stock & Expiring Products */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <SectionCard
               title="Low-stock products"
               description={`${metrics.lowStockProducts.length} items at or below reorder level`}
               noPadding
               action={
-                <Link to="/products" className="text-xs font-medium text-[#0F766E] hover:text-[#115E59]">
+                <Link
+                  to="/products"
+                  className="text-xs font-medium text-[#0F766E] hover:text-[#115E59]"
+                >
                   Manage stock
                 </Link>
               }
@@ -236,11 +377,16 @@ export function DashboardPage() {
                   {metrics.lowStockProducts.map((product) => {
                     const health = getStockHealth(product);
                     return (
-                      <div key={product.id} className="flex items-center justify-between gap-4 px-6 py-3.5">
+                      <div
+                        key={product.id}
+                        className="flex items-center justify-between gap-4 px-6 py-3.5"
+                      >
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-medium text-slate-900">{product.name}</p>
+                          <p className="truncate text-sm font-medium text-slate-900">
+                            {product.name}
+                          </p>
                           <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
-                            {product.sku}
+                            {product.sku || 'No SKU'}
                             <span aria-hidden="true" className="mx-1.5 text-slate-300">·</span>
                             Reorder at {formatQty(product.reorderLevel, product.unit, product.isFractional)}
                           </p>
@@ -269,8 +415,11 @@ export function DashboardPage() {
               description="Active batches expiring within 14 days (IST)"
               noPadding
               action={
-                <Link to="/products" className="text-xs font-medium text-[#0F766E] hover:text-[#115E59]">
-                  View batches
+                <Link
+                  to="/expiry"
+                  className="text-xs font-medium text-[#0F766E] hover:text-[#115E59]"
+                >
+                  View expiry
                 </Link>
               }
             >
@@ -282,9 +431,14 @@ export function DashboardPage() {
               ) : (
                 <div className="divide-y divide-slate-100">
                   {metrics.expiringBatches.map((batch) => (
-                    <div key={batch.key} className="flex items-center justify-between gap-4 px-6 py-3.5">
+                    <div
+                      key={batch.key}
+                      className="flex items-center justify-between gap-4 px-6 py-3.5"
+                    >
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-slate-900">{batch.productName}</p>
+                        <p className="truncate text-sm font-medium text-slate-900">
+                          {batch.productName}
+                        </p>
                         <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
                           Batch {batch.batchNumber}
                           <span aria-hidden="true" className="mx-1.5 text-slate-300">·</span>
@@ -314,6 +468,7 @@ export function DashboardPage() {
             </SectionCard>
           </div>
 
+          {/* Recent Transactions */}
           <SectionCard
             title="Recent transactions"
             description="Latest sales invoices and supplier purchases"
@@ -377,7 +532,9 @@ export function DashboardPage() {
                         <td className="px-4 py-3.5">
                           <span
                             className={`text-xs font-medium capitalize ${
-                              tx.status === 'cancelled' ? 'text-red-700' : 'text-emerald-700'
+                              tx.status === 'cancelled'
+                                ? 'text-red-700'
+                                : 'text-emerald-700'
                             }`}
                           >
                             {tx.status}

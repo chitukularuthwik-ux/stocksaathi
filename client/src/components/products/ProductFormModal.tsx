@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { FormAlert } from '../auth/FormAlert';
 import { Modal } from '../ui/Modal';
 import type { Product, Supplier, UnitType } from '../../types';
-import { formatINR, formatQty, isWholeNumberUnit } from '../../utils/format';
+import { formatINR, formatQty, isWholeNumberUnit, todayInIST } from '../../utils/format';
 import {
   hasProductFormErrors,
   PRODUCT_CATEGORIES,
@@ -16,10 +16,18 @@ interface ProductFormModalProps {
   open: boolean;
   mode: 'add' | 'edit';
   initialProduct?: Product | null;
-  suppliers: Supplier[];
+  suppliers?: Supplier[];
+  categories?: string[];
   existingSkus: string[];
+  hideSupplierSelect?: boolean;
   onClose: () => void;
-  onSubmit: (values: ProductFormValues) => { ok: boolean; error?: string };
+  onSubmit: (
+    values: ProductFormValues
+  ) => Promise<{ ok: boolean; error?: string; fieldErrors?: Record<string, string> }> | {
+    ok: boolean;
+    error?: string;
+    fieldErrors?: Record<string, string>;
+  };
 }
 
 function buildInitialValues(product?: Product | null): ProductFormValues {
@@ -27,10 +35,11 @@ function buildInitialValues(product?: Product | null): ProductFormValues {
     return {
       name: '',
       sku: '',
+      barcode: '',
       category: PRODUCT_CATEGORIES[0],
       unit: 'pcs',
       supplierId: '',
-      costPrice: '',
+      costPrice: '0',
       sellingPrice: '',
       reorderLevel: '10',
       trackExpiry: false,
@@ -42,6 +51,7 @@ function buildInitialValues(product?: Product | null): ProductFormValues {
   return {
     name: product.name,
     sku: product.sku,
+    barcode: product.barcode ?? '',
     category: product.category,
     unit: product.unit,
     supplierId: product.supplierId ?? '',
@@ -59,8 +69,10 @@ export function ProductFormModal({
   open,
   mode,
   initialProduct,
-  suppliers,
+  suppliers = [],
+  categories,
   existingSkus,
+  hideSupplierSelect = false,
   onClose,
   onSubmit,
 }: ProductFormModalProps) {
@@ -69,12 +81,14 @@ export function ProductFormModal({
   );
   const [errors, setErrors] = useState<ProductFormErrors>({});
   const [submitError, setSubmitError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (!open) return;
     setValues(buildInitialValues(mode === 'edit' ? initialProduct : null));
     setErrors({});
     setSubmitError('');
+    setSubmitting(false);
   }, [open, mode, initialProduct]);
 
   const updateField = <K extends keyof ProductFormValues>(
@@ -92,7 +106,7 @@ export function ProductFormModal({
     if (submitError) setSubmitError('');
   };
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     setSubmitError('');
 
@@ -106,24 +120,51 @@ export function ProductFormModal({
       return;
     }
 
-    const res = onSubmit(values);
-    if (!res.ok) {
-      setSubmitError(res.error ?? 'Could not save product.');
+    setSubmitting(true);
+    try {
+      const res = await onSubmit(values);
+      if (!res.ok) {
+        if (res.fieldErrors) {
+          setErrors((prev) => ({
+            ...prev,
+            name: res.fieldErrors?.name ?? prev.name,
+            sku: res.fieldErrors?.sku ?? prev.sku,
+            barcode: res.fieldErrors?.barcode ?? prev.barcode,
+            category: res.fieldErrors?.category ?? prev.category,
+            unit: res.fieldErrors?.unit ?? prev.unit,
+            costPrice: res.fieldErrors?.costPrice ?? prev.costPrice,
+            sellingPrice: res.fieldErrors?.sellingPrice ?? prev.sellingPrice,
+            reorderLevel: res.fieldErrors?.reorderLevel ?? prev.reorderLevel,
+            openingQuantity:
+              res.fieldErrors?.['openingStock.quantity'] ?? prev.openingQuantity,
+            openingExpiryDate:
+              res.fieldErrors?.['openingStock.expiryDate'] ?? prev.openingExpiryDate,
+          }));
+        }
+        setSubmitError(res.error ?? 'Could not save product.');
+      }
+    } finally {
+      setSubmitting(false);
     }
   };
 
   const costNum = Number(values.costPrice);
   const sellNum = Number(values.sellingPrice);
   const showMarginPreview =
-    Number.isFinite(costNum) && costNum > 0 && Number.isFinite(sellNum) && sellNum > 0;
+    values.costPrice.trim() !== '' &&
+    values.sellingPrice.trim() !== '' &&
+    Number.isFinite(costNum) &&
+    Number.isFinite(sellNum) &&
+    sellNum > 0;
   const marginValue = showMarginPreview ? sellNum - costNum : 0;
 
-  const categoryOptions = PRODUCT_CATEGORIES.includes(values.category)
-    ? PRODUCT_CATEGORIES
-    : [values.category, ...PRODUCT_CATEGORIES];
+  const baseCategories = categories && categories.length > 0 ? categories : PRODUCT_CATEGORIES;
+  const categoryOptions = baseCategories.includes(values.category)
+    ? baseCategories
+    : [values.category, ...baseCategories];
 
   const fieldClass = (hasError?: string) =>
-    `mt-1 h-10 w-full rounded-lg border px-3 text-sm text-slate-900 focus:outline-none ${
+    `mt-1 h-10 w-full rounded-lg border px-3 text-sm text-slate-900 focus:outline-none disabled:bg-slate-50 disabled:text-slate-500 ${
       hasError
         ? 'border-red-400 bg-red-50/40 focus:border-red-500'
         : 'border-slate-300 bg-white focus:border-[#0F766E]'
@@ -137,7 +178,7 @@ export function ProductFormModal({
       description={
         mode === 'add'
           ? 'Add a new SKU with pricing, reorder level, and optional opening stock.'
-          : 'Update pricing, SKU details, category, or reorder threshold.'
+          : 'Update pricing, SKU/barcode, category, or reorder threshold.'
       }
     >
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -155,7 +196,7 @@ export function ProductFormModal({
                 )}
               </strong>
             </span>
-            <span>Stock updates are recorded through Purchases and Sales.</span>
+            <span>Stock updates are recorded through batches, Purchases, and Sales.</span>
           </div>
         )}
 
@@ -169,6 +210,7 @@ export function ProductFormModal({
               type="text"
               value={values.name}
               onChange={(e) => updateField('name', e.target.value)}
+              disabled={submitting}
               placeholder="e.g., Fortune Kachi Ghani Mustard Oil (1 L)"
               aria-invalid={Boolean(errors.name)}
               className={fieldClass(errors.name)}
@@ -178,18 +220,37 @@ export function ProductFormModal({
 
           <div>
             <label htmlFor="prod-sku" className="block text-xs font-medium text-slate-700">
-              SKU *
+              SKU (optional)
             </label>
             <input
               id="prod-sku"
               type="text"
               value={values.sku}
               onChange={(e) => updateField('sku', e.target.value)}
+              disabled={submitting}
               placeholder="OIL-MST-01"
               aria-invalid={Boolean(errors.sku)}
               className={`${fieldClass(errors.sku)} font-mono uppercase`}
             />
             {errors.sku && <p className="mt-1 text-xs text-red-600">{errors.sku}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="prod-barcode" className="block text-xs font-medium text-slate-700">
+              Barcode (optional)
+            </label>
+            <input
+              id="prod-barcode"
+              type="text"
+              inputMode="numeric"
+              value={values.barcode ?? ''}
+              onChange={(e) => updateField('barcode', e.target.value)}
+              disabled={submitting}
+              placeholder="8 to 14 digits"
+              aria-invalid={Boolean(errors.barcode)}
+              className={`${fieldClass(errors.barcode)} font-mono`}
+            />
+            {errors.barcode && <p className="mt-1 text-xs text-red-600">{errors.barcode}</p>}
           </div>
 
           <div>
@@ -200,6 +261,7 @@ export function ProductFormModal({
               id="prod-category"
               value={values.category}
               onChange={(e) => updateField('category', e.target.value)}
+              disabled={submitting}
               className={fieldClass(errors.category)}
             >
               {categoryOptions.map((cat) => (
@@ -219,7 +281,8 @@ export function ProductFormModal({
               id="prod-unit"
               value={values.unit}
               onChange={(e) => updateField('unit', e.target.value as UnitType)}
-              className={fieldClass()}
+              disabled={submitting}
+              className={fieldClass(errors.unit)}
             >
               {PRODUCT_UNITS.map((u) => (
                 <option key={u} value={u}>
@@ -227,41 +290,46 @@ export function ProductFormModal({
                 </option>
               ))}
             </select>
+            {errors.unit && <p className="mt-1 text-xs text-red-600">{errors.unit}</p>}
           </div>
 
-          <div>
-            <label htmlFor="prod-supplier" className="block text-xs font-medium text-slate-700">
-              Primary supplier
-            </label>
-            <select
-              id="prod-supplier"
-              value={values.supplierId}
-              onChange={(e) => updateField('supplierId', e.target.value)}
-              className={fieldClass()}
-            >
-              <option value="">Unlinked</option>
-              {suppliers
-                .filter((s) => s.isActive || s.id === initialProduct?.supplierId)
-                .map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name}
-                    {!s.isActive ? ' (archived)' : ''}
-                  </option>
-                ))}
-            </select>
-          </div>
+          {!hideSupplierSelect && (
+            <div className="sm:col-span-2">
+              <label htmlFor="prod-supplier" className="block text-xs font-medium text-slate-700">
+                Primary supplier
+              </label>
+              <select
+                id="prod-supplier"
+                value={values.supplierId}
+                onChange={(e) => updateField('supplierId', e.target.value)}
+                disabled={submitting}
+                className={fieldClass()}
+              >
+                <option value="">Unlinked</option>
+                {suppliers
+                  .filter((s) => s.isActive || s.id === initialProduct?.supplierId)
+                  .map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name}
+                      {!s.isActive ? ' (archived)' : ''}
+                    </option>
+                  ))}
+              </select>
+            </div>
+          )}
 
           <div>
             <label htmlFor="prod-cost" className="block text-xs font-medium text-slate-700">
-              Purchase price (INR) *
+              Purchase price (INR)
             </label>
             <input
               id="prod-cost"
-              min="0.01"
+              min="0"
               step="0.01"
               type="number"
               value={values.costPrice}
               onChange={(e) => updateField('costPrice', e.target.value)}
+              disabled={submitting}
               placeholder="0.00"
               aria-invalid={Boolean(errors.costPrice)}
               className={`${fieldClass(errors.costPrice)} font-mono tabular-nums`}
@@ -275,11 +343,12 @@ export function ProductFormModal({
             </label>
             <input
               id="prod-sell"
-              min="0.01"
+              min="0"
               step="0.01"
               type="number"
               value={values.sellingPrice}
               onChange={(e) => updateField('sellingPrice', e.target.value)}
+              disabled={submitting}
               placeholder="0.00"
               aria-invalid={Boolean(errors.sellingPrice)}
               className={`${fieldClass(errors.sellingPrice)} font-mono tabular-nums`}
@@ -303,15 +372,16 @@ export function ProductFormModal({
 
           <div>
             <label htmlFor="prod-reorder" className="block text-xs font-medium text-slate-700">
-              Reorder level *
+              Reorder level
             </label>
             <input
               id="prod-reorder"
               min="0"
-              step={isWholeNumberUnit(values.unit) ? '1' : '0.1'}
+              step={isWholeNumberUnit(values.unit) ? '1' : '0.001'}
               type="number"
               value={values.reorderLevel}
               onChange={(e) => updateField('reorderLevel', e.target.value)}
+              disabled={submitting}
               aria-invalid={Boolean(errors.reorderLevel)}
               className={`${fieldClass(errors.reorderLevel)} font-mono tabular-nums`}
             />
@@ -332,6 +402,7 @@ export function ProductFormModal({
                 type="number"
                 value={values.openingQuantity}
                 onChange={(e) => updateField('openingQuantity', e.target.value)}
+                disabled={submitting}
                 placeholder="0"
                 aria-invalid={Boolean(errors.openingQuantity)}
                 className={`${fieldClass(errors.openingQuantity)} font-mono tabular-nums`}
@@ -348,6 +419,7 @@ export function ProductFormModal({
             type="checkbox"
             checked={values.trackExpiry}
             onChange={(e) => updateField('trackExpiry', e.target.checked)}
+            disabled={submitting}
             className="h-4 w-4 rounded border-slate-300 text-[#0F766E] focus:ring-[#0F766E]"
           />
           Track expiry dates on batches
@@ -364,28 +436,29 @@ export function ProductFormModal({
                 type="text"
                 value={values.openingBatchNumber}
                 onChange={(e) => updateField('openingBatchNumber', e.target.value)}
+                disabled={submitting}
                 placeholder="OPN-2612"
                 className={`${fieldClass()} font-mono`}
               />
             </div>
-            {values.trackExpiry && (
-              <div>
-                <label htmlFor="prod-expiry" className="block text-xs font-medium text-slate-700">
-                  Expiry date *
-                </label>
-                <input
-                  id="prod-expiry"
-                  type="date"
-                  value={values.openingExpiryDate}
-                  onChange={(e) => updateField('openingExpiryDate', e.target.value)}
-                  aria-invalid={Boolean(errors.openingExpiryDate)}
-                  className={fieldClass(errors.openingExpiryDate)}
-                />
-                {errors.openingExpiryDate && (
-                  <p className="mt-1 text-xs text-red-600">{errors.openingExpiryDate}</p>
-                )}
-              </div>
-            )}
+            <div>
+              <label htmlFor="prod-expiry" className="block text-xs font-medium text-slate-700">
+                Expiry date {values.trackExpiry ? '*' : '(optional)'}
+              </label>
+              <input
+                id="prod-expiry"
+                type="date"
+                min={todayInIST()}
+                value={values.openingExpiryDate}
+                onChange={(e) => updateField('openingExpiryDate', e.target.value)}
+                disabled={submitting}
+                aria-invalid={Boolean(errors.openingExpiryDate)}
+                className={fieldClass(errors.openingExpiryDate)}
+              />
+              {errors.openingExpiryDate && (
+                <p className="mt-1 text-xs text-red-600">{errors.openingExpiryDate}</p>
+              )}
+            </div>
           </div>
         )}
 
@@ -393,15 +466,27 @@ export function ProductFormModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+            disabled={submitting}
+            className="h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="h-10 rounded-lg bg-[#0F766E] px-5 text-sm font-medium text-white transition-colors hover:bg-[#115E59]"
+            disabled={submitting}
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#0F766E] px-5 text-sm font-medium text-white transition-colors hover:bg-[#115E59] disabled:opacity-60"
           >
-            {mode === 'add' ? 'Save Product' : 'Save Changes'}
+            {submitting && (
+              <span
+                aria-hidden="true"
+                className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
+              />
+            )}
+            {submitting
+              ? 'Saving…'
+              : mode === 'add'
+                ? 'Save Product'
+                : 'Save Changes'}
           </button>
         </div>
       </form>

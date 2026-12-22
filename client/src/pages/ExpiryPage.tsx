@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -6,12 +6,18 @@ import {
   CheckCircle2,
   Download,
   PackageX,
+  RefreshCw,
   Search,
   ShoppingCart,
 } from 'lucide-react';
+import { extractApiError } from '../api/client';
+import { getProduct, listProducts } from '../api/productApi';
+import { listSuppliers } from '../api/supplierApi';
+import { FormAlert } from '../components/auth/FormAlert';
 import { Drawer } from '../components/ui/Drawer';
 import { EmptyState } from '../components/ui/EmptyState';
-import { useStore } from '../context/StoreContext';
+import { useAuth } from '../context/AuthContext';
+import type { Product, Supplier } from '../types';
 import {
   buildExpiryRows,
   formatDaysRemaining,
@@ -50,8 +56,13 @@ const STATUS_BADGE_STYLES: Record<ExpiryStatus, { label: string; className: stri
 };
 
 export function ExpiryPage() {
-  const { products, suppliers } = useStore();
+  const { shopId } = useAuth();
   const referenceDate = todayInIST();
+
+  const [products, setProducts] = useState<Product[]>([]);
+  const [suppliers, setSuppliers] = useState<Supplier[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   const [search, setSearch] = useState('');
   const [statusTab, setStatusTab] = useState<StatusTab>('all');
@@ -59,6 +70,43 @@ export function ExpiryPage() {
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [showDepleted, setShowDepleted] = useState(false);
   const [selectedBatch, setSelectedBatch] = useState<ExpiryBatchRow | null>(null);
+
+  const loadExpiryData = useCallback(async () => {
+    if (!shopId) return;
+    setLoading(true);
+    setError('');
+    try {
+      const [productsRes, suppliersRes] = await Promise.all([
+        listProducts({ status: 'active', limit: 100 }),
+        listSuppliers({ status: 'active', limit: 100 }),
+      ]);
+
+      const candidates = productsRes.products.filter(
+        (p) => p.trackExpiry || p.stockQuantity > 0
+      );
+      const detailResults = await Promise.allSettled(
+        candidates.map((p) => getProduct(p.id))
+      );
+
+      const detailedMap = new Map<string, Product>();
+      for (const result of detailResults) {
+        if (result.status === 'fulfilled') {
+          detailedMap.set(result.value.product.id, result.value.product);
+        }
+      }
+
+      setProducts(productsRes.products.map((p) => detailedMap.get(p.id) ?? p));
+      setSuppliers(suppliersRes.suppliers);
+    } catch (err) {
+      setError(extractApiError(err, 'Could not load expiry data.').message);
+    } finally {
+      setLoading(false);
+    }
+  }, [shopId]);
+
+  useEffect(() => {
+    loadExpiryData();
+  }, [loadExpiryData]);
 
   const allRows = useMemo(
     () => buildExpiryRows(products, suppliers, referenceDate, 30),
@@ -139,6 +187,7 @@ export function ExpiryPage() {
 
   return (
     <div className="space-y-6">
+      {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-[28px]">
@@ -150,6 +199,15 @@ export function ExpiryPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={loadExpiryData}
+            disabled={loading}
+            className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50"
+          >
+            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+            Refresh
+          </button>
           <button
             type="button"
             onClick={handleExportCsv}
@@ -169,7 +227,24 @@ export function ExpiryPage() {
         </div>
       </div>
 
-      {(summary.expiredCount > 0 || summary.criticalCount > 0) && (
+      {error && (
+        <FormAlert
+          variant="error"
+          message={error}
+          action={
+            <button
+              type="button"
+              onClick={loadExpiryData}
+              className="text-xs font-semibold text-red-800 underline underline-offset-2 hover:text-red-950"
+            >
+              Retry
+            </button>
+          }
+        />
+      )}
+
+      {/* Warning Banners */}
+      {!loading && (summary.expiredCount > 0 || summary.criticalCount > 0) && (
         <div
           role="alert"
           className="flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
@@ -224,6 +299,7 @@ export function ExpiryPage() {
         </div>
       )}
 
+      {/* Summary KPI Strip */}
       <div className="grid grid-cols-2 overflow-hidden rounded-xl border border-slate-200 bg-white lg:grid-cols-4">
         <div className="border-r border-b border-slate-200 px-5 py-4 lg:border-b-0">
           <div className="flex items-center justify-between gap-2">
@@ -231,10 +307,10 @@ export function ExpiryPage() {
             <PackageX className="h-4 w-4 text-red-600" aria-hidden="true" />
           </div>
           <p className="mt-1 font-display text-xl font-semibold text-red-700 tabular-nums">
-            {summary.expiredCount}
+            {loading ? '—' : summary.expiredCount}
           </p>
           <p className="mt-0.5 font-mono text-xs text-slate-500 tabular-nums">
-            {formatINR(summary.expiredValue)} cost value
+            {loading ? 'Loading…' : `${formatINR(summary.expiredValue)} cost value`}
           </p>
         </div>
 
@@ -244,7 +320,7 @@ export function ExpiryPage() {
             <AlertTriangle className="h-4 w-4 text-orange-600" aria-hidden="true" />
           </div>
           <p className="mt-1 font-display text-xl font-semibold text-orange-700 tabular-nums">
-            {summary.criticalCount}
+            {loading ? '—' : summary.criticalCount}
           </p>
           <p className="mt-0.5 text-xs text-slate-500">Immediate markdown / FEFO priority</p>
         </div>
@@ -255,10 +331,10 @@ export function ExpiryPage() {
             <CalendarClock className="h-4 w-4 text-amber-600" aria-hidden="true" />
           </div>
           <p className="mt-1 font-display text-xl font-semibold text-amber-700 tabular-nums">
-            {summary.expiringSoonCount}
+            {loading ? '—' : summary.expiringSoonCount}
           </p>
           <p className="mt-0.5 font-mono text-xs text-slate-500 tabular-nums">
-            {formatINR(summary.expiringSoonValue)} ≤30d value
+            {loading ? 'Loading…' : `${formatINR(summary.expiringSoonValue)} ≤30d value`}
           </p>
         </div>
 
@@ -268,12 +344,15 @@ export function ExpiryPage() {
             <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />
           </div>
           <p className="mt-1 font-display text-xl font-semibold text-emerald-700 tabular-nums">
-            {summary.healthyCount}
+            {loading ? '—' : summary.healthyCount}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">Of {summary.totalTracked} active batches</p>
+          <p className="mt-0.5 text-xs text-slate-500">
+            {loading ? 'Loading…' : `Of ${summary.totalTracked} active batches`}
+          </p>
         </div>
       </div>
 
+      {/* Filters & Expiry Table */}
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
         <div className="space-y-3 border-b border-slate-200 px-5 py-4">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -358,10 +437,22 @@ export function ExpiryPage() {
           </div>
         </div>
 
-        {filtered.length === 0 ? (
+        {loading ? (
+          <div className="flex items-center justify-center gap-3 py-16 text-sm text-slate-500">
+            <span
+              aria-hidden="true"
+              className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-[#0F766E]"
+            />
+            Loading batch expiry dates…
+          </div>
+        ) : filtered.length === 0 ? (
           <EmptyState
-            title="No batches match these filters"
-            description="Try clearing the search query or switching to All dates to inspect every expiry-tracked batch."
+            title={allRows.length === 0 ? 'No expiry-tracked batches yet' : 'No batches match these filters'}
+            description={
+              allRows.length === 0
+                ? 'Receive stock with an expiry date to track shelf life and FEFO alerts here.'
+                : 'Try clearing the search query or switching to All dates to inspect every expiry-tracked batch.'
+            }
           />
         ) : (
           <div className="overflow-x-auto">
@@ -396,7 +487,7 @@ export function ExpiryPage() {
                           {row.productName}
                         </button>
                         <p className="mt-0.5 text-xs text-slate-500">
-                          <span className="font-mono">{row.sku}</span>
+                          <span className="font-mono">{row.sku || 'No SKU'}</span>
                           <span aria-hidden="true" className="mx-1.5 text-slate-300">·</span>
                           {row.category}
                         </p>
@@ -451,13 +542,14 @@ export function ExpiryPage() {
         )}
       </section>
 
+      {/* Batch Expiry Detail Drawer */}
       <Drawer
         open={Boolean(selectedBatch)}
         onClose={() => setSelectedBatch(null)}
         title={selectedBatch?.productName ?? ''}
         subtitle={
           selectedBatch
-            ? `Batch ${selectedBatch.batchNumber} · ${selectedBatch.sku}`
+            ? `Batch ${selectedBatch.batchNumber}${selectedBatch.sku ? ` · ${selectedBatch.sku}` : ''}`
             : undefined
         }
         footer={

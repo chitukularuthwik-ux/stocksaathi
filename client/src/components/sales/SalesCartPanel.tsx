@@ -11,6 +11,7 @@ interface SalesCartPanelProps {
   paymentMethod: PaymentMethod;
   error: string;
   successMessage: string;
+  submitting?: boolean;
   onQuantityChange: (productId: string, nextQuantity: string) => void;
   onStepQuantity: (productId: string, delta: number) => void;
   onRemoveItem: (productId: string) => void;
@@ -27,6 +28,7 @@ export function SalesCartPanel({
   paymentMethod,
   error,
   successMessage,
+  submitting = false,
   onQuantityChange,
   onStepQuantity,
   onRemoveItem,
@@ -204,10 +206,16 @@ export function SalesCartPanel({
         <button
           type="button"
           onClick={onSubmitSale}
-          disabled={items.length === 0}
-          className="h-10 w-full rounded-lg bg-[#0F766E] px-4 text-sm font-medium text-white transition-colors hover:bg-[#115E59] disabled:cursor-not-allowed disabled:opacity-50"
+          disabled={items.length === 0 || submitting}
+          className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#0F766E] px-4 text-sm font-medium text-white transition-colors hover:bg-[#115E59] disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Submit Sale
+          {submitting && (
+            <span
+              aria-hidden="true"
+              className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
+            />
+          )}
+          {submitting ? 'Submitting…' : 'Submit Sale'}
         </button>
       </div>
     </section>
