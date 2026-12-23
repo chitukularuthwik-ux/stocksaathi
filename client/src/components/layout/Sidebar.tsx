@@ -171,7 +171,7 @@ export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
           onClick={onClose}
           className="flex items-center gap-3 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-slate-50"
         >
-          {user.avatarUrl && !avatarFailed ? (
+          {user.avatarUrl && /^https?:\/\//i.test(user.avatarUrl) && !avatarFailed ? (
             <img
               src={user.avatarUrl}
               alt={user.name}

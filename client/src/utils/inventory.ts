@@ -73,11 +73,18 @@ export function allocateBatchesFEFO(
 
 export function buildCsvContent(headers: string[], rows: Array<Array<string | number>>): string {
   const escape = (val: string | number) => {
-    const str = String(val ?? '');
-    if (str.includes(',') || str.includes('"') || str.includes('\n')) {
-      return `"${str.replace(/"/g, '""')}"`;
+    const raw = String(val ?? '');
+    const neutralized =
+      typeof val === 'string' && /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+    if (
+      neutralized.includes(',') ||
+      neutralized.includes('"') ||
+      neutralized.includes('\n') ||
+      neutralized.includes('\r')
+    ) {
+      return `"${neutralized.replace(/"/g, '""')}"`;
     }
-    return str;
+    return neutralized;
   };
   return [headers.map(escape).join(','), ...rows.map((row) => row.map(escape).join(','))].join('\n');
 }
