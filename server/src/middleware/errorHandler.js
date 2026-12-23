@@ -57,6 +57,7 @@ const normalizeError = (err) => {
 };
 
 export const errorHandler = (err, req, res, next) => {
+  if (res.headersSent) return next(err);
   const { status, message, errors } = normalizeError(err);
   if (status >= 500) console.error(err);
 

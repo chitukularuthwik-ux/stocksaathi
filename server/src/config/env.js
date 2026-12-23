@@ -16,7 +16,7 @@ if (!mongoUri || !mongoUri.trim()) {
 const clientUrlRaw = process.env.CLIENT_URL || 'http://localhost:5173';
 const clientOrigins = clientUrlRaw
   .split(',')
-  .map((item) => item.trim())
+  .map((item) => item.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
 if (nodeEnv === 'production') {
@@ -36,6 +36,6 @@ export const env = {
   mongoUri: mongoUri.trim(),
   jwtSecret,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || (nodeEnv === 'production' ? '1d' : '7d'),
-  mlServiceUrl: process.env.ML_SERVICE_URL || 'http://127.0.0.1:8000',
+  mlServiceUrl: (process.env.ML_SERVICE_URL || 'http://127.0.0.1:8000').trim().replace(/\/+$/, ''),
   mlTimeoutMs: Number(process.env.ML_TIMEOUT_MS) || 15000,
 };
