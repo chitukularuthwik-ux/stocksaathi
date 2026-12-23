@@ -135,7 +135,7 @@ export const listShopNotifications = async (shopId, filters = {}) => {
   };
 };
 
-export const syncLowStockAlertsForShop = async (shopId) => {
+export const syncLowStockAlertsForShop = async (shopId, { includeList = true } = {}) => {
   const [products, activeAlerts] = await Promise.all([
     Product.find({ shopId }).lean(),
     Notification.find({
@@ -217,7 +217,11 @@ export const syncLowStockAlertsForShop = async (shopId) => {
     }
   }
 
-  return { created, updated, resolved, unchanged };
+  if (!includeList) {
+    return { created, updated, resolved, unchanged };
+  }
+  const { notifications, summary } = await listShopNotifications(shopId, { limit: 100 });
+  return { created, updated, resolved, unchanged, notifications, summary };
 };
 
 export const syncExpiryAlertsForShop = async (shopId, now = new Date()) => {
@@ -348,7 +352,7 @@ export const syncExpiryAlertsForShop = async (shopId, now = new Date()) => {
 
 export const syncAllAlertsForShop = async (shopId, now = new Date()) => {
   const [lowRes, expRes] = await Promise.all([
-    syncLowStockAlertsForShop(shopId),
+    syncLowStockAlertsForShop(shopId, { includeList: false }),
     syncExpiryAlertsForShop(shopId, now),
   ]);
 
