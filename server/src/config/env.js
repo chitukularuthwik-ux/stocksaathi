@@ -38,4 +38,5 @@ export const env = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || (nodeEnv === 'production' ? '1d' : '7d'),
   mlServiceUrl: (process.env.ML_SERVICE_URL || 'http://127.0.0.1:8000').trim().replace(/\/+$/, ''),
   mlTimeoutMs: Number(process.env.ML_TIMEOUT_MS) || 15000,
+  mlApiKey: (process.env.ML_API_KEY || '').trim(),
 };

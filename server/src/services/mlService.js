@@ -12,6 +12,7 @@ const callMlService = async (path, options = {}) => {
       ...options,
       headers: {
         'Content-Type': 'application/json',
+        ...(env.mlApiKey ? { 'X-ML-API-Key': env.mlApiKey } : {}),
         ...(options.headers || {}),
       },
       signal: AbortSignal.timeout(env.mlTimeoutMs),

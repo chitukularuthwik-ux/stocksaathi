@@ -5,6 +5,7 @@ from dataclasses import asdict, is_dataclass
 from datetime import date
 import logging
 import math
+import hmac
 import os
 from pathlib import Path
 from typing import Any
@@ -133,6 +134,19 @@ def _error_response(status_code: int, message: str, errors: Any = None) -> JSONR
     if errors is not None:
         payload["errors"] = jsonable_encoder(errors)
     return JSONResponse(status_code=status_code, content=payload)
+
+
+
+ML_API_KEY = os.getenv("ML_API_KEY", "").strip()
+
+
+@app.middleware("http")
+async def verify_ml_api_key(request: Request, call_next):
+    if ML_API_KEY and request.url.path not in ("/health", "/docs", "/openapi.json"):
+        provided = request.headers.get("X-ML-API-Key", "")
+        if not hmac.compare_digest(provided, ML_API_KEY):
+            return _error_response(401, "Unauthorized ML service request.")
+    return await call_next(request)
 
 
 @app.exception_handler(RequestValidationError)
