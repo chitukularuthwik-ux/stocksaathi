@@ -29,7 +29,11 @@ app.use(
   })
 );
 app.use(express.json({ limit: '1mb' }));
-app.use(morgan(env.nodeEnv === 'production' ? 'combined' : 'dev'));
+app.use(
+  morgan(env.nodeEnv === 'production' ? 'combined' : 'dev', {
+    skip: (req) => env.nodeEnv === 'production' && req.path === '/api/health',
+  })
+);
 
 app.use('/api', apiLimiter, routes);
 
