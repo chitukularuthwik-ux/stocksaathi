@@ -8,12 +8,13 @@ import {
 } from '../controllers/forecastController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { requireRole } from '../middleware/requireRole.js';
+import { syncLimiter } from '../middleware/rateLimiter.js';
 
 const router = Router();
 router.use(requireAuth);
 router.get('/health', getMlHealth);
 router.get('/', listForecasts);
-router.post('/generate', requireRole('owner'), generateForecasts);
+router.post('/generate', requireRole('owner'), syncLimiter, generateForecasts);
 
 export const forecastApiRouter = Router();
 forecastApiRouter.use(requireAuth);

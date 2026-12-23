@@ -34,7 +34,7 @@ export const getMyShop = asyncHandler(async (req, res) => {
   const shop = await Shop.findById(req.shopId);
   if (!shop) throw new ApiError(404, 'Shop not found');
 
-  const owner = await User.findById(shop.ownerId);
+  const owner = await User.findById(shop.ownerId).select('name email phone role');
   res.json({ shop, owner: ownerDetails(owner) });
 });
 

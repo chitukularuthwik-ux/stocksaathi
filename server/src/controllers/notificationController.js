@@ -8,22 +8,19 @@ import {
 } from '../services/notificationService.js';
 
 export const getNotifications = asyncHandler(async (req, res) => {
-  if (req.query.sync !== 'false') {
+  const q = req.validatedQuery || {};
+  if (q.sync !== 'false') {
     await syncAllAlertsForShop(req.shopId);
   }
 
   const isRead =
-    req.query.isRead === 'true'
-      ? true
-      : req.query.isRead === 'false'
-        ? false
-        : undefined;
+    q.isRead === 'true' ? true : q.isRead === 'false' ? false : undefined;
 
   const data = await listShopNotifications(req.shopId, {
-    status: req.query.status,
-    type: req.query.type,
+    status: q.status,
+    type: q.type,
     isRead,
-    limit: req.query.limit,
+    limit: q.limit,
   });
 
   res.json(data);
