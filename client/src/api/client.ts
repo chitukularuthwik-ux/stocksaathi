@@ -39,7 +39,7 @@ export function setUnauthorizedHandler(handler: (() => void) | null): void {
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 15000,
+  timeout: 65000,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -78,7 +78,7 @@ export function extractApiError(
       const isTimeout = error.code === 'ECONNABORTED';
       return {
         message: isTimeout
-          ? 'The server took too long to respond. Please try again.'
+          ? 'The server is still waking up or took too long to respond. Please wait a moment and try again.'
           : 'Unable to reach the StockSaathi server. Check that your backend is running.',
         fieldErrors: {},
         isNetworkError: true,
