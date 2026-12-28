@@ -104,6 +104,69 @@ class PredictStockoutHandlingTests(unittest.TestCase):
         )
         self.assertEqual(rec_level.demand_source, "product_reorder_fallback")
 
+    def test_daily_sellout_product_is_predicted_and_reorders_above_zero(self) -> None:
+        daily_sellout = [
+            ml_app.SalesRecord(
+                date=date(2026, 11, 28) + timedelta(days=i),
+                product_id="prod_sellout",
+                product_name="Daily Sellout Milk",
+                category="Dairy",
+                daily_quantity_sold=10.0,
+                selling_price=30.0,
+                stock_available=10.0,
+                is_stockout=False,
+                data_source="live_store_sales",
+            )
+            for i in range(30)
+        ]
+        payload = ml_app.PredictRequest(records=daily_sellout, product_ids=["prod_sellout"])
+        res = ml_app.predict_demand(payload)
+
+        self.assertEqual(res["status"], "ok")
+        self.assertEqual(res["prediction_count"], 1)
+        self.assertEqual(res["skipped_products"], [])
+        pred_7d = res["predictions"][0]["predicted_7d_qty"]
+
+        rec = recommend_reorder(
+            ReorderInput(
+                product_id="prod_sellout",
+                product_name="Daily Sellout Milk",
+                unit="pcs",
+                on_hand_stock=0,
+                expired_stock_qty=0,
+                on_order_qty=0,
+                lead_time_days=2,
+                forecast_7d_qty=pred_7d,
+                history_days=30,
+                recent_daily_sales=tuple([10.0] * 28),
+                product_reorder_level=0,
+            )
+        )
+        self.assertGreater(rec.recommended_qty, 0)
+        self.assertTrue(rec.should_reorder)
+        self.assertEqual(rec.demand_source, "ml_forecast_7d")
+
+    def test_forty_day_stockout_after_earlier_sales_reorders_above_zero(self) -> None:
+        earlier_sales = tuple(float(i + 8) for i in range(28))
+        rec = recommend_reorder(
+            ReorderInput(
+                product_id="prod_40d_out",
+                product_name="Previously Active Soap",
+                unit="pcs",
+                on_hand_stock=0,
+                expired_stock_qty=0,
+                on_order_qty=0,
+                lead_time_days=2,
+                forecast_7d_qty=None,
+                history_days=75,
+                recent_daily_sales=earlier_sales,
+                product_reorder_level=0,
+            )
+        )
+        self.assertEqual(rec.demand_source, "historical_mean")
+        self.assertGreater(rec.recommended_qty, 0)
+        self.assertTrue(rec.should_reorder)
+
 
 if __name__ == "__main__":
     unittest.main()
