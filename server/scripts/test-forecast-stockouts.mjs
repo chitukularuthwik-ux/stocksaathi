@@ -8,6 +8,7 @@ const {
   buildEndOfDayStockMap,
   buildHistoryWindow,
   buildProductHistory,
+  isStockoutDay,
 } = await import('../src/controllers/forecastController.js');
 
 const makeDates = (start, end) => {
@@ -21,7 +22,7 @@ const makeDates = (start, end) => {
   return out;
 };
 
-test('mid-period stockout marks EOD stock 0, sets stock_available = endStock + qtySold, and leaves stockout days out of recentDailySales', () => {
+test('mid-period stockout keeps sold-out day with sales and marks only 0-stock/0-sales days as stockouts', () => {
   const win = buildHistoryWindow('2026-12-28', 90);
   const dates = makeDates('2026-12-20', win.lastCompletedDay);
   const batches = [
@@ -42,12 +43,18 @@ test('mid-period stockout marks EOD stock 0, sets stock_available = endStock + q
   assert.equal(eod.get('2026-12-27'), 0);
 
   const dailyMap = new Map([['2026-12-20', 4], ['2026-12-21', 6]]);
-  const row20 = { endStock: eod.get('2026-12-20'), stock_available: eod.get('2026-12-20') + (dailyMap.get('2026-12-20') ?? 0), is_stockout: eod.get('2026-12-20') <= 0 };
-  const row21 = { endStock: eod.get('2026-12-21'), stock_available: eod.get('2026-12-21') + (dailyMap.get('2026-12-21') ?? 0), is_stockout: eod.get('2026-12-21') <= 0 };
-  const row22 = { endStock: eod.get('2026-12-22'), stock_available: eod.get('2026-12-22') + (dailyMap.get('2026-12-22') ?? 0), is_stockout: eod.get('2026-12-22') <= 0 };
-  assert.deepEqual(row20, { endStock: 6, stock_available: 10, is_stockout: false });
-  assert.deepEqual(row21, { endStock: 0, stock_available: 6, is_stockout: true });
-  assert.deepEqual(row22, { endStock: 0, stock_available: 0, is_stockout: true });
+  const makeRow = (d) => {
+    const qtySold = dailyMap.get(d) ?? 0;
+    const endStock = eod.get(d);
+    return {
+      endStock,
+      stock_available: endStock + qtySold,
+      is_stockout: isStockoutDay(endStock, qtySold),
+    };
+  };
+  assert.deepEqual(makeRow('2026-12-20'), { endStock: 6, stock_available: 10, is_stockout: false });
+  assert.deepEqual(makeRow('2026-12-21'), { endStock: 0, stock_available: 6, is_stockout: false });
+  assert.deepEqual(makeRow('2026-12-22'), { endStock: 0, stock_available: 0, is_stockout: true });
 
   const history = buildProductHistory({
     firstDay: '2026-12-20',
@@ -59,10 +66,10 @@ test('mid-period stockout marks EOD stock 0, sets stock_available = endStock + q
   });
   assert.equal(history.historyDays, 8);
   assert.equal(history.historyDates.length, 8);
-  assert.deepEqual(history.recentDailySales, [4]);
+  assert.deepEqual(history.recentDailySales, [4, 6]);
 });
 
-test('restock flips product from stockout back to in-stock and includes post-restock days in recentDailySales', () => {
+test('restock flips product from stockout back to in-stock and keeps sold-out day with sales', () => {
   const win = buildHistoryWindow('2026-12-28', 90);
   const dates = makeDates('2026-12-20', win.lastCompletedDay);
   const batches = [
@@ -92,7 +99,7 @@ test('restock flips product from stockout back to in-stock and includes post-res
     eodStockMap: eod,
   });
   assert.equal(history.historyDays, 8);
-  assert.deepEqual(history.recentDailySales, [0, 3, 0, 2, 0]);
+  assert.deepEqual(history.recentDailySales, [0, 5, 3, 0, 2, 0]);
 });
 
 test('expired batch stays usable on its expiryDate and drops to 0 the next day', () => {
@@ -147,7 +154,7 @@ test('cancelled sales are excluded from both dailyMap and batch allocations so s
   assert.deepEqual(history.recentDailySales, [0, 3, 0, 0, 2, 0, 0, 0]);
 });
 
-test('mostly out-of-stock product keeps calendar historyDays and returns only its in-stock days in recentDailySales', () => {
+test('mostly out-of-stock product keeps calendar historyDays and includes sold-out days with sales', () => {
   const win = buildHistoryWindow('2026-12-28', 90);
   const dates = makeDates('2026-12-08', win.lastCompletedDay);
   const batches = [{ _id: 'b1', quantityReceived: 10, receivedAt: new Date('2026-12-08T04:00:00.000Z'), expiryDate: null }];
@@ -163,7 +170,7 @@ test('mostly out-of-stock product keeps calendar historyDays and returns only it
   });
   assert.equal(history.historyDays, 20);
   assert.equal(history.historyDates.length, 20);
-  assert.deepEqual(history.recentDailySales, [0, 4]);
+  assert.deepEqual(history.recentDailySales, [0, 4, 6]);
 });
 
 test('pre-lookback batch and pre-lookback allocations are deducted accurately at seriesStart', () => {
@@ -176,4 +183,90 @@ test('pre-lookback batch and pre-lookback allocations are deducted accurately at
   assert.equal(eod.get('2026-10-04'), 15);
   assert.equal(eod.get('2026-10-05'), 0);
   assert.equal(eod.get('2026-12-27'), 0);
+});
+
+test('product that receives 10 and sells 10 every day keeps non-empty sales history and is never flagged as stockout', () => {
+  const win = buildHistoryWindow('2026-12-28', 90);
+  const dates = makeDates('2026-11-28', win.lastCompletedDay);
+  const batches = [];
+  const allocMap = new Map();
+  const dailyMap = new Map();
+
+  for (const d of dates) {
+    const bid = `b_${d}`;
+    batches.push({
+      _id: bid,
+      quantityReceived: 10,
+      receivedAt: new Date(`${d}T04:00:00.000Z`),
+      expiryDate: null,
+    });
+    allocMap.set(bid, [{ day: d, quantity: 10 }]);
+    dailyMap.set(d, 10);
+  }
+
+  const eod = buildEndOfDayStockMap(batches, allocMap, dates);
+  for (const d of dates) {
+    assert.equal(eod.get(d), 0);
+    assert.equal(isStockoutDay(eod.get(d), dailyMap.get(d)), false);
+  }
+
+  const history = buildProductHistory({
+    firstDay: dates[0],
+    startDateStr: win.startDateStr,
+    lastCompletedDay: win.lastCompletedDay,
+    lookbackDays: 90,
+    dailyMap,
+    eodStockMap: eod,
+  });
+
+  assert.equal(history.historyDays, 30);
+  assert.equal(history.recentDailySales.length, 28);
+  assert.ok(history.recentDailySales.every((q) => q === 10));
+});
+
+test('product out of stock for 40 days after earlier sales falls back to latest 28 non-stockout days in lookback window', () => {
+  const win = buildHistoryWindow('2026-12-28', 90);
+  const dates = makeDates('2026-10-14', win.lastCompletedDay);
+  const activeDates = dates.slice(0, 35);
+  const stockoutDates = dates.slice(35);
+  assert.equal(stockoutDates.length, 40);
+
+  const batches = [];
+  const allocMap = new Map();
+  const dailyMap = new Map();
+
+  activeDates.forEach((d, idx) => {
+    const qty = idx + 1;
+    const bid = `b_${d}`;
+    batches.push({
+      _id: bid,
+      quantityReceived: qty,
+      receivedAt: new Date(`${d}T04:00:00.000Z`),
+      expiryDate: null,
+    });
+    allocMap.set(bid, [{ day: d, quantity: qty }]);
+    dailyMap.set(d, qty);
+  });
+
+  const eod = buildEndOfDayStockMap(batches, allocMap, dates);
+  for (const d of stockoutDates) {
+    assert.equal(eod.get(d), 0);
+    assert.equal(isStockoutDay(eod.get(d), dailyMap.get(d) ?? 0), true);
+  }
+
+  const history = buildProductHistory({
+    firstDay: dates[0],
+    startDateStr: win.startDateStr,
+    lastCompletedDay: win.lastCompletedDay,
+    lookbackDays: 90,
+    dailyMap,
+    eodStockMap: eod,
+  });
+
+  assert.equal(history.historyDays, 75);
+  assert.equal(history.recentDailySales.length, 28);
+  assert.deepEqual(
+    history.recentDailySales,
+    Array.from({ length: 28 }, (_, i) => i + 8)
+  );
 });

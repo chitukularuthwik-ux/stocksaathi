@@ -56,6 +56,10 @@ export const buildHistoryWindow = (today, lookbackDays = DEFAULT_LOOKBACK_DAYS) 
   };
 };
 
+// A day is a stockout only when end-of-day usable stock is 0 and nothing was
+// sold. Sold-out days with sales are kept because real demand may have been higher.
+export const isStockoutDay = (endStock, qtySold) => endStock <= 0 && qtySold <= 0;
+
 export const buildEndOfDayStockMap = (batches, batchAllocMap, historyDates) => {
   const eodStockMap = new Map();
   if (!historyDates.length) return eodStockMap;
@@ -116,8 +120,23 @@ export const buildProductHistory = ({
   const effectiveRecentStart = recentStart > seriesStart ? recentStart : seriesStart;
   const recentDailySales = [];
   for (let d = effectiveRecentStart; d <= lastCompletedDay; d = addDays(d, 1)) {
-    if (eodStockMap && (eodStockMap.get(d) ?? 0) <= 0) continue;
-    recentDailySales.push(dailyMap.get(d) ?? 0);
+    const qtySold = dailyMap.get(d) ?? 0;
+    // Sold-out days with sales are kept; real demand may have been higher.
+    if (eodStockMap && isStockoutDay(eodStockMap.get(d) ?? 0, qtySold)) continue;
+    recentDailySales.push(qtySold);
+  }
+
+  // If every day in the recent 28-day window is a stockout, fall back to the
+  // latest 28 non-stockout days within the lookback window.
+  if (eodStockMap && recentDailySales.length === 0) {
+    for (let d = effectiveRecentStart; d > seriesStart; ) {
+      d = addDays(d, -1);
+      const qtySold = dailyMap.get(d) ?? 0;
+      if (isStockoutDay(eodStockMap.get(d) ?? 0, qtySold)) continue;
+      recentDailySales.push(qtySold);
+      if (recentDailySales.length >= recentWindowDays) break;
+    }
+    recentDailySales.reverse();
   }
 
   return { historyDays, seriesStart, recentDailySales, historyDates };
@@ -372,7 +391,8 @@ const runShopForecasts = async ({
       for (const d of historyDates) {
         const qtySold = dailyMap.get(d) ?? 0;
         const endStock = roundQty(eodStockMap.get(d) ?? 0);
-        const isStockout = endStock <= 0;
+        // Sold-out days with sales are kept (not marked as stockout); real demand may have been higher.
+        const isStockout = isStockoutDay(endStock, qtySold);
         mlRecords.push({
           date: d,
           product_id: pid,
