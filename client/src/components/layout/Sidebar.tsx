@@ -15,7 +15,6 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { useStore } from '../../context/StoreContext';
 
 interface SidebarProps {
   mobileOpen: boolean;
@@ -65,11 +64,10 @@ function BrandMark() {
 }
 
 export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
-  const { shop, user } = useStore();
-  const { isAuthenticated, logout } = useAuth();
+  const { shop, user, isAuthenticated, logout } = useAuth();
   const [avatarFailed, setAvatarFailed] = useState(false);
 
-  const initials = user.name
+  const initials = (user?.name ?? '')
     .split(' ')
     .map((part) => part[0])
     .join('')
@@ -155,44 +153,48 @@ export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
       </nav>
 
       <div className="shrink-0 border-t border-slate-200 p-4">
-        <div className="mb-3 px-1">
-          <p className="truncate text-xs font-semibold text-slate-900">
-            {shop.name}
-          </p>
-          <p className="mt-0.5 truncate text-[11px] text-slate-500">
-            {shop.address.city || shop.address.state
-              ? [shop.address.city, shop.address.state].filter(Boolean).join(', ')
-              : 'INR · IST'}
-          </p>
-        </div>
-
-        <NavLink
-          to="/settings"
-          onClick={onClose}
-          className="flex items-center gap-3 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-slate-50"
-        >
-          {user.avatarUrl && /^https?:\/\//i.test(user.avatarUrl) && !avatarFailed ? (
-            <img
-              src={user.avatarUrl}
-              alt={user.name}
-              referrerPolicy="no-referrer"
-              onError={() => setAvatarFailed(true)}
-              className="h-9 w-9 shrink-0 rounded-full border border-slate-200 object-cover"
-            />
-          ) : (
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white">
-              {initials}
-            </span>
-          )}
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-slate-900">
-              {user.name}
+        {shop && (
+          <div className="mb-3 px-1">
+            <p className="truncate text-xs font-semibold text-slate-900">
+              {shop.name}
             </p>
-            <p className="truncate text-xs capitalize text-slate-500">
-              {user.role}
+            <p className="mt-0.5 truncate text-[11px] text-slate-500">
+              {shop.address?.city || shop.address?.state
+                ? [shop.address.city, shop.address.state].filter(Boolean).join(', ')
+                : 'INR · IST'}
             </p>
           </div>
-        </NavLink>
+        )}
+
+        {user && (
+          <NavLink
+            to="/settings"
+            onClick={onClose}
+            className="flex items-center gap-3 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-slate-50"
+          >
+            {user.avatarUrl && /^https?:\/\//i.test(user.avatarUrl) && !avatarFailed ? (
+              <img
+                src={user.avatarUrl}
+                alt={user.name}
+                referrerPolicy="no-referrer"
+                onError={() => setAvatarFailed(true)}
+                className="h-9 w-9 shrink-0 rounded-full border border-slate-200 object-cover"
+              />
+            ) : (
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white">
+                {initials}
+              </span>
+            )}
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium text-slate-900">
+                {user.name}
+              </p>
+              <p className="truncate text-xs capitalize text-slate-500">
+                {user.role}
+              </p>
+            </div>
+          </NavLink>
+        )}
 
         {isAuthenticated ? (
           <button
