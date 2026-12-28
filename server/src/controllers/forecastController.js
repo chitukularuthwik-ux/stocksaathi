@@ -34,6 +34,47 @@ const diffDays = (fromDateStr, toDateStr) => {
   return Math.max(0, Math.round((to - from) / 86400000));
 };
 
+export const buildHistoryWindow = (today, lookbackDays = DEFAULT_LOOKBACK_DAYS) => {
+  const lastCompletedDay = addDays(today, -1);
+  const startDateStr = addDays(lastCompletedDay, -(lookbackDays - 1));
+  return {
+    lastCompletedDay,
+    startDateStr,
+    startInstant: new Date(`${startDateStr}T00:00:00.000+05:30`),
+    endInstant: new Date(`${today}T00:00:00.000+05:30`),
+  };
+};
+
+export const buildProductHistory = ({
+  firstDay,
+  startDateStr,
+  lastCompletedDay,
+  lookbackDays = DEFAULT_LOOKBACK_DAYS,
+  dailyMap,
+  recentWindowDays = RECENT_WINDOW_DAYS,
+}) => {
+  if (!firstDay || firstDay > lastCompletedDay) {
+    return { historyDays: 0, seriesStart: null, recentDailySales: [], historyDates: [] };
+  }
+
+  const historyDays = Math.min(lookbackDays, diffDays(firstDay, lastCompletedDay) + 1);
+  const seriesStart = firstDay > startDateStr ? firstDay : startDateStr;
+
+  const recentStart = addDays(lastCompletedDay, -(recentWindowDays - 1));
+  const effectiveRecentStart = recentStart > seriesStart ? recentStart : seriesStart;
+  const recentDailySales = [];
+  for (let d = effectiveRecentStart; d <= lastCompletedDay; d = addDays(d, 1)) {
+    recentDailySales.push(dailyMap.get(d) ?? 0);
+  }
+
+  const historyDates = [];
+  for (let d = seriesStart; d <= lastCompletedDay; d = addDays(d, 1)) {
+    historyDates.push(d);
+  }
+
+  return { historyDays, seriesStart, recentDailySales, historyDates };
+};
+
 const truncateReason = (text) => {
   const clean = String(text || '').trim().replace(/\s+/g, ' ');
   if (clean.length <= 300) return clean;
@@ -101,8 +142,10 @@ const runShopForecasts = async ({
 
   const selectedIds = products.map((p) => p._id);
   const today = todayInIndia();
-  const startDateStr = addDays(today, -(lookbackDays - 1));
-  const startInstant = new Date(`${startDateStr}T00:00:00.000+05:30`);
+  const { lastCompletedDay, startDateStr, startInstant, endInstant } = buildHistoryWindow(
+    today,
+    lookbackDays
+  );
 
   const [batchRows, salesRows, firstSaleRows] = await Promise.all([
     Batch.aggregate([
@@ -152,7 +195,7 @@ const runShopForecasts = async ({
         $match: {
           shopId: shopObjectId,
           status: 'completed',
-          soldAt: { $gte: startInstant },
+          soldAt: { $gte: startInstant, $lt: endInstant },
         },
       },
       { $unwind: '$items' },
@@ -231,21 +274,13 @@ const runShopForecasts = async ({
     const dailyMap = salesMap.get(pid) || new Map();
     const firstDay = firstSaleMap.get(pid);
 
-    let historyDays = 0;
-    let seriesStart = null;
-    if (firstDay) {
-      historyDays = Math.min(lookbackDays, diffDays(firstDay, today) + 1);
-      seriesStart = firstDay > startDateStr ? firstDay : startDateStr;
-    }
-
-    const recentDailySales = [];
-    if (seriesStart) {
-      const recentStart = addDays(today, -(RECENT_WINDOW_DAYS - 1));
-      const effectiveRecentStart = recentStart > seriesStart ? recentStart : seriesStart;
-      for (let d = effectiveRecentStart; d <= today; d = addDays(d, 1)) {
-        recentDailySales.push(dailyMap.get(d) ?? 0);
-      }
-    }
+    const { historyDays, seriesStart, recentDailySales, historyDates } = buildProductHistory({
+      firstDay,
+      startDateStr,
+      lastCompletedDay,
+      lookbackDays,
+      dailyMap,
+    });
 
     productMeta.set(pid, {
       product,
@@ -258,7 +293,7 @@ const runShopForecasts = async ({
 
     if (seriesStart && historyDays >= MIN_ML_HISTORY_DAYS) {
       mlEligibleIds.push(pid);
-      for (let d = seriesStart; d <= today; d = addDays(d, 1)) {
+      for (const d of historyDates) {
         const qtySold = dailyMap.get(d) ?? 0;
         mlRecords.push({
           date: d,
