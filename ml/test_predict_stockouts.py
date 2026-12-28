@@ -1,0 +1,109 @@
+from __future__ import annotations
+
+from datetime import date, timedelta
+from pathlib import Path
+import sys
+import unittest
+
+ML_DIR = Path(__file__).resolve().parent
+if str(ML_DIR) not in sys.path:
+    sys.path.insert(0, str(ML_DIR))
+
+import app as ml_app
+from reorder_recommender import ReorderInput, recommend_reorder
+
+
+def _make_daily_records(product_id: str, product_name: str, days: int, stockout_fn, base_qty: float = 5.0) -> list[ml_app.SalesRecord]:
+    start = date(2026, 11, 1)
+    records: list[ml_app.SalesRecord] = []
+    for i in range(days):
+        is_so = bool(stockout_fn(i))
+        qty = 0.0 if is_so else float(base_qty + (i % 3))
+        end_stock = 0.0 if is_so else 20.0
+        records.append(
+            ml_app.SalesRecord(
+                date=start + timedelta(days=i),
+                product_id=product_id,
+                product_name=product_name,
+                category="Grocery",
+                daily_quantity_sold=qty,
+                selling_price=50.0,
+                stock_available=end_stock + qty,
+                is_stockout=is_so,
+                data_source="live_store_sales",
+            )
+        )
+    return records
+
+
+class PredictStockoutHandlingTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        model_path = ML_DIR / "models" / "stocksaathi_rf_7d.joblib"
+        ml_app.model_state.load(model_path)
+        if not ml_app.model_state.loaded:
+            raise unittest.SkipTest(f"Model not loaded: {ml_app.model_state.load_error}")
+
+    def test_mixed_batch_skips_mostly_out_of_stock_product_without_failing_healthy_product(self) -> None:
+        healthy = _make_daily_records("prod_ok", "Healthy Rice", 30, lambda _i: False)
+        mostly_out = _make_daily_records("prod_so", "Mostly Out Sugar", 30, lambda i: i >= 2)
+        payload = ml_app.PredictRequest(records=healthy + mostly_out, product_ids=["prod_ok", "prod_so"])
+        res = ml_app.predict_demand(payload)
+
+        self.assertEqual(res["status"], "ok")
+        self.assertEqual(res["prediction_count"], 1)
+        self.assertEqual([p["product_id"] for p in res["predictions"]], ["prod_ok"])
+        skipped_by_id = {s["product_id"]: s for s in res["skipped_products"]}
+        self.assertIn("prod_so", skipped_by_id)
+        self.assertEqual(skipped_by_id["prod_so"]["in_stock_days"], 2)
+        self.assertIn("in-stock", skipped_by_id["prod_so"]["reason"].lower())
+
+    def test_all_stockout_batch_returns_ok_with_skipped_products_and_fallback_works(self) -> None:
+        all_out = _make_daily_records("prod_zero", "Out of Stock Oil", 20, lambda _i: True)
+        payload = ml_app.PredictRequest(records=all_out, product_ids=["prod_zero"])
+        res = ml_app.predict_demand(payload)
+
+        self.assertEqual(res["status"], "ok")
+        self.assertEqual(res["prediction_count"], 0)
+        self.assertEqual(res["predictions"], [])
+        self.assertEqual(len(res["skipped_products"]), 1)
+        self.assertEqual(res["skipped_products"][0]["product_id"], "prod_zero")
+        self.assertEqual(res["skipped_products"][0]["in_stock_days"], 0)
+
+        rec_mean = recommend_reorder(
+            ReorderInput(
+                product_id="prod_zero",
+                product_name="Out of Stock Oil",
+                unit="pcs",
+                on_hand_stock=0,
+                expired_stock_qty=0,
+                on_order_qty=0,
+                lead_time_days=2,
+                forecast_7d_qty=None,
+                history_days=20,
+                recent_daily_sales=(4.0, 5.0),
+                product_reorder_level=10,
+            )
+        )
+        self.assertEqual(rec_mean.demand_source, "historical_mean")
+
+        rec_level = recommend_reorder(
+            ReorderInput(
+                product_id="prod_zero",
+                product_name="Out of Stock Oil",
+                unit="pcs",
+                on_hand_stock=0,
+                expired_stock_qty=0,
+                on_order_qty=0,
+                lead_time_days=2,
+                forecast_7d_qty=None,
+                history_days=20,
+                recent_daily_sales=(),
+                product_reorder_level=10,
+            )
+        )
+        self.assertEqual(rec_level.demand_source, "product_reorder_fallback")
+
+
+if __name__ == "__main__":
+    unittest.main()
