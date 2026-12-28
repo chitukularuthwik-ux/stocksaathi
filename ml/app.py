@@ -343,28 +343,47 @@ def predict_demand(payload: PredictRequest) -> dict[str, Any]:
     eligible_ids: list[str] = []
     skipped_products: list[dict[str, Any]] = []
     counts_by_product = raw_df.groupby("product_id")["date"].count().to_dict()
+    in_stock_counts = (
+        raw_df[~raw_df["is_stockout"].astype(bool)]
+        .groupby("product_id")["date"]
+        .count()
+        .to_dict()
+    )
 
     for pid in requested_ids:
         history_days = int(counts_by_product.get(pid, 0))
+        in_stock_days = int(in_stock_counts.get(pid, 0))
         if history_days < MIN_HISTORY_DAYS:
             skipped_products.append(
                 {
                     "product_id": pid,
                     "history_days": history_days,
+                    "in_stock_days": in_stock_days,
                     "reason": f"Requires at least {MIN_HISTORY_DAYS} daily records.",
+                }
+            )
+        elif in_stock_days == 0:
+            skipped_products.append(
+                {
+                    "product_id": pid,
+                    "history_days": history_days,
+                    "in_stock_days": 0,
+                    "reason": "Too few in-stock days to build forecast features.",
                 }
             )
         else:
             eligible_ids.append(pid)
 
     if not eligible_ids:
-        raise HTTPException(
-            status_code=400,
-            detail=(
-                f"No requested products have the minimum {MIN_HISTORY_DAYS} daily records "
-                "required for forecasting."
-            ),
-        )
+        return {
+            "status": "ok",
+            "horizon_days": model_state.horizon_days,
+            "trained_on": model_state.trained_on,
+            "prediction_count": 0,
+            "predictions": [],
+            "skipped_products": skipped_products,
+            "disclaimer": SYNTHETIC_DISCLAIMER,
+        }
 
     filtered_df = raw_df[raw_df["product_id"].isin(eligible_ids)].copy()
 
@@ -378,10 +397,24 @@ def predict_demand(payload: PredictRequest) -> dict[str, Any]:
         ) from exc
 
     if feature_df.empty:
-        raise HTTPException(
-            status_code=400,
-            detail="No feature rows could be generated from the provided sales history.",
-        )
+        for pid in eligible_ids:
+            skipped_products.append(
+                {
+                    "product_id": pid,
+                    "history_days": int(counts_by_product.get(pid, 0)),
+                    "in_stock_days": int(in_stock_counts.get(pid, 0)),
+                    "reason": "Too few in-stock days to build forecast features.",
+                }
+            )
+        return {
+            "status": "ok",
+            "horizon_days": model_state.horizon_days,
+            "trained_on": model_state.trained_on,
+            "prediction_count": 0,
+            "predictions": [],
+            "skipped_products": skipped_products,
+            "disclaimer": SYNTHETIC_DISCLAIMER,
+        }
 
     latest_rows = (
         feature_df.sort_values(["product_id", "date"])
@@ -390,6 +423,18 @@ def predict_demand(payload: PredictRequest) -> dict[str, Any]:
         .reset_index(drop=True)
     )
 
+    present_ids = set(latest_rows["product_id"].astype(str).tolist())
+    for pid in eligible_ids:
+        if pid not in present_ids:
+            skipped_products.append(
+                {
+                    "product_id": pid,
+                    "history_days": int(counts_by_product.get(pid, 0)),
+                    "in_stock_days": int(in_stock_counts.get(pid, 0)),
+                    "reason": "Too few in-stock days to build forecast features.",
+                }
+            )
+
     missing_cols = [col for col in model_state.feature_columns if col not in latest_rows.columns]
     if missing_cols:
         raise HTTPException(
@@ -397,13 +442,34 @@ def predict_demand(payload: PredictRequest) -> dict[str, Any]:
             detail=f"Feature pipeline is missing required model columns: {missing_cols}.",
         )
 
-    X_pred = latest_rows[model_state.feature_columns].replace([np.inf, -np.inf], np.nan)
-    if X_pred.isna().any().any():
-        bad_cols = X_pred.columns[X_pred.isna().any()].tolist()
-        raise HTTPException(
-            status_code=400,
-            detail=f"Computed features contain NaN values in columns: {bad_cols}.",
-        )
+    X_pred_all = latest_rows[model_state.feature_columns].replace([np.inf, -np.inf], np.nan)
+    invalid_mask = X_pred_all.isna().any(axis=1)
+    if invalid_mask.any():
+        for _, bad_row in latest_rows[invalid_mask].iterrows():
+            pid = str(bad_row["product_id"])
+            skipped_products.append(
+                {
+                    "product_id": pid,
+                    "history_days": int(counts_by_product.get(pid, 0)),
+                    "in_stock_days": int(in_stock_counts.get(pid, 0)),
+                    "reason": "Too few in-stock days to build forecast features.",
+                }
+            )
+        latest_rows = latest_rows[~invalid_mask].reset_index(drop=True)
+        X_pred = X_pred_all[~invalid_mask].reset_index(drop=True)
+    else:
+        X_pred = X_pred_all
+
+    if latest_rows.empty:
+        return {
+            "status": "ok",
+            "horizon_days": model_state.horizon_days,
+            "trained_on": model_state.trained_on,
+            "prediction_count": 0,
+            "predictions": [],
+            "skipped_products": skipped_products,
+            "disclaimer": SYNTHETIC_DISCLAIMER,
+        }
 
     try:
         raw_preds = model_state.model.predict(X_pred)
