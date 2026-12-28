@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, Plus } from 'lucide-react';
-import { useStore } from '../../context/StoreContext';
+import { useAuth } from '../../context/AuthContext';
 
 interface NavbarProps {
   onOpenMenu: () => void;
@@ -21,7 +21,7 @@ const ROUTE_TITLES: Record<string, string> = {
 
 export function Navbar({ onOpenMenu }: NavbarProps) {
   const location = useLocation();
-  const { user } = useStore();
+  const { user } = useAuth();
   const currentTitle = ROUTE_TITLES[location.pathname] ?? 'Not Found';
 
   return (
@@ -55,8 +55,12 @@ export function Navbar({ onOpenMenu }: NavbarProps) {
       <div className="flex shrink-0 items-center gap-4">
         <span className="hidden whitespace-nowrap text-xs text-slate-500 md:inline">
           IST (UTC+5:30)
-          <span aria-hidden="true" className="mx-2 text-slate-300">·</span>
-          <span className="capitalize text-slate-700">{user.role} view</span>
+          {user && (
+            <>
+              <span aria-hidden="true" className="mx-2 text-slate-300">·</span>
+              <span className="capitalize text-slate-700">{user.role} view</span>
+            </>
+          )}
         </span>
         <Link
           to="/sales?new=1"
