@@ -20,7 +20,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from reorder_recommender import ReorderInput, recommend_reorder
-from train_and_predict_rf import build_features
+from train_and_predict_rf import MIN_SCALE, build_features, scale_features, unscale_predictions
 
 logger = logging.getLogger("stocksaathi.ml_api")
 logging.basicConfig(
@@ -43,6 +43,8 @@ class ModelState:
         self.model: Any = None
         self.feature_columns: list[str] = []
         self.horizon_days: int = DEFAULT_HORIZON_DAYS
+        self.min_scale: float = MIN_SCALE
+        self.target_scaling: str | None = None
         self.trained_on: str = "synthetic_data_only"
         self.train_range: list[str] | None = None
         self.test_range: list[str] | None = None
@@ -69,6 +71,8 @@ class ModelState:
                 )
                 self.feature_columns = list(raw_cols)
                 self.horizon_days = int(artifact.get("horizon_days", DEFAULT_HORIZON_DAYS))
+                self.min_scale = float(artifact.get("min_scale", MIN_SCALE))
+                self.target_scaling = artifact.get("target_scaling")
                 self.trained_on = str(
                     artifact.get("trained_on") or artifact.get("data_source") or "synthetic_data_only"
                 )
@@ -442,7 +446,13 @@ def predict_demand(payload: PredictRequest) -> dict[str, Any]:
             detail=f"Feature pipeline is missing required model columns: {missing_cols}.",
         )
 
-    X_pred_all = latest_rows[model_state.feature_columns].replace([np.inf, -np.inf], np.nan)
+    scaled_latest = scale_features(
+        latest_rows,
+        min_scale=model_state.min_scale,
+        horizon_days=model_state.horizon_days,
+        include_target=False,
+    )
+    X_pred_all = scaled_latest[model_state.feature_columns].replace([np.inf, -np.inf], np.nan)
     invalid_mask = X_pred_all.isna().any(axis=1)
     if invalid_mask.any():
         for _, bad_row in latest_rows[invalid_mask].iterrows():
@@ -472,7 +482,13 @@ def predict_demand(payload: PredictRequest) -> dict[str, Any]:
         }
 
     try:
-        raw_preds = model_state.model.predict(X_pred)
+        scaled_preds = model_state.model.predict(X_pred)
+        raw_preds = unscale_predictions(
+            scaled_preds,
+            latest_rows["roll_mean_28"].to_numpy(dtype=float),
+            horizon_days=model_state.horizon_days,
+            min_scale=model_state.min_scale,
+        )
     except Exception as exc:
         logger.exception("Model prediction failed: %s", exc)
         raise HTTPException(

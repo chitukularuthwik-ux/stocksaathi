@@ -167,6 +167,84 @@ class PredictStockoutHandlingTests(unittest.TestCase):
         self.assertGreater(rec.recommended_qty, 0)
         self.assertTrue(rec.should_reorder)
 
+    def test_model_excludes_product_id_category_and_roll_mean_28_and_saves_lopo_metrics(self) -> None:
+        cols = set(ml_app.model_state.feature_columns)
+        self.assertNotIn("product_id", cols)
+        self.assertNotIn("category", cols)
+        self.assertNotIn("roll_mean_28", cols)
+        self.assertIn("moving_average_7d", ml_app.model_state.metrics)
+        self.assertIn("random_forest", ml_app.model_state.metrics)
+        self.assertIn("leave_one_product_out", ml_app.model_state.metrics)
+
+    def test_scaling_sales_by_10_multiplies_forecast_by_about_10(self) -> None:
+        pattern = [
+            4, 6, 5, 8, 7, 5, 9,
+            5, 6, 4, 7, 8, 6, 10,
+            4, 5, 6, 8, 7, 6, 8,
+            5, 7, 6, 9, 8, 5, 7,
+            6, 5, 7, 8, 6, 7, 9,
+        ]
+        records_1x = [
+            ml_app.SalesRecord(
+                date=date(2026, 11, 1) + timedelta(days=i),
+                product_id="prod_1x",
+                product_name="Unseen Item 1x",
+                category="CustomA",
+                daily_quantity_sold=float(q),
+                selling_price=50.0,
+                stock_available=100.0,
+                is_stockout=False,
+                data_source="live_store_sales",
+            )
+            for i, q in enumerate(pattern)
+        ]
+        records_10x = [
+            ml_app.SalesRecord(
+                date=date(2026, 11, 1) + timedelta(days=i),
+                product_id="prod_10x",
+                product_name="Unseen Item 10x",
+                category="CustomB",
+                daily_quantity_sold=float(q * 10),
+                selling_price=50.0,
+                stock_available=1000.0,
+                is_stockout=False,
+                data_source="live_store_sales",
+            )
+            for i, q in enumerate(pattern)
+        ]
+        payload = ml_app.PredictRequest(
+            records=records_1x + records_10x,
+            product_ids=["prod_1x", "prod_10x"],
+        )
+        res = ml_app.predict_demand(payload)
+        self.assertEqual(res["status"], "ok")
+        self.assertEqual(res["prediction_count"], 2)
+        preds = {p["product_id"]: p["predicted_7d_qty"] for p in res["predictions"]}
+        self.assertGreater(preds["prod_1x"], 0)
+        ratio = preds["prod_10x"] / preds["prod_1x"]
+        self.assertAlmostEqual(ratio, 10.0, delta=0.2)
+
+    def test_zero_roll_mean_28_predicts_zero(self) -> None:
+        zeros = [
+            ml_app.SalesRecord(
+                date=date(2026, 11, 1) + timedelta(days=i),
+                product_id="prod_zero_sales",
+                product_name="Idle Item",
+                category="Misc",
+                daily_quantity_sold=0.0,
+                selling_price=20.0,
+                stock_available=50.0,
+                is_stockout=False,
+                data_source="live_store_sales",
+            )
+            for i in range(30)
+        ]
+        payload = ml_app.PredictRequest(records=zeros, product_ids=["prod_zero_sales"])
+        res = ml_app.predict_demand(payload)
+        self.assertEqual(res["status"], "ok")
+        self.assertEqual(res["prediction_count"], 1)
+        self.assertEqual(res["predictions"][0]["predicted_7d_qty"], 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()
