@@ -206,6 +206,6 @@ cd client && npx tsx --test src/utils/*.test.ts
 - **Pending orders are not tracked:** `forecastController.js` currently sends `on_order_qty: 0` when requesting reorder recommendations, so open purchase orders not yet received are not subtracted from suggested order quantities.
 - **Manual stock adjustments are not wired up:** A `StockAdjustment` Mongoose schema exists in `server/src/models/StockAdjustment.js`, but there are no routes or controllers writing to it yet.
 
-## Team and My Role
+## Author
 
-[FILL IN]
+Solo project built end-to-end by Ruthwik (frontend, backend API, MongoDB schema, ML forecasting service, and deployment).
